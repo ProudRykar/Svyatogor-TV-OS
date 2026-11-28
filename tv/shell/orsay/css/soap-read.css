@@ -1,0 +1,282 @@
+/* Svyatogor TV OS - device-side SOAP read test skin (native 960x540). */
+
+html,
+body {
+    background-color: #060910;
+}
+
+#app {
+    background-color: #060910;
+}
+
+#header {
+    left: 50px;
+    top: 24px;
+    width: 860px;
+    height: 50px;
+    border-bottom: 1px solid #1e2735;
+}
+
+#logo {
+    left: 0;
+    top: 2px;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: #ffffff;
+}
+
+#version {
+    right: 0;
+    top: 29px;
+    color: #69758a;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.mock-banner {
+    position: absolute;
+    left: 50px;
+    top: 78px;
+    width: 860px;
+    height: 18px;
+    border: 1px solid #a8692d;
+    background-color: #2a1c0d;
+    color: #ffc27a;
+    font-size: 9px;
+    line-height: 16px;
+    letter-spacing: 1px;
+}
+
+#main {
+    position: absolute;
+    left: 50px;
+    top: 100px;
+    width: 860px;
+}
+
+#soap-hero {
+    position: relative;
+    width: 860px;
+    height: 72px;
+}
+
+#soap-eyebrow {
+    color: #6ee7a8;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+#soap-hero h1 {
+    margin-top: 5px;
+    font-size: 28px;
+    font-weight: normal;
+    letter-spacing: 1px;
+    color: #ffffff;
+}
+
+#soap-policy {
+    color: #8490a4;
+    font-size: 10px;
+}
+
+#soap-cards {
+    position: absolute;
+    left: 0;
+    top: 80px;
+    width: 860px;
+    height: 72px;
+}
+
+#soap-cards h2,
+#soap-result h2 {
+    color: #8daedc;
+    font-size: 11px;
+    font-weight: normal;
+    letter-spacing: 2px;
+    margin-bottom: 7px;
+}
+
+#soap-cards h2 small,
+#soap-result h2 small {
+    margin-left: 8px;
+    color: #7185a6;
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+/* 2 * (292 + 18) + 1 * 8 = 628 <= 860 */
+#read-list .soap-card {
+    position: relative;
+    float: left;
+    width: 292px;
+    height: 30px;
+    margin-right: 8px;
+    padding: 6px 8px;
+    border: 1px solid #1e2735;
+    background-color: #0d121c;
+}
+
+#read-list .soap-card:last-child {
+    margin-right: 0;
+}
+
+.soap-card-label {
+    color: #e8edf5;
+    font-size: 11px;
+    line-height: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.soap-card-detail {
+    margin-top: 6px;
+    color: #7185a6;
+    font-size: 9px;
+    line-height: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.soap-card.focused {
+    background-color: #1b293c;
+    border-color: #8daedc;
+    outline: 2px solid #8daedc;
+    outline-offset: -2px;
+}
+
+.soap-card.focused .soap-card-label {
+    color: #ffffff;
+}
+
+.soap-card.busy {
+    border-color: #a8692d;
+}
+
+#soap-result {
+    position: absolute;
+    left: 0;
+    top: 162px;
+    width: 860px;
+    height: 268px;
+    padding: 8px 10px;
+    border: 1px solid #1e2735;
+    background-color: #0a0f18;
+}
+
+#soap-result-table {
+    width: 838px;
+    height: 218px;
+    overflow: hidden;
+}
+
+.soap-empty,
+.soap-message {
+    padding-top: 60px;
+    color: #7185a6;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+.soap-message.blocked {
+    color: #ffc27a;
+}
+
+.soap-message.error {
+    color: #ff8f8f;
+}
+
+.soap-row {
+    position: relative;
+    height: 20px;
+    border-bottom: 1px solid #151c28;
+}
+
+.soap-row-key {
+    position: absolute;
+    left: 0;
+    top: 4px;
+    width: 150px;
+    color: #7185a6;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.soap-row-value {
+    position: absolute;
+    left: 158px;
+    right: 0;
+    top: 3px;
+    height: 16px;
+    color: #e8edf5;
+    font-size: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.soap-row-value.good {
+    color: #6ee7a8;
+}
+
+.soap-row-value.bad {
+    color: #ff8f8f;
+}
+
+#soap-focus {
+    position: absolute;
+    left: 0;
+    top: 440px;
+    width: 860px;
+    height: 38px;
+    padding: 4px 10px;
+    border-top: 1px solid #1e2735;
+    border-bottom: 1px solid #1e2735;
+}
+
+#soap-focus-title {
+    color: #ffffff;
+    font-size: 12px;
+    line-height: 14px;
+}
+
+#soap-focus-detail {
+    margin-top: 5px;
+    color: #7185a6;
+    font-size: 9px;
+    line-height: 11px;
+}
+
+#footer {
+    left: 50px;
+    bottom: 20px;
+    width: 860px;
+}
+
+#footer #status {
+    left: 118px;
+    max-width: 420px;
+    color: #91a9ce;
+    white-space: nowrap;
+}
+
+#footer #soap-keyhint {
+    right: 0;
+    max-width: 340px;
+    white-space: nowrap;
+}
+
+#remote-focus {
+    position: absolute;
+    left: -50px;
+    top: -50px;
+    width: 1px;
+    height: 1px;
+}
+
+body.mock-mode #app {
+    background-color: #060910;
+}

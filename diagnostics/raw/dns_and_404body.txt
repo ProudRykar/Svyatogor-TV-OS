@@ -1,0 +1,26 @@
+=== reverse DNS via router ===
+;; communications error to 192.168.88.1#53: connection refused
+;; communications error to 192.168.88.1#53: connection refused
+;; communications error to 192.168.88.1#53: connection refused
+;; no servers could be reached
+=== reverse DNS system ===
+;; communications error to 8.8.8.8#53: connection refused
+;; communications error to 8.8.8.8#53: connection refused
+;; communications error to 8.8.8.8#53: connection refused
+=== host ===
+;; communications error to 192.168.88.1#53: connection refused
+;; communications error to 192.168.88.1#53: connection refused
+;; no servers could be reached
+=== port 80 root 404 body ===
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+         "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <title>404 - Not Found</title>
+ </head>
+ <body>
+  <h1>404 - Not Found</h1>
+ </body>
+</html>
+

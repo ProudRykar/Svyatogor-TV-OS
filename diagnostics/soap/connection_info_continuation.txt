@@ -1,0 +1,24 @@
+=== Preparation: parsing downloaded XML ===
+  MainTVAgent2       serviceType=urn:samsung.com:service:MainTVAgent2:1 controlURL=/smp_12_ actions_in_scpd=61
+  RenderingControl   serviceType=urn:schemas-upnp-org:service:RenderingControl:1 controlURL=/smp_20_ actions_in_scpd=18
+  ConnectionManager  serviceType=urn:schemas-upnp-org:service:ConnectionManager:1 controlURL=/smp_23_ actions_in_scpd=5
+  AVTransport        serviceType=urn:schemas-upnp-org:service:AVTransport:1 controlURL=/smp_26_ actions_in_scpd=16
+=== Starting read-only SOAP requests (timeout=5s, interval>=0.5s) ===
+
+[PREPARE] action=GetCurrentConnectionInfo
+          url=http://192.168.88.249:7676/smp_23_
+          SOAPAction="urn:schemas-upnp-org:service:ConnectionManager:1#GetCurrentConnectionInfo"
+          arguments={"ConnectionID": "0"}
+          read-only reason: SCPD: no input args for GetProtocolInfo/GetCurrentConnectionIDs; GetCurrentConnectionInfo takes only a ConnectionID obtained from a previous read; no Prepare/Complete. ConnectionID=0 taken from GetCurrentConnectionIDs.
+[SUCCESS    ] ConnectionManager  GetCurrentConnectionInfo         http=200 out={"RcsID": "0", "AVTransportID": "0", "ProtocolInfo": "", "PeerConnectionManager": "", "PeerConnectionID": "-1", "Direction": "Output", "Status": "Unknown"}
+
+
+=== DONE. results.json: /home/proudrykar/Develop/TV_proshivka/diagnostics/report/results.json ===
+{
+  "SUCCESS": 25,
+  "SOAP_FAULT": 0,
+  "HTTP_ERROR": 2,
+  "TIMEOUT": 3,
+  "SKIPPED": 0,
+  "PARSE_ERROR": 0
+}

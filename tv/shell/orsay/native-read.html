@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+
+    <title>Svyatogor TV OS - Native Read Test</title>
+
+    <!-- Samsung Orsay Common API and documented legacy WebAPI module. -->
+    <script type="text/javascript" src="$MANAGER_WIDGET/Common/API/Widget.js"></script>
+    <script type="text/javascript" src="$MANAGER_WIDGET/Common/API/TVKeyValue.js"></script>
+    <script type="text/javascript" src="$MANAGER_WIDGET/Common/webapi/1.0/webapis.js"></script>
+
+    <!-- Svyatogor Runtime: one input path, explicit provider registration. -->
+    <script type="text/javascript" src="js/runtime/api-registry.js"></script>
+    <script type="text/javascript" src="js/runtime/input-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/control-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/native-read-provider.js"></script>
+    <script type="text/javascript" src="js/runtime/apps-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/application-registry.js"></script>
+    <script type="text/javascript" src="js/runtime/application-runtime.js"></script>
+    <script type="text/javascript" src="js/runtime/svyatogor-apps.js"></script>
+    <script type="text/javascript" src="js/runtime/runtime.js"></script>
+    <script type="text/javascript" src="js/navigation.js"></script>
+    <script type="text/javascript" src="js/native-read.js"></script>
+
+    <link rel="stylesheet" type="text/css" href="css/main.css">
+    <link rel="stylesheet" type="text/css" href="css/native-read.css">
+</head>
+
+<body onload="NativeRead.onLoad();">
+
+    <div id="app">
+
+        <header id="header">
+            <div id="logo">SVYATOGOR · NATIVE READ</div>
+            <div id="version">READ-ONLY LEGACY API</div>
+        </header>
+
+        <div id="mock-banner" class="mock-banner" style="display:none;">
+            MOCK MODE · NO SAMSUNG API CALLS
+        </div>
+
+        <main id="main">
+            <section id="native-hero">
+                <div id="native-eyebrow">SAMSUNG LEGACY WEBAPI PROBE</div>
+                <h1>Native чтение</h1>
+                <div id="native-policy">ENTER ONLY · READ-ONLY · NO SOAP · NO CONTROL</div>
+            </section>
+
+            <section id="native-cards">
+                <h2>READ METHODS <small>↑/↓ СТРОКА · ←/→ КАРТОЧКА · ENTER ЗАПРОС</small></h2>
+                <div id="native-list" class="item-row"></div>
+            </section>
+
+            <section id="native-result">
+                <h2>LAST RESULT <small>ТОЛЬКО ПОДТВЕРЖДЁННЫЙ ОТВЕТ API</small></h2>
+                <div id="native-result-table">
+                    <div class="native-empty">NO METHOD CALLED</div>
+                </div>
+            </section>
+
+            <div id="native-focus">
+                <div id="native-focus-title">READY</div>
+                <div id="native-focus-detail">Перемещение стрелками, ENTER вызывает выбранный read-only метод. Опрос при загрузке не выполняется.</div>
+            </div>
+        </main>
+
+        <footer id="footer">
+            <span>SVYATOGOR PROJECT</span>
+            <span id="status">NATIVE READ READY</span>
+            <span id="native-keyhint">↑/↓/←/→ ВЫБОР · ENTER ЗАПРОС · ESC НАЗАД · BACKSPACE ВЫХОД</span>
+        </footer>
+
+        <a href="javascript:void(0);" id="remote-focus"></a>
+
+    </div>
+
+</body>
+</html>

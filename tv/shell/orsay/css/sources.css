@@ -1,0 +1,196 @@
+/* Svyatogor TV OS - read-only Sources skin (native 960x540). */
+
+html,
+body {
+    background-color: #060910;
+}
+
+#app {
+    background-color: #060910;
+}
+
+#header {
+    left: 50px;
+    top: 24px;
+    width: 860px;
+    height: 50px;
+    border-bottom: 1px solid #1e2735;
+}
+
+#logo {
+    left: 0;
+    top: 2px;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: #ffffff;
+}
+
+#version {
+    right: 0;
+    top: 29px;
+    color: #69758a;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.mock-banner {
+    position: absolute;
+    left: 50px;
+    top: 78px;
+    width: 860px;
+    height: 18px;
+    border: 1px solid #a8692d;
+    background-color: #2a1c0d;
+    color: #ffc27a;
+    font-size: 9px;
+    line-height: 16px;
+    letter-spacing: 1px;
+}
+
+#main {
+    position: absolute;
+    left: 50px;
+    top: 100px;
+    width: 860px;
+}
+
+#sources-hero {
+    position: relative;
+    width: 860px;
+    height: 76px;
+}
+
+#sources-eyebrow {
+    color: #6ee7a8;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+#sources-hero h1 {
+    margin-top: 4px;
+    font-size: 28px;
+    font-weight: normal;
+    color: #ffffff;
+}
+
+#sources-policy {
+    margin-top: 4px;
+    color: #8490a4;
+    font-size: 10px;
+}
+
+#sources-list-section {
+    position: absolute;
+    left: 0;
+    top: 84px;
+    width: 860px;
+}
+
+#sources-list-section h2 {
+    color: #8daedc;
+    font-size: 11px;
+    font-weight: normal;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+#sources-list-section h2 small {
+    margin-left: 8px;
+    color: #7185a6;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.source-row {
+    position: relative;
+    height: 38px;
+    margin-bottom: 5px;
+    padding: 6px 12px;
+    border: 1px solid #1e2735;
+    background-color: #0d121c;
+}
+
+.source-row.current {
+    border-color: #3a6a4d;
+}
+
+.source-row.focused {
+    background-color: #1b293c;
+    border-color: #8daedc;
+    outline: 2px solid #8daedc;
+    outline-offset: -2px;
+}
+
+.source-name {
+    color: #ffffff;
+    font-size: 13px;
+    line-height: 15px;
+}
+
+.source-id {
+    position: absolute;
+    left: 180px;
+    top: 12px;
+    color: #8490a4;
+    font-size: 10px;
+}
+
+.source-status {
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    color: #6ee7a8;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+#sources-focus {
+    position: absolute;
+    left: 0;
+    top: 350px;
+    width: 860px;
+    height: 56px;
+    padding: 8px 12px;
+    border: 1px solid #1e2735;
+    background-color: #0b0f17;
+}
+
+#sources-focus-title {
+    color: #8daedc;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+#sources-focus-detail {
+    margin-top: 5px;
+    color: #8490a4;
+    font-size: 10px;
+}
+
+#footer {
+    left: 50px;
+    bottom: 20px;
+    width: 860px;
+}
+
+#footer #status {
+    left: 118px;
+    max-width: 420px;
+    color: #91a9ce;
+    white-space: nowrap;
+}
+
+#footer #sources-keyhint {
+    right: 0;
+    max-width: 340px;
+    white-space: nowrap;
+}
+
+#remote-focus {
+    position: absolute;
+    left: -50px;
+    top: -50px;
+    width: 1px;
+    height: 1px;
+}

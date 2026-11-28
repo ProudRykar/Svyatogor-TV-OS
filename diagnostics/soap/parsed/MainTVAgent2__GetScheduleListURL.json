@@ -1,0 +1,20 @@
+{
+  "service": "MainTVAgent2",
+  "action": "GetScheduleListURL",
+  "control_url": "/smp_12_",
+  "soap_action": "\"urn:samsung.com:service:MainTVAgent2:1#GetScheduleListURL\"",
+  "http_status": 200,
+  "success": true,
+  "duration_ms": 22,
+  "input_arguments": {},
+  "output_arguments": {
+    "Result": "OK",
+    "ScheduleListURL": "http://192.168.88.249:9090/BinaryBlob/3/ScheduleList.dat"
+  },
+  "raw_response_file": "/home/proudrykar/Develop/TV_proshivka/diagnostics/soap/raw/MainTVAgent2__GetScheduleListURL.response.xml",
+  "error": null,
+  "safety_classification": "READ_ONLY",
+  "status": "SUCCESS",
+  "soap_fault": null,
+  "retries": 0
+}

@@ -1,0 +1,27 @@
+{
+  "service": "ConnectionManager",
+  "action": "GetCurrentConnectionInfo",
+  "control_url": "/smp_23_",
+  "soap_action": "\"urn:schemas-upnp-org:service:ConnectionManager:1#GetCurrentConnectionInfo\"",
+  "http_status": 200,
+  "success": true,
+  "duration_ms": 5,
+  "input_arguments": {
+    "ConnectionID": "0"
+  },
+  "output_arguments": {
+    "RcsID": "0",
+    "AVTransportID": "0",
+    "ProtocolInfo": "",
+    "PeerConnectionManager": "",
+    "PeerConnectionID": "-1",
+    "Direction": "Output",
+    "Status": "Unknown"
+  },
+  "raw_response_file": "/home/proudrykar/Develop/TV_proshivka/diagnostics/soap/raw/ConnectionManager__GetCurrentConnectionInfo.response.xml",
+  "error": null,
+  "safety_classification": "READ_ONLY",
+  "status": "SUCCESS",
+  "soap_fault": null,
+  "retries": 0
+}

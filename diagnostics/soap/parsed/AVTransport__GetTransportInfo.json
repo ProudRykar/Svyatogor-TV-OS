@@ -1,0 +1,23 @@
+{
+  "service": "AVTransport",
+  "action": "GetTransportInfo",
+  "control_url": "/smp_26_",
+  "soap_action": "\"urn:schemas-upnp-org:service:AVTransport:1#GetTransportInfo\"",
+  "http_status": 200,
+  "success": true,
+  "duration_ms": 5,
+  "input_arguments": {
+    "InstanceID": "0"
+  },
+  "output_arguments": {
+    "CurrentTransportState": "NO_MEDIA_PRESENT",
+    "CurrentTransportStatus": "OK",
+    "CurrentSpeed": "1"
+  },
+  "raw_response_file": "/home/proudrykar/Develop/TV_proshivka/diagnostics/soap/raw/AVTransport__GetTransportInfo.response.xml",
+  "error": null,
+  "safety_classification": "READ_ONLY",
+  "status": "SUCCESS",
+  "soap_fault": null,
+  "retries": 0
+}

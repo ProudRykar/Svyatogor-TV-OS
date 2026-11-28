@@ -1,0 +1,8 @@
+HTTP_STATUS: 200
+URL: http://192.168.88.249:7676/smp_12_
+SOAPAction: "urn:samsung.com:service:MainTVAgent2:1#GetAVOffStatus"
+Content-Length: 335
+Content-Type: text/xml; charset="utf-8"
+EXT: 
+SERVER: UPnP/1.0
+Connection: close

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+
+    <title>Svyatogor TV OS - Apps</title>
+
+    <script type="text/javascript" src="$MANAGER_WIDGET/Common/API/Widget.js"></script>
+    <script type="text/javascript" src="$MANAGER_WIDGET/Common/API/TVKeyValue.js"></script>
+
+    <script type="text/javascript" src="js/runtime/api-registry.js"></script>
+    <script type="text/javascript" src="js/runtime/input-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/control-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/apps-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/application-registry.js"></script>
+    <script type="text/javascript" src="js/runtime/application-runtime.js"></script>
+    <script type="text/javascript" src="js/runtime/svyatogor-apps.js"></script>
+    <script type="text/javascript" src="js/runtime/runtime.js"></script>
+    <script type="text/javascript" src="js/navigation.js"></script>
+    <script type="text/javascript" src="js/apps.js"></script>
+
+    <link rel="stylesheet" type="text/css" href="css/main.css">
+    <link rel="stylesheet" type="text/css" href="css/apps.css">
+</head>
+
+<body onload="Apps.onLoad();">
+
+    <div id="app">
+
+        <header id="header">
+            <div id="logo">SVYATOGOR · APPS</div>
+            <div id="version">ORSAY APPS MANAGER</div>
+        </header>
+
+        <div id="mock-banner" class="mock-banner" style="display:none;">
+            MOCK MODE · NO APP OPERATIONS
+        </div>
+
+        <main id="main">
+            <section id="apps-hero">
+                <div id="apps-eyebrow">INSTALLED WIDGET CATALOG · READ-ONLY</div>
+                <h1>Приложения</h1>
+                <div id="apps-policy">NO INSTALL · NO UNINSTALL · NO DIAL · NO KEY INJECTION · NO SEF</div>
+            </section>
+
+            <section id="apps-section">
+                <h2>CATALOG <small>↑/↓ ВЫБОР · ENTER ДЕТАЛИ/ЗАПУСК · ESC НАЗАД</small></h2>
+                <div id="apps-list"></div>
+            </section>
+
+            <div id="apps-focus">
+                <div id="apps-focus-title">READY</div>
+                <div id="apps-focus-detail">Список приложений и запуск доступны только через подтверждённый Orsay API.</div>
+            </div>
+        </main>
+
+        <footer id="footer">
+            <span>SVYATOGOR PROJECT</span>
+            <span id="status">APPS READY</span>
+            <span id="apps-keyhint">↑/↓ ВЫБОР · ENTER ДЕТАЛИ · ESC НАЗАД · BACKSPACE ВЫХОД</span>
+        </footer>
+
+        <a href="javascript:void(0);" id="remote-focus"></a>
+
+    </div>
+
+</body>
+</html>

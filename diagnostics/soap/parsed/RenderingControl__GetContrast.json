@@ -1,0 +1,21 @@
+{
+  "service": "RenderingControl",
+  "action": "GetContrast",
+  "control_url": "/smp_20_",
+  "soap_action": "\"urn:schemas-upnp-org:service:RenderingControl:1#GetContrast\"",
+  "http_status": 200,
+  "success": true,
+  "duration_ms": 7,
+  "input_arguments": {
+    "InstanceID": "0"
+  },
+  "output_arguments": {
+    "CurrentContrast": "65"
+  },
+  "raw_response_file": "/home/proudrykar/Develop/TV_proshivka/diagnostics/soap/raw/RenderingControl__GetContrast.response.xml",
+  "error": null,
+  "safety_classification": "READ_ONLY",
+  "status": "SUCCESS",
+  "soap_fault": null,
+  "retries": 0
+}

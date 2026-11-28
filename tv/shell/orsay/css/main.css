@@ -1,0 +1,173 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #080b12;
+    color: #e8edf5;
+    font-family: Arial, sans-serif;
+}
+
+/*
+ * Native Orsay Widget viewport confirmed on UE32ES6307: 960x540 CSS pixels.
+ * The shell is authored directly in this coordinate space. No transform,
+ * no zoom, no artificial 0.5 downscale is applied to the interface.
+ */
+#app {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 960px;
+    height: 540px;
+    background-color: #080b12;
+}
+
+#header {
+    position: absolute;
+    left: 50px;
+    top: 33px;
+    width: 860px;
+    height: 35px;
+    border-bottom: 1px solid #252c39;
+}
+
+#logo {
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+#version {
+    position: absolute;
+    right: 0;
+    top: 6px;
+    color: #69758a;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+#main {
+    position: absolute;
+    left: 50px;
+    top: 100px;
+    width: 860px;
+}
+
+#welcome {
+    position: absolute;
+    left: 0;
+    top: 10px;
+    width: 325px;
+}
+
+.eyebrow {
+    color: #7185a6;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+#welcome h1 {
+    margin-top: 12px;
+    font-size: 38px;
+    font-weight: normal;
+    letter-spacing: 1px;
+}
+
+#welcome p {
+    margin-top: 10px;
+    color: #8490a4;
+    font-size: 12px;
+}
+
+#menu {
+    position: absolute;
+    left: 425px;
+    top: 0;
+    width: 350px;
+}
+
+.menu-item {
+    position: relative;
+    width: 350px;
+    height: 55px;
+    margin-bottom: 6px;
+    background-color: #111722;
+    border-left: 3px solid #252e3d;
+}
+
+.menu-item.selected {
+    background-color: #1b293c;
+    border-left: 3px solid #8daedc;
+}
+
+.menu-number {
+    position: absolute;
+    left: 14px;
+    top: 20px;
+    color: #65748b;
+    font-size: 10px;
+}
+
+.menu-title {
+    position: absolute;
+    left: 50px;
+    top: 11px;
+    font-size: 14px;
+}
+
+.menu-description {
+    position: absolute;
+    left: 50px;
+    top: 31px;
+    color: #78869c;
+    font-size: 10px;
+}
+
+.menu-item.selected .menu-title {
+    color: #ffffff;
+}
+
+#footer {
+    position: absolute;
+    left: 50px;
+    bottom: 28px;
+    width: 860px;
+    height: 18px;
+    color: #68758a;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+#footer span {
+    position: absolute;
+    top: 0;
+}
+
+#footer span:nth-child(1) {
+    left: 0;
+}
+
+#footer span:nth-child(2) {
+    left: 325px;
+    color: #91a9ce;
+}
+
+#footer span:nth-child(3) {
+    right: 0;
+}
+
+#remote-focus {
+    position: absolute;
+    left: -50px;
+    top: -50px;
+    width: 1px;
+    height: 1px;
+}

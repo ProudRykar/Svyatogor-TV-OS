@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?><s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" s:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/">
+<s:Body>
+<u:GetChannelListURLResponse xmlns:u="urn:samsung.com:service:MainTVAgent2:1"><Result>OK</Result><ChannelListVersion>249</ChannelListVersion><SupportChannelList>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; ?&gt;&lt;SupportChannelList&gt;&lt;ChListInfo&gt;&lt;ChListType&gt;0x01&lt;/ChListType&gt;&lt;Sort&gt;Number&lt;/Sort&gt;&lt;/ChListInfo&gt;&lt;ChListInfo&gt;&lt;ChListType&gt;0x03&lt;/ChListType&gt;&lt;Sort&gt;Number&lt;/Sort&gt;&lt;/ChListInfo&gt;&lt;ChListInfo&gt;&lt;ChListType&gt;0x04&lt;/ChListType&gt;&lt;Sort&gt;Number&lt;/Sort&gt;&lt;/ChListInfo&gt;&lt;ChListInfo&gt;&lt;ChListType&gt;0x06&lt;/ChListType&gt;&lt;Sort&gt;Number&lt;/Sort&gt;&lt;/ChListInfo&gt;&lt;/SupportChannelList&gt;</SupportChannelList><ChannelListURL>http://192.168.88.249:9090/BinaryBlob/2/ChannelList.dat</ChannelListURL><ChannelListType>0x01</ChannelListType><Sort>Number</Sort></u:GetChannelListURLResponse>
+</s:Body>
+</s:Envelope>

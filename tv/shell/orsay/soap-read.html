@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+
+    <title>Svyatogor TV OS - Device SOAP Read Test</title>
+
+    <!-- Samsung Orsay Common API. Missing scripts degrade to Mock Mode. -->
+    <script type="text/javascript" src="$MANAGER_WIDGET/Common/API/Widget.js"></script>
+    <script type="text/javascript" src="$MANAGER_WIDGET/Common/API/TVKeyValue.js"></script>
+
+    <!-- Svyatogor Runtime: one input path, no automatic provider registration. -->
+    <script type="text/javascript" src="js/runtime/api-registry.js"></script>
+    <script type="text/javascript" src="js/runtime/input-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/control-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/real-renderingcontrol-provider.js"></script>
+    <script type="text/javascript" src="js/runtime/apps-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/application-registry.js"></script>
+    <script type="text/javascript" src="js/runtime/application-runtime.js"></script>
+    <script type="text/javascript" src="js/runtime/svyatogor-apps.js"></script>
+    <script type="text/javascript" src="js/runtime/runtime.js"></script>
+    <script type="text/javascript" src="js/navigation.js"></script>
+    <script type="text/javascript" src="js/soap-read.js"></script>
+
+    <link rel="stylesheet" type="text/css" href="css/main.css">
+    <link rel="stylesheet" type="text/css" href="css/soap-read.css">
+</head>
+
+<body onload="SoapRead.onLoad();">
+
+    <div id="app">
+
+        <header id="header">
+            <div id="logo">SVYATOGOR · SOAP READ</div>
+            <div id="version">READ-ONLY DEVICE TEST</div>
+        </header>
+
+        <div id="mock-banner" class="mock-banner" style="display:none;">
+            MOCK MODE · NO XHR · NO TV OPERATIONS
+        </div>
+
+        <main id="main">
+            <section id="soap-hero">
+                <div id="soap-eyebrow">DEVICE-SIDE TRANSPORT PROBE</div>
+                <h1>SOAP чтение</h1>
+                <div id="soap-policy">GET VOLUME / GET MUTE · ENTER ONLY · NO CONTROL</div>
+            </section>
+
+            <section id="soap-cards">
+                <h2>READ ACTIONS <small>ВЫБЕРИТЕ СТРЕЛКАМИ · ENTER ДЛЯ ЗАПРОСА</small></h2>
+                <div id="read-list" class="item-row"></div>
+            </section>
+
+            <section id="soap-result">
+                <h2>LAST REQUEST <small>ТОЛЬКО ФАКТЫ, КОТОРЫЕ ВИДЕН БРАУЗЕР</small></h2>
+                <div id="soap-result-table">
+                    <div class="soap-empty">REQUEST NOT STARTED</div>
+                </div>
+            </section>
+
+            <div id="soap-focus">
+                <div id="soap-focus-title">READY</div>
+                <div id="soap-focus-detail">ENTER на карточке создаёт один SOAP-запрос; повторный ENTER во время запроса игнорируется.</div>
+            </div>
+        </main>
+
+        <footer id="footer">
+            <span>SVYATOGOR PROJECT</span>
+            <span id="status">SOAP READ READY</span>
+            <span id="soap-keyhint">↑/↓ ВЫБОР · ENTER ЗАПРОС · ESC НАЗАД · BACKSPACE ВЫХОД</span>
+        </footer>
+
+        <a href="javascript:void(0);" id="remote-focus"></a>
+
+    </div>
+
+</body>
+</html>

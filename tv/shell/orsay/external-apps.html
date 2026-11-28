@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+
+    <title>Svyatogor TV OS - External Apps Research</title>
+
+    <script type="text/javascript" src="$MANAGER_WIDGET/Common/API/Widget.js"></script>
+    <script type="text/javascript" src="$MANAGER_WIDGET/Common/API/TVKeyValue.js"></script>
+
+    <script type="text/javascript" src="js/runtime/api-registry.js"></script>
+    <script type="text/javascript" src="js/runtime/input-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/tv-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/system-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/media-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/control-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/apps-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/application-registry.js"></script>
+    <script type="text/javascript" src="js/runtime/application-runtime.js"></script>
+    <script type="text/javascript" src="js/runtime/svyatogor-apps.js"></script>
+    <script type="text/javascript" src="js/runtime/runtime.js"></script>
+    <script type="text/javascript" src="js/runtime/external-apps-provider.js"></script>
+    <script type="text/javascript" src="js/navigation.js"></script>
+    <script type="text/javascript" src="js/external-apps.js"></script>
+
+    <link rel="stylesheet" type="text/css" href="css/main.css">
+    <link rel="stylesheet" type="text/css" href="css/external-apps.css">
+</head>
+
+<body onload="ExternalApps.onLoad();">
+
+    <div id="app">
+        <header id="header">
+            <div id="logo">SVYATOGOR · EXTERNAL APPS</div>
+            <div id="version">READ-ONLY RESEARCH</div>
+        </header>
+
+        <div id="mock-banner" class="mock-banner" style="display:none;">
+            MOCK MODE · NO SAMSUNG API CALLS · NO LAUNCH
+        </div>
+
+        <main id="main">
+            <section id="external-hero">
+                <div id="external-eyebrow">ORSAY 2012 · UE32ES6307 · 2007.0</div>
+                <h1>Внешние приложения</h1>
+                <div id="external-policy">ТОЛЬКО ЧТЕНИЕ · runSearchWidget() НЕ ВЫЗЫВАЕТСЯ АВТОМАТИЧЕСКИ</div>
+            </section>
+
+            <section id="external-list-section">
+                <h2>РЕЗУЛЬТАТЫ ИССЛЕДОВАНИЯ <small>↑/↓ ВЫБОР · ENTER ДЕТАЛИ/ПОДГОТОВКА · ESC НАЗАД</small></h2>
+                <div id="external-apps-list"></div>
+            </section>
+
+            <div id="external-focus">
+                <div id="external-focus-title">READY</div>
+                <div id="external-focus-detail">Выберите строку для просмотра деталей.</div>
+            </div>
+        </main>
+
+        <footer id="footer">
+            <span>SVYATOGOR PROJECT</span>
+            <span id="status">INSPECTION READY</span>
+            <span id="external-apps-keyhint">↑/↓ · ENTER · ESC · BACKSPACE</span>
+        </footer>
+
+        <a href="javascript:void(0);" id="remote-focus"></a>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+
+    <title>Svyatogor TV OS - Application Runtime</title>
+
+    <script type="text/javascript" src="$MANAGER_WIDGET/Common/API/Widget.js"></script>
+    <script type="text/javascript" src="$MANAGER_WIDGET/Common/API/TVKeyValue.js"></script>
+
+    <script type="text/javascript" src="js/runtime/api-registry.js"></script>
+    <script type="text/javascript" src="js/runtime/input-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/apps-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/application-registry.js"></script>
+    <script type="text/javascript" src="js/runtime/application-runtime.js"></script>
+    <script type="text/javascript" src="js/runtime/svyatogor-apps.js"></script>
+    <script type="text/javascript" src="js/runtime/runtime.js"></script>
+    <script type="text/javascript" src="js/navigation.js"></script>
+    <script type="text/javascript" src="js/runtime-apps-screen.js"></script>
+
+    <link rel="stylesheet" type="text/css" href="css/main.css">
+    <link rel="stylesheet" type="text/css" href="css/runtime-apps.css">
+</head>
+
+<body onload="RuntimeApps.onLoad();">
+
+    <div id="app">
+
+        <header id="header">
+            <div id="logo">SVYATOGOR · APPLICATION RUNTIME</div>
+            <div id="version">SINGLE RUNTIME API</div>
+        </header>
+
+        <div id="mock-banner" class="mock-banner" style="display:none;">
+            MOCK MODE · LOCAL RUNTIME ONLY · NO SAMSUNG API
+        </div>
+
+        <main id="main">
+
+            <section id="runtime-hero">
+                <div id="runtime-eyebrow">INTERNAL APPLICATIONS · ES5 / NO IFRAME</div>
+                <h1>Application Runtime</h1>
+                <div id="runtime-policy">REGISTER · LAUNCH · CLOSE · SWITCH · LIFECYCLE EVENTS</div>
+            </section>
+
+            <section id="runtime-list-section">
+                <h2>REGISTRY <small>↑/↓ ВЫБОР · ←/→ ПЕРЕКЛЮЧЕНИЕ · ENTER ЗАПУСК · ESC НАЗАД</small></h2>
+                <div id="runtime-apps-list"></div>
+            </section>
+
+            <section id="runtime-state-section">
+                <h2>ACTIVE APPLICATION</h2>
+                <div id="runtime-state-grid">
+                    <div><span>ID</span><b id="runtime-active-id">—</b></div>
+                    <div><span>STATE</span><b id="runtime-active-state">—</b></div>
+                    <div><span>ENTRY</span><b id="runtime-active-entry">—</b></div>
+                    <div><span>LAST ACTION</span><b id="runtime-last-action">READY</b></div>
+                </div>
+                <div id="runtime-focus-detail">Выберите приложение и нажмите ENTER.</div>
+            </section>
+
+            <section id="runtime-events-section">
+                <h2>LIFECYCLE EVENTS <small>RUNTIME EVENT BUS</small></h2>
+                <div id="runtime-events"></div>
+            </section>
+
+        </main>
+
+        <footer id="footer">
+            <span>SVYATOGOR PROJECT</span>
+            <span id="status">RUNTIME READY</span>
+            <span id="runtime-keyhint">↑/↓ ВЫБОР · ←/→ SWITCH · ENTER · ESC · BACKSPACE</span>
+        </footer>
+
+        <a href="javascript:void(0);" id="remote-focus"></a>
+
+    </div>
+
+</body>
+</html>

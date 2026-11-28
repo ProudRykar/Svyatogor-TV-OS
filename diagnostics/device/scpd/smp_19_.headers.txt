@@ -1,0 +1,8 @@
+HTTP_STATUS: 200
+URL: http://192.168.88.249:7676/smp_19_
+CONTENT-LANGUAGE: UTF-8
+CONTENT-TYPE: text/xml; charset="utf-8"
+CONTENT-LENGTH: 13331
+Date: Thu, 01 Jan 1970 00:28:00 GMT
+connection: close
+SERVER: SHP, UPnP/1.0, Samsung UPnP SDK/1.0

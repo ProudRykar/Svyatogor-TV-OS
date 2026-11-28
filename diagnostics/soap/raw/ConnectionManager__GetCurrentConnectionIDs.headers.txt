@@ -1,0 +1,8 @@
+HTTP_STATUS: 200
+URL: http://192.168.88.249:7676/smp_23_
+SOAPAction: "urn:schemas-upnp-org:service:ConnectionManager:1#GetCurrentConnectionIDs"
+Content-Length: 362
+Content-Type: text/xml; charset="utf-8"
+EXT: 
+SERVER: UPnP/1.0
+Connection: close

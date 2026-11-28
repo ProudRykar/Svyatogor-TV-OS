@@ -1,0 +1,23 @@
+{
+  "service": "AVTransport",
+  "action": "GetDeviceCapabilities",
+  "control_url": "/smp_26_",
+  "soap_action": "\"urn:schemas-upnp-org:service:AVTransport:1#GetDeviceCapabilities\"",
+  "http_status": 200,
+  "success": true,
+  "duration_ms": 9,
+  "input_arguments": {
+    "InstanceID": "0"
+  },
+  "output_arguments": {
+    "PlayMedia": "NETWORK,NONE",
+    "RecMedia": "NOT_IMPLEMENTED",
+    "RecQualityModes": "NOT_IMPLEMENTED"
+  },
+  "raw_response_file": "/home/proudrykar/Develop/TV_proshivka/diagnostics/soap/raw/AVTransport__GetDeviceCapabilities.response.xml",
+  "error": null,
+  "safety_classification": "READ_ONLY",
+  "status": "SUCCESS",
+  "soap_fault": null,
+  "retries": 0
+}

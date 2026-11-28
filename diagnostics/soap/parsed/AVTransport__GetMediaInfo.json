@@ -1,0 +1,29 @@
+{
+  "service": "AVTransport",
+  "action": "GetMediaInfo",
+  "control_url": "/smp_26_",
+  "soap_action": "\"urn:schemas-upnp-org:service:AVTransport:1#GetMediaInfo\"",
+  "http_status": 200,
+  "success": true,
+  "duration_ms": 12,
+  "input_arguments": {
+    "InstanceID": "0"
+  },
+  "output_arguments": {
+    "NrTracks": "0",
+    "MediaDuration": "0:00:00",
+    "CurrentURI": "",
+    "CurrentURIMetaData": "",
+    "NextURI": "NOT_IMPLEMENTED",
+    "NextURIMetaData": "NOT_IMPLEMENTED",
+    "PlayMedium": "NETWORK,NONE",
+    "RecordMedium": "NOT_IMPLEMENTED",
+    "WriteStatus": "NOT_IMPLEMENTED"
+  },
+  "raw_response_file": "/home/proudrykar/Develop/TV_proshivka/diagnostics/soap/raw/AVTransport__GetMediaInfo.response.xml",
+  "error": null,
+  "safety_classification": "READ_ONLY",
+  "status": "SUCCESS",
+  "soap_fault": null,
+  "retries": 0
+}

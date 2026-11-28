@@ -1,0 +1,69 @@
+port	scheme	method	path	http_code	content_type	size	curl_error
+80	http	GET	/	404	text/html	345	
+80	http	HEAD	/	404	text/html	0	
+80	http	OPTIONS	/	200	0		
+80	http	GET	/description.xml	403	text/html	345	
+80	http	GET	/rootDesc.xml	403	text/html	345	
+80	http	GET	/dmr.xml	403	text/html	345	
+80	http	GET	/upnp/description.xml	403	text/html	345	
+80	http	GET	/smp_2_	403	text/html	345	
+80	http	GET	/smp_4_	403	text/html	345	
+80	http	GET	/smp_6_	403	text/html	345	
+80	http	GET	/smp_10_	403	text/html	345	
+80	http	GET	/smp_18_	403	text/html	345	
+80	http	GET	/nservice/	403	text/html	345	
+80	http	GET	/config	403	text/html	345	
+80	http	GET	/config.xml	403	text/html	345	
+80	http	GET	/api/	400	0		
+80	http	GET	/ws/	400	0		
+9090	http	GET	/	200	application/octet-stream	0	
+9090	http	HEAD	/	200	application/octet-stream	0	
+9090	http	OPTIONS	/	200	application/octet-stream	0	
+9090	http	GET	/description.xml	200	application/octet-stream	0	
+9090	http	GET	/rootDesc.xml	200	application/octet-stream	0	
+9090	http	GET	/dmr.xml	200	application/octet-stream	0	
+9090	http	GET	/upnp/description.xml	200	application/octet-stream	0	
+9090	http	GET	/smp_2_	200	application/octet-stream	0	
+9090	http	GET	/smp_4_	200	application/octet-stream	0	
+9090	http	GET	/smp_6_	200	application/octet-stream	0	
+9090	http	GET	/smp_10_	200	application/octet-stream	0	
+9090	http	GET	/smp_18_	200	application/octet-stream	0	
+9090	http	GET	/nservice/	200	application/octet-stream	0	
+9090	http	GET	/config	200	application/octet-stream	0	
+9090	http	GET	/config.xml	200	application/octet-stream	0	
+9090	http	GET	/api/	200	application/octet-stream	0	
+9090	http	GET	/ws/	200	application/octet-stream	0	
+7676	http	GET	/	400	0		
+7676	http	HEAD	/	400	0		
+7676	http	OPTIONS	/	400	0		
+7676	http	GET	/description.xml	400	0		
+7676	http	GET	/rootDesc.xml	400	0		
+7676	http	GET	/dmr.xml	400	0		
+7676	http	GET	/upnp/description.xml	400	0		
+7676	http	GET	/smp_2_	401	0		
+7676	http	GET	/smp_4_	curl: (28) Operation timed out after 6001 milliseconds with 0 bytes received			
+7676	http	GET	/smp_6_	401	0		
+7676	http	GET	/smp_10_	401	0		
+7676	http	GET	/smp_18_	401	0		
+7676	http	GET	/nservice/	400	0		
+7676	http	GET	/config	400	0		
+7676	http	GET	/config.xml	400	0		
+7676	http	GET	/api/	400	0		
+7676	http	GET	/ws/	400	0		
+443	http	GET	/	curl: (52) Empty reply from server			
+443	http	HEAD	/	curl: (52) Empty reply from server			
+443	http	OPTIONS	/	curl: (52) Empty reply from server			
+443	http	GET	/description.xml	curl: (52) Empty reply from server			
+443	http	GET	/rootDesc.xml	curl: (52) Empty reply from server			
+443	http	GET	/dmr.xml	curl: (52) Empty reply from server			
+443	http	GET	/upnp/description.xml	curl: (52) Empty reply from server			
+443	http	GET	/smp_2_	curl: (52) Empty reply from server			
+443	http	GET	/smp_4_	curl: (52) Empty reply from server			
+443	http	GET	/smp_6_	curl: (52) Empty reply from server			
+443	http	GET	/smp_10_	curl: (52) Empty reply from server			
+443	http	GET	/smp_18_	curl: (52) Empty reply from server			
+443	http	GET	/nservice/	curl: (52) Empty reply from server			
+443	http	GET	/config	curl: (52) Empty reply from server			
+443	http	GET	/config.xml	curl: (52) Empty reply from server			
+443	http	GET	/api/	curl: (52) Empty reply from server			
+443	http	GET	/ws/	curl: (52) Empty reply from server			

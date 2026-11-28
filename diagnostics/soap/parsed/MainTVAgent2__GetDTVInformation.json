@@ -1,0 +1,20 @@
+{
+  "service": "MainTVAgent2",
+  "action": "GetDTVInformation",
+  "control_url": "/smp_12_",
+  "soap_action": "\"urn:samsung.com:service:MainTVAgent2:1#GetDTVInformation\"",
+  "http_status": 200,
+  "success": true,
+  "duration_ms": 20,
+  "input_arguments": {},
+  "output_arguments": {
+    "Result": "OK",
+    "DTVInformation": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?><DTVInformation><SupportTVVersion>2012</SupportTVVersion><SupportGetAvailableActions>Yes</SupportGetAvailableActions><SupportBluetooth>Yes</SupportBluetooth><TargetLocation></TargetLocation><SupportAntMode>1,2,3</SupportAntMode><SupportChSort>Yes</SupportChSort><SupportChannelLock>Yes</SupportChannelLock><SupportChannelInfo>Yes</SupportChannelInfo><SupportChannelDelete>Yes</SupportChannelDelete><SupportEditNumMode><EditNumMode><NumMode>DIGITAL_SWAP</NumMode><MinValue>1</MinValue><MaxValue>9999</MaxValue></EditNumMode><EditNumMode><NumMode>ANALOG_INSERT</NumMode><MinValue>0</MinValue><MaxValue>99</MaxValue></EditNumMode></SupportEditNumMode><SupportRegionalVariant>No</SupportRegionalVariant><SupportPVR>Yes</SupportPVR><NumberOfRecord>1</NumberOfRecord><SupportDTV>Yes</SupportDTV></DTVInformation>"
+  },
+  "raw_response_file": "/home/proudrykar/Develop/TV_proshivka/diagnostics/soap/raw/MainTVAgent2__GetDTVInformation.response.xml",
+  "error": null,
+  "safety_classification": "READ_ONLY",
+  "status": "SUCCESS",
+  "soap_fault": null,
+  "retries": 0
+}

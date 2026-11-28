@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<widget>
+    <type>user</type>
+    <cpname>Svyatogor</cpname>
+    <ver>1.1020</ver>
+    <mgrver>1.000</mgrver>
+
+    <fullwidget>y</fullwidget>
+    <srcctl>n</srcctl>
+    <ticker>n</ticker>
+
+    <childlock>n</childlock>
+    <audiomute>n</audiomute>
+    <videomute>n</videomute>
+
+    <dcont>y</dcont>
+    <network>y</network>
+    <hubsite>n</hubsite>
+
+    <widgetname>Svyatogor TV OS</widgetname>
+    <description>Svyatogor Smart TV Shell</description>
+
+    <!--
+      Native Orsay Widget resolution confirmed on UE32ES6307: 960x540.
+      The visual design is authored directly in this coordinate space;
+      no runtime transform or zoom is applied. See widget.info.
+    -->
+    <width>960</width>
+    <height>540</height>
+
+    <author>
+        <name>Svyatogor Project</name>
+        <email></email>
+        <link></link>
+        <organization>Svyatogor</organization>
+    </author>
+</widget>

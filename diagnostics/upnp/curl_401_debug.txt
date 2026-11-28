@@ -1,0 +1,42 @@
+=== curl -v on 7676 (default headers) ===
+*   Trying 192.168.88.249:7676...
+* Established connection to 192.168.88.249 (192.168.88.249 port 7676) from 192.168.88.254 port 35084 
+* using HTTP/1.x
+> GET /smp_2_ HTTP/1.1
+> Host: 192.168.88.249:7676
+> User-Agent: curl/8.22.0
+> Accept: */*
+> 
+* Request completely sent off
+< HTTP/1.1 200 OK
+< CONTENT-LANGUAGE: UTF-8
+< CONTENT-TYPE: text/xml; charset="utf-8"
+< CONTENT-LENGTH: 1211
+< Date: Thu, 01 Jan 1970 00:16:51 GMT
+< connection: close
+< Application-URL: http://192.168.88.249:80/ws/app/
+< SERVER: SHP, UPnP/1.0, Samsung UPnP SDK/1.0
+< 
+{ [1211 bytes data]
+* shutting down connection #0
+
+=== curl -v with -H Accept: (empty) ===
+*   Trying 192.168.88.249:7676...
+* Established connection to 192.168.88.249 (192.168.88.249 port 7676) from 192.168.88.254 port 35094 
+* using HTTP/1.x
+> GET /smp_2_ HTTP/1.1
+> Host: 192.168.88.249:7676
+> User-Agent: curl/8.22.0
+> 
+* Request completely sent off
+< HTTP/1.1 200 OK
+< CONTENT-LANGUAGE: UTF-8
+< CONTENT-TYPE: text/xml; charset="utf-8"
+< CONTENT-LENGTH: 1211
+< Date: Thu, 01 Jan 1970 00:16:51 GMT
+< connection: close
+< Application-URL: http://192.168.88.249:80/ws/app/
+< SERVER: SHP, UPnP/1.0, Samsung UPnP SDK/1.0
+< 
+{ [1211 bytes data]
+* shutting down connection #0

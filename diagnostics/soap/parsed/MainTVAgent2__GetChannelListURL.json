@@ -1,0 +1,24 @@
+{
+  "service": "MainTVAgent2",
+  "action": "GetChannelListURL",
+  "control_url": "/smp_12_",
+  "soap_action": "\"urn:samsung.com:service:MainTVAgent2:1#GetChannelListURL\"",
+  "http_status": 200,
+  "success": true,
+  "duration_ms": 33,
+  "input_arguments": {},
+  "output_arguments": {
+    "Result": "OK",
+    "ChannelListVersion": "249",
+    "SupportChannelList": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?><SupportChannelList><ChListInfo><ChListType>0x01</ChListType><Sort>Number</Sort></ChListInfo><ChListInfo><ChListType>0x03</ChListType><Sort>Number</Sort></ChListInfo><ChListInfo><ChListType>0x04</ChListType><Sort>Number</Sort></ChListInfo><ChListInfo><ChListType>0x06</ChListType><Sort>Number</Sort></ChListInfo></SupportChannelList>",
+    "ChannelListURL": "http://192.168.88.249:9090/BinaryBlob/2/ChannelList.dat",
+    "ChannelListType": "0x01",
+    "Sort": "Number"
+  },
+  "raw_response_file": "/home/proudrykar/Develop/TV_proshivka/diagnostics/soap/raw/MainTVAgent2__GetChannelListURL.response.xml",
+  "error": null,
+  "safety_classification": "READ_ONLY",
+  "status": "SUCCESS",
+  "soap_fault": null,
+  "retries": 0
+}

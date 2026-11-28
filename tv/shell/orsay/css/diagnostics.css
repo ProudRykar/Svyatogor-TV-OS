@@ -1,0 +1,236 @@
+/* Svyatogor TV OS - diagnostics screen (native 960x540, ES5-era CSS only) */
+
+/*
+ * Fixed viewport for the diagnostics screen. Only #diag-scroll changes its
+ * scrollTop; #header and #footer are never moved. All sections are in the
+ * normal document flow inside #diag-content, so they can be long without
+ * overlapping or clipping each other.
+ */
+#diag-scroll {
+    position: absolute;
+    left: 50px;
+    top: 78px;
+    width: 860px;
+    height: 410px;
+    overflow: hidden;
+}
+
+#diag-content {
+    position: relative;
+    width: 860px;
+    padding-bottom: 12px;
+}
+
+.diag-section {
+    /* 840 content + 2*8 padding + 2 border = 858 <= 860 */
+    position: relative;
+    width: 840px;
+    margin-bottom: 10px;
+    padding: 8px;
+    border: 1px solid #252c39;
+    background-color: #0d121c;
+}
+
+.diag-section h2 {
+    color: #8daedc;
+    font-size: 11px;
+    font-weight: normal;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.mock-banner {
+    width: 840px;
+    margin-bottom: 10px;
+    padding: 6px 8px;
+    border: 1px solid #a8692d;
+    background-color: #2a1c0d;
+    color: #ffc27a;
+    font-size: 10px;
+    line-height: 13px;
+}
+
+/* Runtime Status: two status cards per row, no floats escaping the section. */
+#diagnostics-summary {
+    position: relative;
+    width: 840px;
+    overflow: hidden;
+}
+
+.diag-card {
+    position: relative;
+    float: left;
+    /* 400 + 2*8 padding + 2 border = 418; two cards + 4 gap = 840 */
+    width: 400px;
+    height: 42px;
+    margin-right: 4px;
+    margin-bottom: 4px;
+    border: 1px solid #252c39;
+    background-color: #111722;
+    padding: 8px;
+}
+
+.diag-label {
+    color: #7185a6;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.diag-value {
+    margin-top: 4px;
+    font-size: 11px;
+    color: #e8edf5;
+    word-wrap: break-word;
+}
+
+/* All diagnostic tables use fixed layout so long values wrap, never overflow. */
+.diag-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 10px;
+}
+
+.diag-table th,
+.diag-table td {
+    border: 1px solid #252c39;
+    padding: 2px 4px;
+    text-align: left;
+    vertical-align: top;
+    line-height: 12px;
+    word-wrap: break-word;
+}
+
+.diag-table th {
+    color: #8daedc;
+    font-weight: normal;
+    background-color: #111722;
+}
+
+.diag-yes {
+    color: #6ee7a8;
+}
+
+.diag-no {
+    color: #ff7a7a;
+}
+
+.diag-note {
+    color: #7185a6;
+    font-size: 9px;
+    word-wrap: break-word;
+}
+
+.diag-empty {
+    color: #7185a6;
+    font-size: 10px;
+    line-height: 13px;
+}
+
+.diag-error {
+    color: #ff9a9a;
+    font-size: 10px;
+    line-height: 13px;
+    margin-bottom: 3px;
+    word-wrap: break-word;
+}
+
+.diag-display-summary {
+    margin-top: 6px;
+    color: #91a9ce;
+    font-size: 10px;
+    line-height: 13px;
+}
+
+.diag-panel-warning {
+    color: #ff9a9a;
+    margin-top: 2px;
+}
+
+/* Explicit widths per table keep headers readable at 960x540. */
+#diag-display .diag-table th:first-child,
+#diag-display .diag-table td:first-child {
+    width: 32%;
+}
+
+#diag-display .diag-table th:nth-child(2),
+#diag-display .diag-table td:nth-child(2) {
+    width: 22%;
+}
+
+#diag-display .diag-table th:nth-child(3),
+#diag-display .diag-table td:nth-child(3) {
+    width: 46%;
+}
+
+#diag-apis .diag-table th:first-child,
+#diag-apis .diag-table td:first-child {
+    width: 20%;
+}
+
+#diag-apis .diag-table th:nth-child(2),
+#diag-apis .diag-table td:nth-child(2) {
+    width: 12%;
+}
+
+#diag-apis .diag-table th:nth-child(3),
+#diag-apis .diag-table td:nth-child(3) {
+    width: 10%;
+}
+
+#diag-apis .diag-table th:nth-child(4),
+#diag-apis .diag-table td:nth-child(4) {
+    width: 16%;
+}
+
+#diag-apis .diag-table th:nth-child(5),
+#diag-apis .diag-table td:nth-child(5) {
+    width: 42%;
+}
+
+#diag-capabilities .diag-table th:first-child,
+#diag-capabilities .diag-table td:first-child {
+    width: 30%;
+}
+
+#diag-capabilities .diag-table th:nth-child(2),
+#diag-capabilities .diag-table td:nth-child(2) {
+    width: 42%;
+}
+
+#diag-capabilities .diag-table th:nth-child(3),
+#diag-capabilities .diag-table td:nth-child(3) {
+    width: 28%;
+}
+
+#diag-events .diag-table th:first-child,
+#diag-events .diag-table td:first-child {
+    width: 14%;
+}
+
+#diag-events .diag-table th:nth-child(2),
+#diag-events .diag-table td:nth-child(2) {
+    width: 22%;
+}
+
+#diag-events .diag-table th:nth-child(3),
+#diag-events .diag-table td:nth-child(3) {
+    width: 64%;
+}
+
+/*
+ * Local Mock Mode only. The TV keeps position:absolute and overflow:hidden.
+ * In a desktop browser the fixed 960x540 shell is centered and the page may
+ * scroll if the browser window itself is smaller than the shell.
+ */
+body.mock-mode {
+    overflow: auto;
+    background-color: #05070b;
+}
+
+body.mock-mode #app {
+    position: relative;
+    left: 0;
+    top: 0;
+    margin: 0 auto;
+}

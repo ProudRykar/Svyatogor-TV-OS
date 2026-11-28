@@ -1,0 +1,4 @@
+# Nmap 7.993 scan initiated Fri Nov 27 23:21:18 2026 as: nmap -sT -Pn -p1-65535 --max-rate 1000 --max-retries 1 -oA nmap/nmap_fulltcp 192.168.88.249
+Host: 192.168.88.249 ()	Status: Up
+Host: 192.168.88.249 ()	Ports: 80/open/tcp//http///, 443/open/tcp//https///, 3697/open/tcp//nw-license///, 6000/open/tcp//X11///, 7676/open/tcp//imqbrokerd///, 9090/open/tcp//zeus-admin///, 55000/open/tcp/////, 55001/open/tcp/////	Ignored State: closed (65527)
+# Nmap done at Fri Nov 27 23:22:24 2026 -- 1 IP address (1 host up) scanned in 66.07 seconds

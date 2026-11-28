@@ -1,0 +1,395 @@
+/* Svyatogor TV OS - full Home Screen skin (native 960x540, ES5-era CSS only) */
+
+/*
+ * Home Screen overrides css/main.css on index.html only. Diagnostics keeps
+ * its own stylesheet and is not affected by these rules. Everything is
+ * authored directly in the confirmed 960x540 Orsay viewport: no transform,
+ * no zoom and no artificial scaling are used.
+ */
+html,
+body {
+    background-color: #060910;
+}
+
+#app {
+    background-color: #060910;
+}
+
+#header {
+    left: 50px;
+    top: 24px;
+    width: 860px;
+    height: 50px;
+    border-bottom: 1px solid #1e2735;
+}
+
+#logo {
+    left: 0;
+    top: 2px;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: #ffffff;
+}
+
+#logo span {
+    margin-left: 8px;
+    color: #8daedc;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+#source-indicator {
+    position: absolute;
+    left: 300px;
+    top: 8px;
+    width: 220px;
+    color: #7185a6;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+#source-indicator-value {
+    color: #6ee7a8;
+}
+
+#system-status {
+    position: absolute;
+    left: 530px;
+    top: 8px;
+    width: 130px;
+    color: #91a9ce;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+#clock {
+    position: absolute;
+    right: 0;
+    left: auto;
+    width: auto;
+    top: 2px;
+    text-align: right;
+    color: #e8edf5;
+    font-size: 16px;
+    letter-spacing: 2px;
+}
+
+#version {
+    right: 0;
+    top: 29px;
+    color: #69758a;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.mock-banner {
+    position: absolute;
+    left: 50px;
+    top: 78px;
+    width: 860px;
+    height: 18px;
+    border: 1px solid #a8692d;
+    background-color: #2a1c0d;
+    color: #ffc27a;
+    font-size: 9px;
+    line-height: 16px;
+    letter-spacing: 1px;
+}
+
+#main {
+    position: absolute;
+    left: 50px;
+    top: 100px;
+    width: 860px;
+}
+
+#hero {
+    position: relative;
+    width: 860px;
+    height: 86px;
+}
+
+#hero .eyebrow {
+    color: #6ee7a8;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+#hero h1 {
+    margin-top: 6px;
+    font-size: 32px;
+    font-weight: normal;
+    letter-spacing: 1px;
+    color: #ffffff;
+}
+
+#hero p {
+    margin-top: 5px;
+    color: #8490a4;
+    font-size: 11px;
+}
+
+#hero-source {
+    position: absolute;
+    right: 0;
+    top: 14px;
+    width: 260px;
+    height: 52px;
+    padding-left: 14px;
+    border-left: 2px solid #8daedc;
+}
+
+#hero-source-label {
+    color: #7185a6;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+#hero-source-value {
+    margin-top: 6px;
+    color: #e8edf5;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.home-section {
+    position: absolute;
+    left: 0;
+    width: 860px;
+    height: 72px;
+}
+
+#section-navigation {
+    top: 96px;
+    height: 130px;
+}
+
+#section-apps {
+    top: 238px;
+    height: 82px;
+}
+
+#section-system {
+    top: 260px;
+}
+
+.home-section h2 {
+    color: #8daedc;
+    font-size: 11px;
+    font-weight: normal;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.home-section h2 small {
+    margin-left: 8px;
+    color: #7185a6;
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.item-row {
+    width: 860px;
+    overflow: hidden;
+}
+
+/* Only real gaps between cards count; the last card has no trailing gap. */
+.item-row .home-card:last-child {
+    margin-right: 0;
+}
+
+.home-card {
+    position: relative;
+    float: left;
+    /* 30px content + 12px padding + 2px border = 44px outer height. */
+    height: 30px;
+    margin-right: 8px;
+    padding: 6px 8px;
+    border: 1px solid #1e2735;
+    background-color: #0d121c;
+}
+
+.home-card .card-label {
+    color: #e8edf5;
+    font-size: 11px;
+    line-height: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.home-card .card-detail {
+    margin-top: 6px;
+    color: #7185a6;
+    font-size: 9px;
+    line-height: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/*
+ * Declared widths are content widths. Each card adds 8px left padding,
+ * 8px right padding and 2px border, i.e. 18px outer overhead.
+ * Sources: 7 * (98 + 18) + 6 * 8 = 860.
+ */
+#sources-list .home-card {
+    width: 98px;
+}
+
+/* Applications: 4 * (182 + 18) + 3 * 8 = 824 <= 860 */
+#apps-list .home-card {
+    width: 182px;
+}
+
+#apps-list .home-card.empty-state {
+    width: 822px;
+}
+
+/*
+ * System: 14 * (34 + 18) + 13 * 8 = 832 <= 860.
+ * Full provenance is shown in the focus strip; compact cards stay readable
+ * with a smaller detail font on this row only.
+ */
+#system-list .home-card {
+    width: 34px;
+}
+
+#system-list .card-label {
+    font-size: 9px;
+}
+
+#system-list .card-detail {
+    font-size: 8px;
+}
+
+/*
+ * Section cards are deliberately larger than the old low-level chips:
+ * 5 * (146 + 18) + 4 * 8 = 852 <= 860.
+ */
+#sections-list .home-card {
+    width: 146px;
+    height: 72px;
+    padding: 10px 8px;
+    border-color: #263448;
+    background-color: #0e1522;
+}
+
+#sections-list .home-card .card-label {
+    font-size: 14px;
+    line-height: 17px;
+}
+
+#sections-list .home-card .card-detail {
+    margin-top: 10px;
+    font-size: 10px;
+    line-height: 12px;
+    color: #8daedc;
+}
+
+#sections-list .home-card.focused {
+    background-color: #1b2b43;
+    border-color: #8daedc;
+    outline: 2px solid #8daedc;
+    outline-offset: -2px;
+}
+
+.home-card.active .card-detail {
+    color: #6ee7a8;
+}
+
+.home-card.focused {
+    background-color: #1b293c;
+    border-color: #8daedc;
+    outline: 2px solid #8daedc;
+    outline-offset: -2px;
+}
+
+.home-card.focused .card-label {
+    color: #ffffff;
+}
+
+#focus-panel {
+    position: absolute;
+    left: 0;
+    top: 330px;
+    /* 838 + 20px padding + 2px border = 860px outer width. */
+    width: 838px;
+    /* 30px content + 8px padding + 2px border = 40px outer height. */
+    height: 30px;
+    padding: 4px 10px;
+    border-top: 1px solid #1e2735;
+    border-bottom: 1px solid #1e2735;
+}
+
+#focus-title {
+    color: #ffffff;
+    font-size: 12px;
+    line-height: 14px;
+}
+
+#focus-detail {
+    margin-top: 5px;
+    color: #7185a6;
+    font-size: 9px;
+    line-height: 11px;
+}
+
+#footer {
+    left: 50px;
+    bottom: 20px;
+    width: 860px;
+    height: 18px;
+    font-size: 9px;
+    color: #68758a;
+}
+
+#footer span {
+    position: absolute;
+    top: 0;
+}
+
+#footer span:nth-child(1) {
+    left: 0;
+    width: 100px;
+    white-space: nowrap;
+}
+
+#footer #status {
+    left: 118px;
+    max-width: 420px;
+    color: #91a9ce;
+    white-space: nowrap;
+}
+
+#footer #keyhint {
+    right: 0;
+    max-width: 340px;
+    white-space: nowrap;
+}
+
+#remote-focus {
+    position: absolute;
+    left: -50px;
+    top: -50px;
+    width: 1px;
+    height: 1px;
+}
+
+/*
+ * Local Mock Mode only. The TV keeps the fixed absolute 960x540 shell.
+ * In Chromium the shell is centered and the body may scroll if the window
+ * is smaller than the shell.
+ */
+body.mock-mode {
+    overflow: auto;
+    background-color: #05070b;
+}
+
+body.mock-mode #app {
+    position: relative;
+    left: 0;
+    top: 0;
+    margin: 0 auto;
+}

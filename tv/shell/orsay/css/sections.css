@@ -1,0 +1,168 @@
+/* Svyatogor TV OS - section hub skin (native 960x540). */
+
+html,
+body {
+    background-color: #060910;
+}
+
+#app {
+    background-color: #060910;
+}
+
+#header {
+    left: 50px;
+    top: 24px;
+    width: 860px;
+    height: 50px;
+    border-bottom: 1px solid #1e2735;
+}
+
+#logo {
+    left: 0;
+    top: 2px;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: #ffffff;
+}
+
+#version {
+    right: 0;
+    top: 29px;
+    color: #69758a;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.mock-banner {
+    position: absolute;
+    left: 50px;
+    top: 78px;
+    width: 860px;
+    height: 18px;
+    border: 1px solid #a8692d;
+    background-color: #2a1c0d;
+    color: #ffc27a;
+    font-size: 9px;
+    line-height: 16px;
+    letter-spacing: 1px;
+}
+
+#main {
+    position: absolute;
+    left: 50px;
+    top: 100px;
+    width: 860px;
+}
+
+#section-hero {
+    position: relative;
+    width: 860px;
+    height: 58px;
+}
+
+#section-eyebrow {
+    color: #6ee7a8;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+#section-hero h1 {
+    margin-top: 2px;
+    font-size: 24px;
+    font-weight: normal;
+    color: #ffffff;
+}
+
+#section-description {
+    margin-top: 2px;
+    color: #8490a4;
+    font-size: 10px;
+}
+
+#section-list-section {
+    position: absolute;
+    left: 0;
+    top: 58px;
+    width: 860px;
+}
+
+#section-list-section h2 {
+    color: #8daedc;
+    font-size: 10px;
+    font-weight: normal;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+}
+
+#section-list-section h2 small {
+    margin-left: 8px;
+    color: #7185a6;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.section-tool {
+    position: relative;
+    height: 34px;
+    margin-bottom: 3px;
+    padding: 4px 12px;
+    border: 1px solid #1e2735;
+    background-color: #0d121c;
+}
+
+.section-tool.focused {
+    background-color: #1b293c;
+    border-color: #8daedc;
+    outline: 2px solid #8daedc;
+    outline-offset: -2px;
+}
+
+.section-tool-name {
+    color: #ffffff;
+    font-size: 12px;
+    line-height: 14px;
+}
+
+.section-tool-description {
+    margin-top: 1px;
+    color: #8490a4;
+    font-size: 9px;
+    line-height: 10px;
+}
+
+.section-tool-status {
+    position: absolute;
+    right: 12px;
+    top: 6px;
+    color: #6ee7a8;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+#footer {
+    left: 50px;
+    bottom: 20px;
+    width: 860px;
+}
+
+#footer #status {
+    left: 118px;
+    max-width: 420px;
+    color: #91a9ce;
+    white-space: nowrap;
+}
+
+#footer #section-keyhint {
+    right: 0;
+    max-width: 340px;
+    white-space: nowrap;
+}
+
+#remote-focus {
+    position: absolute;
+    left: -50px;
+    top: -50px;
+    width: 1px;
+    height: 1px;
+}

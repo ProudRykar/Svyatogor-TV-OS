@@ -1,0 +1,27 @@
+{
+  "target": "192.168.88.249:55000",
+  "timestamp": "20261127_235206",
+  "sent": {
+    "length": 81,
+    "hex": "0000004c006400140055335a35595852765a323979494652574945395414004d546b794c6a45324f4334344f4334794e54513d1c0055335a35595852765a323979494552705957647562334e3061574e7a",
+    "base64": "AAAATABkABQAVTNaNVlYUnZaMjl5SUZSV0lFOVQUAE1Ua3lMakUyT0M0NE9DNHlOVFE9HABVM1o1WVhSdloyOXlJRVJwWVdkdWIzTjBhV056"
+  },
+  "client_identification": {
+    "description": "Svyatogor TV OS",
+    "id": "192.168.88.254",
+    "name": "Svyatogor Diagnostics"
+  },
+  "received": [
+    {
+      "stage": "handshake response",
+      "hex": "000c00696170702e73616d73756e6764000100",
+      "base64": "AAwAaWFwcC5zYW1zdW5nZAABAA==",
+      "tv_name": "iapp.samsung",
+      "response_hex": "64000100"
+    }
+  ],
+  "status": "ACCESS_GRANTED",
+  "notes": [
+    "connection closed cleanly"
+  ]
+}

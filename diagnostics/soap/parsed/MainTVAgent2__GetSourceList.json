@@ -1,0 +1,20 @@
+{
+  "service": "MainTVAgent2",
+  "action": "GetSourceList",
+  "control_url": "/smp_12_",
+  "soap_action": "\"urn:samsung.com:service:MainTVAgent2:1#GetSourceList\"",
+  "http_status": 200,
+  "success": true,
+  "duration_ms": 5561,
+  "input_arguments": {},
+  "output_arguments": {
+    "Result": "OK",
+    "SourceList": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?><SourceList><CurrentSourceType>TV</CurrentSourceType><ID>0</ID><Source><SourceType>TV</SourceType><ID>0</ID><Editable>No</Editable><EditNameType>NONE</EditNameType><DeviceName></DeviceName><Connected>Yes</Connected><SupportView>No</SupportView></Source><Source><SourceType>SCART</SourceType><ID>71</ID><Editable>Yes</Editable><EditNameType>NONE</EditNameType><DeviceName></DeviceName><Connected>Yes</Connected><SupportView>No</SupportView></Source><Source><SourceType>HDMI1/DVI</SourceType><ID>67</ID><Editable>Yes</Editable><EditNameType>NONE</EditNameType><DeviceName></DeviceName><Connected>No</Connected><SupportView>No</SupportView></Source><Source><SourceType>HDMI2</SourceType><ID>68</ID><Editable>Yes</Editable><EditNameType>NONE</EditNameType><DeviceName></DeviceName><Connected>No</Connected><SupportView>No</SupportView></Source><Source><SourceType>HDMI3</SourceType><ID>69</ID><Editable>Yes</Editable><EditNameType>NONE</EditNameType><DeviceName></DeviceName><Connected>No</Connected><SupportView>No</SupportView></Source><Source><SourceType>AV</SourceType><ID>55</ID><Editable>Yes</Editable><EditNameType>NONE</EditNameType><DeviceName></DeviceName><Connected>No</Connected><SupportView>No</SupportView></Source><Source><SourceType>COMPONENT</SourceType><ID>61</ID><Editable>Yes</Editable><EditNameType>NONE</EditNameType><DeviceName></DeviceName><Connected>No</Connected><SupportView>No</SupportView></Source></SourceList>"
+  },
+  "raw_response_file": "/home/proudrykar/Develop/TV_proshivka/diagnostics/soap/raw/MainTVAgent2__GetSourceList.response.xml",
+  "error": null,
+  "safety_classification": "READ_ONLY",
+  "status": "SUCCESS",
+  "soap_fault": null,
+  "retries": 1
+}

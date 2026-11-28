@@ -1,0 +1,15 @@
+=== PING ===
+PING 192.168.88.249 (192.168.88.249) 56(84) bytes of data.
+64 bytes from 192.168.88.249: icmp_seq=1 ttl=64 time=1.47 ms
+64 bytes from 192.168.88.249: icmp_seq=2 ttl=64 time=1.46 ms
+64 bytes from 192.168.88.249: icmp_seq=3 ttl=64 time=1.45 ms
+64 bytes from 192.168.88.249: icmp_seq=4 ttl=64 time=1.44 ms
+
+--- 192.168.88.249 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3003ms
+rtt min/avg/max/mdev = 1.444/1.454/1.465/0.007 ms
+=== NEIGHBOR ===
+192.168.88.249 dev eno2 lladdr f4:7b:5e:14:f5:1d REACHABLE 
+=== TTL/TRACE ===
+traceroute to 192.168.88.249 (192.168.88.249), 3 hops max, 60 byte packets
+ 1  192.168.88.249  0.286 ms  0.345 ms  0.394 ms

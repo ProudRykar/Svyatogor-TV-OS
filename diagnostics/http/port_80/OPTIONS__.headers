@@ -1,0 +1,6 @@
+HTTP/1.1 200 OK
+Allow: OPTIONS, GET, HEAD, POST
+Content-Length: 0
+Date: Thu, 01 Jan 1970 00:15:45 GMT
+Server: Swift1.0
+

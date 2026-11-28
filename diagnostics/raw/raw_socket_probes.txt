@@ -1,0 +1,12 @@
+=== 443 plain HTTP/1.0 ===
+recv 0 bytes: b''
+=== 443 plain HTTP/1.1 ===
+recv 0 bytes: b''
+=== 9090 HTTP/1.0 ===
+recv 84 bytes: b'HTTP/1.0 200 OK\r\nContent-type: application/octet-stream\r\nCache-Control: no-cache\r\n\r\n'
+=== 7676 desc plain ===
+recv 1470 bytes: b'HTTP/1.1 200 OK\r\nCONTENT-LANGUAGE: UTF-8\r\nCONTENT-TYPE: text/xml; charset="utf-8"\r\nCONTENT-LENGTH: 1211\r\nDate: Thu, 01 Jan 1970 00:16:01 GMT\r\nconnection: close\r\nApplication-URL: http://192.168.88.249:80/ws/app/\r\nSERVER: SHP, UPnP/1.0, Samsung UPnP SDK/1.0\r\n\r\n<?xml version="1.0"?>\n<root xmlns=\'urn:schemas-upnp-org:device-1-0\' xmlns:sec=\'http://www.sec.co.kr/dlna\' xmlns:dlna=\'urn:schemas-dlna-org:device-1-0\'>\n <specVersion>\n  <major>1</major>\n  <minor>0</minor>\n </specVersion>\n <device>\n  <deviceType>urn:samsung.com:device:RemoteControlReceiver:1</deviceType>\n  <friendlyName>[TV]UE32ES6307</friendlyName>\n  <manufacturer>Samsung Electronics</manufacturer>\n  <manufacturerURL>http://www.samsung.com/sec</manufacturerURL>\n  <modelDescription>Samsung TV RCR</modelDescription>\n  <modelName>UE32ES6307</modelName>\n  <modelNumber>1.0</modelNumber>\n  <modelURL>http://www.samsung.com/sec</modelURL>\n  <serialNumber>20090804RCR</serialNumber>\n  <UDN>uuid:0c845880-00d2-1000-9130-f47b5e14f51d</UDN>\n  <sec:deviceID>7XCJEJIY7FJ4'
+=== 55000 empty connect ===
+recv error: TimeoutError timed out
+=== 3697 empty connect ===
+recv error: TimeoutError timed out

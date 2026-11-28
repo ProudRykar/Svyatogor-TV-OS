@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/bin/../share/nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.993 scan initiated Fri Nov 27 23:21:18 2026 as: nmap -sT -Pn -p1-65535 -&#45;max-rate 1000 -&#45;max-retries 1 -oA nmap/nmap_fulltcp 192.168.88.249 -->
+<nmaprun scanner="nmap" args="nmap -sT -Pn -p1-65535 -&#45;max-rate 1000 -&#45;max-retries 1 -oA nmap/nmap_fulltcp 192.168.88.249" start="1795810878" startstr="Fri Nov 27 23:21:18 2026" version="7.993" xmloutputversion="1.05">
+<scaninfo type="connect" protocol="tcp" numservices="65535" services="1-65535"/>
+<verbose level="0"/>
+<debugging level="0"/>
+<host starttime="1795810879" endtime="1795810944"><status state="up" reason="user-set" reason_ttl="0"/>
+<address addr="192.168.88.249" addrtype="ipv4"/>
+<hostnames>
+</hostnames>
+<ports><extraports state="closed" count="65527">
+<extrareasons reason="conn-refused" count="65527" proto="tcp" ports="1-79,81-442,444-3696,3698-5999,6001-7675,7677-9089,9091-54999,55002-65535"/>
+</extraports>
+<port protocol="tcp" portid="80"><state state="open" reason="syn-ack" reason_ttl="0"/><service name="http" method="table" conf="3"/></port>
+<port protocol="tcp" portid="443"><state state="open" reason="syn-ack" reason_ttl="0"/><service name="https" method="table" conf="3"/></port>
+<port protocol="tcp" portid="3697"><state state="open" reason="syn-ack" reason_ttl="0"/><service name="nw-license" method="table" conf="3"/></port>
+<port protocol="tcp" portid="6000"><state state="open" reason="syn-ack" reason_ttl="0"/><service name="X11" method="table" conf="3"/></port>
+<port protocol="tcp" portid="7676"><state state="open" reason="syn-ack" reason_ttl="0"/><service name="imqbrokerd" method="table" conf="3"/></port>
+<port protocol="tcp" portid="9090"><state state="open" reason="syn-ack" reason_ttl="0"/><service name="zeus-admin" method="table" conf="3"/></port>
+<port protocol="tcp" portid="55000"><state state="open" reason="syn-ack" reason_ttl="0"/></port>
+<port protocol="tcp" portid="55001"><state state="open" reason="syn-ack" reason_ttl="0"/></port>
+</ports>
+<times srtt="755" rttvar="552" to="100000"/>
+</host>
+<runstats><finished time="1795810944" timestr="Fri Nov 27 23:22:24 2026" summary="Nmap done at Fri Nov 27 23:22:24 2026; 1 IP address (1 host up) scanned in 66.07 seconds" elapsed="66.07" exit="success"/><hosts up="1" down="0" total="1"/>
+</runstats>
+</nmaprun>

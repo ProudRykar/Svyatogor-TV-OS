@@ -1,0 +1,5 @@
+HTTP_STATUS: 200
+URL: http://192.168.88.249:9090/BinaryBlob/2/ChannelList.dat
+Content-type: application/octet-stream
+Cache-Control: no-cache
+Content-Length: 23564

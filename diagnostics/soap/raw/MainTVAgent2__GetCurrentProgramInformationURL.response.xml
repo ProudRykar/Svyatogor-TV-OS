@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?><s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" s:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/">
+<s:Body>
+<u:GetCurrentProgramInformationURLResponse xmlns:u="urn:samsung.com:service:MainTVAgent2:1"><Result>OK</Result><CurrentProgInfoURL>http://192.168.88.249:9090/BinaryBlob/1/CurrentProgInfo.dat</CurrentProgInfoURL></u:GetCurrentProgramInformationURLResponse>
+</s:Body>
+</s:Envelope>

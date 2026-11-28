@@ -1,0 +1,488 @@
+diff --git a/docs/architecture/orsay-runtime.md b/docs/architecture/orsay-runtime.md
+index 58a0390..091d056 100644
+--- a/docs/architecture/orsay-runtime.md
++++ b/docs/architecture/orsay-runtime.md
+@@ -139,6 +139,7 @@
+ <script src="js/runtime/system-manager.js"></script>
+ <script src="js/runtime/media-manager.js"></script>
+ <script src="js/runtime/runtime.js"></script>
++<script src="js/runtime/viewport.js"></script>
+ 
+ <script src="js/main.js"></script>
+ ```
+@@ -183,11 +184,11 @@ Main.runtime.media.registerProvider("avTransportState", function () {
+ 
+ ```sh
+ cd tv/shell/orsay
+-sh build-zip.sh 1.1-runtime
+-# создаётся Widget/Svyatogor_1.1-runtime_Europe_YYYYMMDD.zip
++sh build-zip.sh 1.2-scaling
++# создаётся Widget/Svyatogor_1.2-scaling_Europe_YYYYMMDD.zip
+ ```
+ 
+-Внутри архива: `config.xml`, `index.html`, `diagnostics.html`, `css/`, `js/` (включая `js/runtime/`). Старые ZIP-файлы в архив не попадают.
++Внутри архива: `config.xml`, `widget.info`, `index.html`, `diagnostics.html`, `css/`, `js/` (включая `js/runtime/viewport.js`). Старые ZIP-файлы в архив не попадают. Исправленная сборка имеет отдельное имя версии и **не** заменяет прежние ZIP-файлы.
+ 
+ **Перед реальным развёртыванием вручную**: обновить `<ver>` в `config.xml`, `<compression size=...>` и `<download>` в `widgetlist.xml`, после чего только по явному решению запускать синхронизацию приложений на телевизоре. Этот этап в текущей работе НЕ выполнялся.
+ 
+@@ -226,6 +227,7 @@ sh build-zip.sh 1.1-runtime
+ - `tv/shell/orsay/js/runtime/system-manager.js`
+ - `tv/shell/orsay/js/runtime/media-manager.js`
+ - `tv/shell/orsay/js/runtime/diagnostics.js`
++- `tv/shell/orsay/js/runtime/viewport.js`
+ - `tv/shell/orsay/diagnostics.html`
+ - `tv/shell/orsay/css/diagnostics.css`
+ - `tv/shell/orsay/build-zip.sh`
+@@ -237,5 +239,37 @@ sh build-zip.sh 1.1-runtime
+ - `tv/shell/orsay/index.html` (подключены Runtime и Plugin.js, добавлен пункт Diagnostics)
+ - `tv/shell/orsay/js/main.js` (guard API, инициализация Runtime, централизованная обработка клавиш, переход в Diagnostics)
+ 
+-**Не изменены:** `config.xml`, `widgetlist.xml`, `Widget/Svyatogor_1.0_Europe_20261128.zip`, `css/main.css`.
++**Не изменены:** `widgetlist.xml`, `Widget/Svyatogor_1.0_Europe_20261128.zip`.
+ 
++---
++
++## 12. Масштабирование интерфейса (исправление 1.2)
++
++**Причина:** официальный документ Samsung «Application screen resolutions» (совместим с SDK 2.5/3.5/4.5 и 2011–2013) указывает, что приложения 2012 года работают в разрешениях **960×540** или **1280×720**; `1920×1080` не является поддерживаемым разрешением приложения. Движок определяет разрешение по `<width>/<height>` в `config.xml`, а при нестандартном значении требует `widget.info`. В версии 1.1 было объявлено `<width>1920</width><height>1080</height>` без `widget.info`, при этом CSS жёстко использовал координаты 1920×1080. Возникло несоответствие design-space и реального viewport: часть макета обрезалась/перекрывалась, интерфейс занимал лишь часть экрана.
++
++**Исправление:**
++- `config.xml`: `<width>960</width><height>540</height>` (базовое разрешение 2012 года); `<fullwidget>y</fullwidget>` сохранён — приложение остаётся полноэкранным.
++- Добавлен `widget.info` со строкой `Screen Resolution = 960x540`.
++- Визуальный дизайн остался в координатах **1920×1080**; новый `js/runtime/viewport.js` измеряет реальный viewport (`clientWidth/clientHeight` → `innerWidth/innerHeight` → `screen.*`) и применяет **один** коэффициент `min(vw/1920, vh/1080)` к `#app` через `-webkit-transform: scale()` (fallback — `transform`, затем `zoom`).
++- `#app` имеет фиксированный размер 1920×1080 и `transform-origin: 0 0`; `html/body` скрывают переполнение. Пропорции сохраняются, фокус и `keydown` на `#remote-focus` не затрагиваются.
++- Диагностика: `Svyatogor.Runtime.Viewport.getInfo()` и секция **VIEWPORT / SCALING** на `diagnostics.html` показывают `screen`, `window`, `client`, выбранный viewport, коэффициент и итоговые размеры; в консоль пишется одна строка с теми же данными.
++- В `diagnostics.css` исправлено реальное перекрытие карточек: ширина 400px + padding 16px давала 1796px на строку; установлено 380px (1716px суммарно), секции получили фиксированные высоты и `overflow:hidden`.
++
++Точный численный viewport телевизора не может быть подтверждён без запуска обновлённого виджета; диагностический экран предназначен именно для его фиксации на устройстве. Механизм масштабирования корректно работает для 960×540, 1280×720 и 1920×1080 без ручной подгонки.
++
++---
++
++## 13. Установка и откат (выполняется вручную)
++
++**Установка исправленной сборки (только после явного разрешения):**
++1. Скопировать `Widget/Svyatogor_1.2-scaling_Europe_YYYYMMDD.zip` в каталог виджетов телевизора (обычно через USB или штатный сервисный механизм).
++2. В `widgetlist.xml` заменить `<download>` и `<compression size=...>` на новый файл и его размер; `<ver>` в `config.xml` нового ZIP при необходимости скорректировать вручную (версия сборки уже отличается именем файла).
++3. Запустить **User Application Synchronization** вручную. Автоматическая синхронизация этим проектом не выполняется.
++4. Открыть Diagnostics и записать значения секции **VIEWPORT / SCALING**: `screen`, `window`, `client`, `scale`, `displayed`. Проверить, что интерфейс занимает весь экран, элементы не перекрываются, RETURN/GREEN работают, ошибок нет.
++
++**Откат:**
++1. Восстановить прежний `widgetlist.xml` (до установки 1.2 он ссылался на `Svyatogor_1_1_runtime_Europe_20261128.zip`) и прежний ZIP, если он был заменён. Если до развёртывания использовался `Svyatogor_1.0_Europe_20261128.zip`, вернуть ссылку на него.
++2. Повторно запустить **User Application Synchronization** вручную.
++3. Убедиться, что виджет 1.0 запускается и работает как раньше.
++
++Ни один из этих шагов не выполнялся автоматически: телевизор, `widgetlist.xml` и рабочий ZIP 1.0 остались без изменений.
+diff --git a/tv/shell/orsay/build-zip.sh b/tv/shell/orsay/build-zip.sh
+index 7eb4174..7899c5d 100755
+--- a/tv/shell/orsay/build-zip.sh
++++ b/tv/shell/orsay/build-zip.sh
+@@ -16,7 +16,7 @@ rm -f "$STAGE/build-zip.sh"
+ 
+ (
+     cd "$STAGE"
+-    zip -q -r "$ZIP_NAME" config.xml index.html diagnostics.html css js
++    zip -q -r "$ZIP_NAME" config.xml widget.info index.html diagnostics.html css js
+ )
+ 
+ mkdir -p "$SCRIPT_DIR/Widget"
+diff --git a/tv/shell/orsay/config.xml b/tv/shell/orsay/config.xml
+index 30f8154..b2673b2 100644
+--- a/tv/shell/orsay/config.xml
++++ b/tv/shell/orsay/config.xml
+@@ -20,8 +20,13 @@
+     <widgetname>Svyatogor TV OS</widgetname>
+     <description>Svyatogor Smart TV Shell</description>
+ 
+-    <width>1920</width>
+-    <height>1080</height>
++    <!--
++      Widget Engine resolution: 960x540 is the base resolution supported by
++      2012 Orsay devices. The visual design stays 1920x1080 and is scaled by
++      js/runtime/viewport.js to the measured viewport. See widget.info.
++    -->
++    <width>960</width>
++    <height>540</height>
+ 
+     <author>
+         <name>Svyatogor Project</name>
+diff --git a/tv/shell/orsay/css/diagnostics.css b/tv/shell/orsay/css/diagnostics.css
+index 21cbab6..b927b62 100644
+--- a/tv/shell/orsay/css/diagnostics.css
++++ b/tv/shell/orsay/css/diagnostics.css
+@@ -9,13 +9,14 @@
+     left: 0;
+     top: 0;
+     width: 1720px;
+-    height: 150px;
++    height: 140px;
+ }
+ 
+ .diag-card {
+     position: relative;
+     float: left;
+-    width: 400px;
++    /* 380 + 2*16 padding + 2 border = 414; 4 cards + 3*20 gaps = 1716 <= 1720 */
++    width: 380px;
+     height: 120px;
+     margin-right: 20px;
+     border: 1px solid #252c39;
+@@ -36,20 +37,40 @@
+     word-wrap: break-word;
+ }
+ 
++#diag-viewport {
++    position: absolute;
++    left: 0;
++    top: 150px;
++    width: 1720px;
++    height: 90px;
++    overflow: hidden;
++}
++
+ #diag-apis {
+     position: absolute;
+     left: 0;
+-    top: 180px;
++    top: 255px;
+     width: 1720px;
++    height: 430px;
++    overflow: hidden;
+ }
+ 
+ #diag-errors {
+     position: absolute;
+     left: 0;
+-    top: 690px;
++    top: 700px;
+     width: 1720px;
++    height: 110px;
++    overflow: hidden;
++}
++
++.diag-viewport-line {
++    color: #91a9ce;
++    font-size: 14px;
++    line-height: 22px;
+ }
+ 
++#diag-viewport h2,
+ #diag-apis h2,
+ #diag-errors h2 {
+     color: #7185a6;
+diff --git a/tv/shell/orsay/css/main.css b/tv/shell/orsay/css/main.css
+index a9f5151..df4b2c0 100644
+--- a/tv/shell/orsay/css/main.css
++++ b/tv/shell/orsay/css/main.css
+@@ -13,11 +13,20 @@ body {
+     font-family: Arial, sans-serif;
+ }
+ 
++/*
++ * #app is the fixed 1920x1080 design root. js/runtime/viewport.js measures
++ * the real Orsay viewport and applies one uniform scale to this element
++ * (-webkit-transform/scale with origin 0 0, zoom as fallback).
++ */
+ #app {
+     position: absolute;
++    left: 0;
++    top: 0;
+     width: 1920px;
+     height: 1080px;
+     background-color: #080b12;
++    -webkit-transform-origin: 0 0;
++    transform-origin: 0 0;
+ }
+ 
+ #header {
+diff --git a/tv/shell/orsay/diagnostics.html b/tv/shell/orsay/diagnostics.html
+index 84374af..61fc956 100644
+--- a/tv/shell/orsay/diagnostics.html
++++ b/tv/shell/orsay/diagnostics.html
+@@ -17,6 +17,7 @@
+     <script type="text/javascript" src="js/runtime/system-manager.js"></script>
+     <script type="text/javascript" src="js/runtime/media-manager.js"></script>
+     <script type="text/javascript" src="js/runtime/runtime.js"></script>
++    <script type="text/javascript" src="js/runtime/viewport.js"></script>
+     <script type="text/javascript" src="js/runtime/diagnostics.js"></script>
+ 
+     <link rel="stylesheet" type="text/css" href="css/main.css">
+@@ -53,6 +54,11 @@
+                 </div>
+             </div>
+ 
++            <section id="diag-viewport">
++                <h2>VIEWPORT / SCALING</h2>
++                <div id="diag-viewport-info"></div>
++            </section>
++
+             <section id="diag-apis">
+                 <h2>SAMSUNG COMMON API AVAILABILITY</h2>
+                 <div id="diag-api-table"></div>
+diff --git a/tv/shell/orsay/index.html b/tv/shell/orsay/index.html
+index fdf3424..e5c427d 100644
+--- a/tv/shell/orsay/index.html
++++ b/tv/shell/orsay/index.html
+@@ -28,6 +28,7 @@
+     <script type="text/javascript" src="js/runtime/system-manager.js"></script>
+     <script type="text/javascript" src="js/runtime/media-manager.js"></script>
+     <script type="text/javascript" src="js/runtime/runtime.js"></script>
++    <script type="text/javascript" src="js/runtime/viewport.js"></script>
+ 
+     <!-- Application -->
+     <link rel="stylesheet" type="text/css" href="css/main.css">
+diff --git a/tv/shell/orsay/js/main.js b/tv/shell/orsay/js/main.js
+index 7f7edc5..f48abf5 100644
+--- a/tv/shell/orsay/js/main.js
++++ b/tv/shell/orsay/js/main.js
+@@ -43,7 +43,15 @@ Main.onLoad = function() {
+     Main.focusRemote();
+     Main.updateSelection();
+ 
+-    Main.setStatus("SYSTEM INITIALIZED");
++    // Apply the single design-to-viewport scale after onshow is installed,
++    // so Viewport.install() can chain it instead of overwriting it.
++    if (window.Svyatogor && Svyatogor.Runtime && Svyatogor.Runtime.Viewport) {
++        Svyatogor.Runtime.Viewport.install();
++        var viewportInfo = Svyatogor.Runtime.Viewport.getInfo();
++        Main.setStatus("SYSTEM INITIALIZED · UI SCALE " + viewportInfo.scale.toFixed(3));
++    } else {
++        Main.setStatus("SYSTEM INITIALIZED");
++    }
+ };
+ 
+ /**
+diff --git a/tv/shell/orsay/js/runtime/diagnostics.js b/tv/shell/orsay/js/runtime/diagnostics.js
+index 0ac167f..5b0a3a7 100644
+--- a/tv/shell/orsay/js/runtime/diagnostics.js
++++ b/tv/shell/orsay/js/runtime/diagnostics.js
+@@ -32,6 +32,10 @@ var Diagnostics = {
+ 
+         Diagnostics.runtime.on("input:key", Diagnostics.onKey);
+         Diagnostics.runtime.on("runtime:error", Diagnostics.onRuntimeError);
++
++        if (Svyatogor.Runtime.Viewport) {
++            Svyatogor.Runtime.Viewport.install();
++        }
+         Diagnostics.render();
+     },
+ 
+@@ -82,6 +86,33 @@ var Diagnostics = {
+         }
+     },
+ 
++    renderViewport: function () {
++        var target = document.getElementById("diag-viewport-info");
++        var info = Svyatogor.Runtime.Viewport.getInfo();
++        var html;
++
++        if (!target) {
++            return;
++        }
++        html = "<div class=\"diag-viewport-line\">screen: " +
++                Diagnostics.escape(info.raw.screenWidth) + "x" +
++                Diagnostics.escape(info.raw.screenHeight) +
++                " · window: " + Diagnostics.escape(info.raw.innerWidth) + "x" +
++                Diagnostics.escape(info.raw.innerHeight) +
++                " · client: " + Diagnostics.escape(info.raw.clientWidth) + "x" +
++                Diagnostics.escape(info.raw.clientHeight) + "</div>" +
++                "<div class=\"diag-viewport-line\">measured viewport: " +
++                Diagnostics.escape(info.viewport.width) + "x" +
++                Diagnostics.escape(info.viewport.height) +
++                " (" + Diagnostics.escape(info.viewport.source) + ") · design: " +
++                info.design.width + "x" + info.design.height +
++                " · scale: " + info.scale.toFixed(4) +
++                " · displayed: " + info.displayed.width + "x" +
++                info.displayed.height + " · method: " +
++                Diagnostics.escape(info.method) + "</div>";
++        Diagnostics.runtime.putHTML(target, html);
++    },
++
+     renderApis: function () {
+         var runtime = Diagnostics.runtime;
+         var table = document.getElementById("diag-api-table");
+@@ -144,6 +175,7 @@ var Diagnostics = {
+ 
+     render: function () {
+         Diagnostics.renderSummary();
++        Diagnostics.renderViewport();
+         Diagnostics.renderApis();
+         Diagnostics.renderErrors();
+     }
+diff --git a/tv/shell/orsay/js/runtime/viewport.js b/tv/shell/orsay/js/runtime/viewport.js
+new file mode 100644
+index 0000000..34061d6
+--- /dev/null
++++ b/tv/shell/orsay/js/runtime/viewport.js
+@@ -0,0 +1,164 @@
++/*
++ * Svyatogor TV OS - Orsay viewport scaler (ES5).
++ *
++ * Samsung Orsay 2012 applications run in a 960x540 or 1280x720 viewport
++ * (see Samsung "Application screen resolutions", compatible with SDK 2.5/3.5/4.5
++ * and 2011-2013). The visual design of Svyatogor is authored in a fixed
++ * 1920x1080 coordinate space. This module measures the REAL viewport and
++ * applies one uniform scale to the #app root, preserving proportions,
++ * focus and remote key handling.
++ *
++ * No dependencies. No modern APIs. No TV state changes.
++ */
++var Svyatogor = window.Svyatogor || {};
++Svyatogor.Runtime = Svyatogor.Runtime || {};
++
++(function (namespace) {
++
++    var DESIGN_WIDTH = 1920;
++    var DESIGN_HEIGHT = 1080;
++    var MIN_SCALE = 0.1;
++    var MAX_SCALE = 4;
++
++    function numberOrZero(value) {
++        var number = Number(value);
++        return isNaN(number) ? 0 : number;
++    }
++
++    function detectMethod() {
++        var style = document.createElement("div").style;
++        try {
++            style.webkitTransform = "scale(1)";
++            if (style.webkitTransform) {
++                return {property: "webkitTransform", origin: "webkitTransformOrigin", name: "webkit-transform"};
++            }
++            style.transform = "scale(1)";
++            if (style.transform) {
++                return {property: "transform", origin: "transformOrigin", name: "transform"};
++            }
++            style.zoom = "1";
++            if (style.zoom) {
++                return {property: "zoom", origin: null, name: "zoom"};
++            }
++        } catch (error) {
++            /* fall through to WebKit default */
++        }
++        /* Orsay 2012 WebKit supports -webkit-transform; keep it as default. */
++        return {property: "webkitTransform", origin: "webkitTransformOrigin", name: "webkit-transform (assumed)"};
++    }
++
++    function ViewportScaler() {
++        this.installed = false;
++        this.method = detectMethod();
++        this.info = null;
++        this.root = null;
++    }
++
++    ViewportScaler.prototype.measure = function () {
++        var documentElement = document.documentElement || document.body;
++        var raw = {
++            screenWidth: numberOrZero(window.screen && screen.width),
++            screenHeight: numberOrZero(window.screen && screen.height),
++            innerWidth: numberOrZero(window.innerWidth),
++            innerHeight: numberOrZero(window.innerHeight),
++            clientWidth: numberOrZero(documentElement && documentElement.clientWidth),
++            clientHeight: numberOrZero(documentElement && documentElement.clientHeight)
++        };
++        var width = raw.clientWidth || raw.innerWidth || raw.screenWidth || DESIGN_WIDTH;
++        var height = raw.clientHeight || raw.innerHeight || raw.screenHeight || DESIGN_HEIGHT;
++        var source = raw.clientWidth ? "documentElement.clientWidth/clientHeight" :
++            (raw.innerWidth ? "window.innerWidth/innerHeight" :
++                (raw.screenWidth ? "screen.width/screen.height" : "design fallback"));
++        var scale = Math.min(width / DESIGN_WIDTH, height / DESIGN_HEIGHT);
++
++        if (!isFinite(scale) || scale < MIN_SCALE || scale > MAX_SCALE) {
++            scale = 1;
++        }
++        return {
++            design: {width: DESIGN_WIDTH, height: DESIGN_HEIGHT},
++            raw: raw,
++            viewport: {width: width, height: height, source: source},
++            scale: scale,
++            displayed: {
++                width: Math.round(DESIGN_WIDTH * scale),
++                height: Math.round(DESIGN_HEIGHT * scale)
++            },
++            method: this.method.name,
++            time: new Date().getTime()
++        };
++    };
++
++    ViewportScaler.prototype.apply = function () {
++        var info = this.measure();
++        var root = document.getElementById("app");
++        var scaleText = String(Math.round(info.scale * 10000) / 10000);
++
++        this.info = info;
++        this.root = root;
++        if (!root) {
++            info.applied = false;
++            return info;
++        }
++
++        root.style.position = "absolute";
++        root.style.left = "0px";
++        root.style.top = "0px";
++        root.style.width = DESIGN_WIDTH + "px";
++        root.style.height = DESIGN_HEIGHT + "px";
++
++        if (this.method.property === "zoom") {
++            root.style.zoom = scaleText;
++            info.applied = true;
++        } else if (this.method.property) {
++            root.style[this.method.origin] = "0 0";
++            root.style[this.method.property] = "scale(" + scaleText + ")";
++            info.applied = true;
++        } else {
++            info.applied = false;
++        }
++
++        if (window.console && window.console.log) {
++            window.console.log("[Svyatogor Viewport] viewport=" + info.viewport.width + "x" +
++                info.viewport.height + " (" + info.viewport.source + ") design=" +
++                DESIGN_WIDTH + "x" + DESIGN_HEIGHT + " scale=" + scaleText +
++                " displayed=" + info.displayed.width + "x" + info.displayed.height +
++                " method=" + info.method);
++        }
++        return info;
++    };
++
++    /* Chains existing handlers instead of replacing them. */
++    ViewportScaler.prototype.install = function () {
++        var self = this;
++        var previousOnResize = window.onresize || null;
++        var previousOnShow = window.onshow || null;
++
++        if (this.installed) {
++            this.apply();
++            return true;
++        }
++        this.installed = true;
++
++        window.onresize = function () {
++            self.apply();
++            if (previousOnResize) {
++                previousOnResize();
++            }
++        };
++        window.onshow = function () {
++            self.apply();
++            if (previousOnShow) {
++                previousOnShow();
++            }
++        };
++        this.apply();
++        return true;
++    };
++
++    ViewportScaler.prototype.getInfo = function () {
++        return this.info || this.measure();
++    };
++
++    namespace.Viewport = new ViewportScaler();
++
++}(Svyatogor.Runtime));
+diff --git a/tv/shell/orsay/widget.info b/tv/shell/orsay/widget.info
+new file mode 100644
+index 0000000..c7e434e
+--- /dev/null
++++ b/tv/shell/orsay/widget.info
+@@ -0,0 +1,2 @@
++Use Alpha Blending? = Yes
++Screen Resolution = 960x540

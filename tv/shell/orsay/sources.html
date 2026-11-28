@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>Svyatogor TV OS - Sources</title>
+
+    <script type="text/javascript" src="$MANAGER_WIDGET/Common/API/Widget.js"></script>
+    <script type="text/javascript" src="$MANAGER_WIDGET/Common/API/TVKeyValue.js"></script>
+
+    <script type="text/javascript" src="js/runtime/api-registry.js"></script>
+    <script type="text/javascript" src="js/runtime/input-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/tv-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/system-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/media-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/control-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/apps-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/application-registry.js"></script>
+    <script type="text/javascript" src="js/runtime/application-runtime.js"></script>
+    <script type="text/javascript" src="js/runtime/svyatogor-apps.js"></script>
+    <script type="text/javascript" src="js/runtime/runtime.js"></script>
+    <script type="text/javascript" src="js/runtime/display-diagnostics.js"></script>
+    <script type="text/javascript" src="js/runtime/device-data.js"></script>
+    <script type="text/javascript" src="js/navigation.js"></script>
+    <script type="text/javascript" src="js/sources.js"></script>
+
+    <link rel="stylesheet" type="text/css" href="css/main.css">
+    <link rel="stylesheet" type="text/css" href="css/sources.css">
+</head>
+
+<body onload="Sources.onLoad();">
+
+    <div id="app">
+        <header id="header">
+            <div id="logo">SVYATOGOR · SOURCES</div>
+            <div id="version">READ-ONLY SOURCE LIST</div>
+        </header>
+
+        <div id="mock-banner" class="mock-banner" style="display:none;">
+            MOCK MODE · NO SAMSUNG API CALLS
+        </div>
+
+        <main id="main">
+            <section id="sources-hero">
+                <div id="sources-eyebrow">SIGNAL INPUTS · NO SOURCE SWITCHING</div>
+                <h1>Источники сигнала</h1>
+                <div id="sources-policy">CURRENT INPUT FROM SNAPSHOT · ПЕРЕКЛЮЧЕНИЕ НЕ ВЫПОЛНЯЕТСЯ</div>
+            </section>
+
+            <section id="sources-list-section">
+                <h2>ДОСТУПНЫЕ ВХОДЫ <small>↑/↓ ВЫБОР · ENTER ДЕТАЛИ · ESC НАЗАД</small></h2>
+                <div id="sources-list"></div>
+            </section>
+
+            <div id="sources-focus">
+                <div id="sources-focus-title">READY</div>
+                <div id="sources-focus-detail">Список источников доступен только для чтения.</div>
+            </div>
+        </main>
+
+        <footer id="footer">
+            <span>SVYATOGOR PROJECT</span>
+            <span id="status">SOURCES READY</span>
+            <span id="sources-keyhint">↑/↓ · ENTER · ESC · BACKSPACE</span>
+        </footer>
+
+        <a href="javascript:void(0);" id="remote-focus"></a>
+    </div>
+
+</body>
+</html>

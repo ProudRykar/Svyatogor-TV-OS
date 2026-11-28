@@ -1,0 +1,14 @@
+Starting Nmap 7.993 ( https://nmap.org ) at 2026-11-27 23:27 +0300
+Nmap scan report for 192.168.88.249
+Host is up (0.00051s latency).
+
+PORT     STATE SERVICE     VERSION
+80/tcp   open  http        Samsung Swift httpd 1.0
+443/tcp  open  ssl/http    Samsung Swift httpd 1.0
+3697/tcp open  nw-license?
+7676/tcp open  upnp        AllShare UPnP
+9090/tcp open  http        Samsung UE55D7000 TV http config
+Service Info: OS: Bada; Device: media device; CPE: cpe:/o:samsung:bada:1.2, cpe:/h:samsung:ue55d7000
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 59.23 seconds

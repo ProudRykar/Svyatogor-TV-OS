@@ -1,0 +1,3 @@
+status=SOAP_FAULT
+error=SOAP Fault received
+fault={'faultcode': 's:Client', 'faultstring': 'UPnPError', 'upnpError': {'errorCode': '501', 'errorDescription': 'Action Failed'}}

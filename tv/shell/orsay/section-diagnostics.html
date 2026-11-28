@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>Svyatogor TV OS - Diagnostics Section</title>
+
+    <script type="text/javascript" src="$MANAGER_WIDGET/Common/API/Widget.js"></script>
+    <script type="text/javascript" src="$MANAGER_WIDGET/Common/API/TVKeyValue.js"></script>
+
+    <script type="text/javascript" src="js/runtime/api-registry.js"></script>
+    <script type="text/javascript" src="js/runtime/input-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/tv-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/system-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/media-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/control-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/apps-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/application-registry.js"></script>
+    <script type="text/javascript" src="js/runtime/application-runtime.js"></script>
+    <script type="text/javascript" src="js/runtime/svyatogor-apps.js"></script>
+    <script type="text/javascript" src="js/runtime/runtime.js"></script>
+    <script type="text/javascript" src="js/navigation.js"></script>
+    <script type="text/javascript" src="js/sections.js"></script>
+
+    <link rel="stylesheet" type="text/css" href="css/main.css">
+    <link rel="stylesheet" type="text/css" href="css/sections.css">
+</head>
+
+<body onload="Sections.onLoad('diagnostics');">
+
+    <div id="app">
+        <header id="header">
+            <div id="logo">SVYATOGOR · SECTIONS</div>
+            <div id="version">UI ORGANIZATION</div>
+        </header>
+
+        <div id="mock-banner" class="mock-banner" style="display:none;">
+            MOCK MODE · NO SAMSUNG API CALLS
+        </div>
+
+        <main id="main">
+            <section id="section-hero">
+                <div id="section-eyebrow">READ-ONLY INSPECTION</div>
+                <h1 id="section-title">Диагностика</h1>
+                <div id="section-description">Инструменты просмотра состояния Runtime.</div>
+            </section>
+
+            <section id="section-list-section">
+                <h2>ДОСТУПНЫЕ ИНСТРУМЕНТЫ <small>↑/↓ · ENTER ОТКРЫТЬ · ←/→ РАЗДЕЛ · ESC НАЗАД</small></h2>
+                <div id="section-tools"></div>
+            </section>
+        </main>
+
+        <footer id="footer">
+            <span>SVYATOGOR PROJECT</span>
+            <span id="status">SECTION READY</span>
+            <span id="section-keyhint">↑/↓ · ENTER · ←/→ · ESC · BACKSPACE</span>
+        </footer>
+
+        <a href="javascript:void(0);" id="remote-focus"></a>
+    </div>
+
+</body>
+</html>

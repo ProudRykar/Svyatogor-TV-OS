@@ -1,0 +1,224 @@
+=== Preparation: parsing downloaded XML ===
+  MainTVAgent2       serviceType=urn:samsung.com:service:MainTVAgent2:1 controlURL=/smp_12_ actions_in_scpd=61
+  RenderingControl   serviceType=urn:schemas-upnp-org:service:RenderingControl:1 controlURL=/smp_20_ actions_in_scpd=18
+  ConnectionManager  serviceType=urn:schemas-upnp-org:service:ConnectionManager:1 controlURL=/smp_23_ actions_in_scpd=5
+  AVTransport        serviceType=urn:schemas-upnp-org:service:AVTransport:1 controlURL=/smp_26_ actions_in_scpd=16
+=== Starting read-only SOAP requests (timeout=5s, interval>=0.5s) ===
+
+[PREPARE] action=GetAvailableActions
+          url=http://192.168.88.249:7676/smp_12_
+          SOAPAction="urn:samsung.com:service:MainTVAgent2:1#GetAvailableActions"
+          arguments={}
+          read-only reason: SCPD: only 'out' args (Result + informational value); no input selectors; not in forbidden list.
+[TIMEOUT    ] MainTVAgent2       GetAvailableActions              http=None out={}
+
+[PREPARE] action=GetCurrentMainTVChannel
+          url=http://192.168.88.249:7676/smp_12_
+          SOAPAction="urn:samsung.com:service:MainTVAgent2:1#GetCurrentMainTVChannel"
+          arguments={}
+          read-only reason: SCPD: only 'out' args (Result + informational value); no input selectors; not in forbidden list.
+[TIMEOUT    ] MainTVAgent2       GetCurrentMainTVChannel          http=None out={}
+
+[PREPARE] action=GetCurrentExternalSource
+          url=http://192.168.88.249:7676/smp_12_
+          SOAPAction="urn:samsung.com:service:MainTVAgent2:1#GetCurrentExternalSource"
+          arguments={}
+          read-only reason: SCPD: only 'out' args (Result + informational value); no input selectors; not in forbidden list.
+[TIMEOUT    ] MainTVAgent2       GetCurrentExternalSource         http=None out={}
+
+[PREPARE] action=GetSourceList
+          url=http://192.168.88.249:7676/smp_12_
+          SOAPAction="urn:samsung.com:service:MainTVAgent2:1#GetSourceList"
+          arguments={}
+          read-only reason: SCPD: only 'out' args (Result + informational value); no input selectors; not in forbidden list.
+[SUCCESS    ] MainTVAgent2       GetSourceList                    http=200 out={"Result": "OK", "SourceList": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?><SourceList><CurrentSourceType>TV</CurrentSourceType><ID>0</ID><Source><SourceType>TV</SourceType><ID>0</ID><Editable>No</Editable><EditNameType>
+
+[PREPARE] action=GetCurrentProgramInformationURL
+          url=http://192.168.88.249:7676/smp_12_
+          SOAPAction="urn:samsung.com:service:MainTVAgent2:1#GetCurrentProgramInformationURL"
+          arguments={}
+          read-only reason: SCPD: only 'out' args (Result + informational value); no input selectors; not in forbidden list.
+[SUCCESS    ] MainTVAgent2       GetCurrentProgramInformationURL  http=200 out={"Result": "OK", "CurrentProgInfoURL": "http://192.168.88.249:9090/BinaryBlob/1/CurrentProgInfo.dat"}
+
+[PREPARE] action=GetCurrentContentRecognition
+          url=http://192.168.88.249:7676/smp_12_
+          SOAPAction="urn:samsung.com:service:MainTVAgent2:1#GetCurrentContentRecognition"
+          arguments={}
+          read-only reason: SCPD: only 'out' args (Result + informational value); no input selectors; not in forbidden list.
+[SUCCESS    ] MainTVAgent2       GetCurrentContentRecognition     http=200 out={"Result": "NOTOK"}
+
+[PREPARE] action=GetChannelListURL
+          url=http://192.168.88.249:7676/smp_12_
+          SOAPAction="urn:samsung.com:service:MainTVAgent2:1#GetChannelListURL"
+          arguments={}
+          read-only reason: SCPD: only 'out' args (Result + informational value); no input selectors; not in forbidden list.
+[SUCCESS    ] MainTVAgent2       GetChannelListURL                http=200 out={"Result": "OK", "ChannelListVersion": "249", "SupportChannelList": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?><SupportChannelList><ChListInfo><ChListType>0x01</ChListType><Sort>Number</Sort></ChListInfo><ChListInfo><Ch
+
+[PREPARE] action=GetScheduleListURL
+          url=http://192.168.88.249:7676/smp_12_
+          SOAPAction="urn:samsung.com:service:MainTVAgent2:1#GetScheduleListURL"
+          arguments={}
+          read-only reason: SCPD: only 'out' args (Result + informational value); no input selectors; not in forbidden list.
+[SUCCESS    ] MainTVAgent2       GetScheduleListURL               http=200 out={"Result": "OK", "ScheduleListURL": "http://192.168.88.249:9090/BinaryBlob/3/ScheduleList.dat"}
+
+[PREPARE] action=GetCurrentBrowserURL
+          url=http://192.168.88.249:7676/smp_12_
+          SOAPAction="urn:samsung.com:service:MainTVAgent2:1#GetCurrentBrowserURL"
+          arguments={}
+          read-only reason: SCPD: only 'out' args (Result + informational value); no input selectors; not in forbidden list.
+[SUCCESS    ] MainTVAgent2       GetCurrentBrowserURL             http=200 out={"Result": "NOTOK_OtherMode"}
+
+[PREPARE] action=GetMBRDeviceList
+          url=http://192.168.88.249:7676/smp_12_
+          SOAPAction="urn:samsung.com:service:MainTVAgent2:1#GetMBRDeviceList"
+          arguments={}
+          read-only reason: SCPD: only 'out' args (Result + informational value); no input selectors; not in forbidden list.
+[SUCCESS    ] MainTVAgent2       GetMBRDeviceList                 http=200 out={"Result": "OK", "MBRDeviceList": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?><MBRDeviceList />"}
+
+[PREPARE] action=GetDTVInformation
+          url=http://192.168.88.249:7676/smp_12_
+          SOAPAction="urn:samsung.com:service:MainTVAgent2:1#GetDTVInformation"
+          arguments={}
+          read-only reason: SCPD: only 'out' args (Result + informational value); no input selectors; not in forbidden list.
+[SUCCESS    ] MainTVAgent2       GetDTVInformation                http=200 out={"Result": "OK", "DTVInformation": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?><DTVInformation><SupportTVVersion>2012</SupportTVVersion><SupportGetAvailableActions>Yes</SupportGetAvailableActions><SupportBluetooth>Yes</S
+
+[PREPARE] action=GetAVOffStatus
+          url=http://192.168.88.249:7676/smp_12_
+          SOAPAction="urn:samsung.com:service:MainTVAgent2:1#GetAVOffStatus"
+          arguments={}
+          read-only reason: SCPD: only 'out' args (Result + informational value); no input selectors; not in forbidden list.
+[SUCCESS    ] MainTVAgent2       GetAVOffStatus                   http=200 out={"Result": "NOTOK_NotSupport"}
+
+[PREPARE] action=GetBannerInformation
+          url=http://192.168.88.249:7676/smp_12_
+          SOAPAction="urn:samsung.com:service:MainTVAgent2:1#GetBannerInformation"
+          arguments={}
+          read-only reason: SCPD: only 'out' args (Result + informational value); no input selectors; not in forbidden list.
+[SUCCESS    ] MainTVAgent2       GetBannerInformation             http=200 out={"Result": "NOTOK_NotSupport"}
+
+[PREPARE] action=GetVolume
+          url=http://192.168.88.249:7676/smp_20_
+          SOAPAction="urn:schemas-upnp-org:service:RenderingControl:1#GetVolume"
+          arguments={"InstanceID": "0", "Channel": "Master"}
+          read-only reason: SCPD: 'in' args are query selectors only (InstanceID / Channel); 'out' args are Current* values; no Set action.
+[SUCCESS    ] RenderingControl   GetVolume                        http=200 out={"CurrentVolume": "0"}
+
+[PREPARE] action=GetMute
+          url=http://192.168.88.249:7676/smp_20_
+          SOAPAction="urn:schemas-upnp-org:service:RenderingControl:1#GetMute"
+          arguments={"InstanceID": "0", "Channel": "Master"}
+          read-only reason: SCPD: 'in' args are query selectors only (InstanceID / Channel); 'out' args are Current* values; no Set action.
+[SUCCESS    ] RenderingControl   GetMute                          http=200 out={"CurrentMute": "0"}
+
+[PREPARE] action=GetBrightness
+          url=http://192.168.88.249:7676/smp_20_
+          SOAPAction="urn:schemas-upnp-org:service:RenderingControl:1#GetBrightness"
+          arguments={"InstanceID": "0"}
+          read-only reason: SCPD: 'in' args are query selectors only (InstanceID / Channel); 'out' args are Current* values; no Set action.
+[SUCCESS    ] RenderingControl   GetBrightness                    http=200 out={"CurrentBrightness": "100"}
+
+[PREPARE] action=GetContrast
+          url=http://192.168.88.249:7676/smp_20_
+          SOAPAction="urn:schemas-upnp-org:service:RenderingControl:1#GetContrast"
+          arguments={"InstanceID": "0"}
+          read-only reason: SCPD: 'in' args are query selectors only (InstanceID / Channel); 'out' args are Current* values; no Set action.
+[SUCCESS    ] RenderingControl   GetContrast                      http=200 out={"CurrentContrast": "65"}
+
+[PREPARE] action=GetSharpness
+          url=http://192.168.88.249:7676/smp_20_
+          SOAPAction="urn:schemas-upnp-org:service:RenderingControl:1#GetSharpness"
+          arguments={"InstanceID": "0"}
+          read-only reason: SCPD: 'in' args are query selectors only (InstanceID / Channel); 'out' args are Current* values; no Set action.
+[SUCCESS    ] RenderingControl   GetSharpness                     http=200 out={"CurrentSharpness": "88"}
+
+[PREPARE] action=GetColorTemperature
+          url=http://192.168.88.249:7676/smp_20_
+          SOAPAction="urn:schemas-upnp-org:service:RenderingControl:1#GetColorTemperature"
+          arguments={"InstanceID": "0"}
+          read-only reason: SCPD: 'in' args are query selectors only (InstanceID / Channel); 'out' args are Current* values; no Set action.
+[SUCCESS    ] RenderingControl   GetColorTemperature              http=200 out={"CurrentColorTemperature": "3"}
+
+[PREPARE] action=X_GetAudioSelection
+          url=http://192.168.88.249:7676/smp_20_
+          SOAPAction="urn:schemas-upnp-org:service:RenderingControl:1#X_GetAudioSelection"
+          arguments={"InstanceID": "0"}
+          read-only reason: SCPD: 'in' args are query selectors only (InstanceID / Channel); 'out' args are Current* values; no Set action.
+[HTTP_ERROR ] RenderingControl   X_GetAudioSelection              http=500 out={}
+
+[PREPARE] action=X_GetVideoSelection
+          url=http://192.168.88.249:7676/smp_20_
+          SOAPAction="urn:schemas-upnp-org:service:RenderingControl:1#X_GetVideoSelection"
+          arguments={"InstanceID": "0"}
+          read-only reason: SCPD: 'in' args are query selectors only (InstanceID / Channel); 'out' args are Current* values; no Set action.
+[HTTP_ERROR ] RenderingControl   X_GetVideoSelection              http=500 out={}
+
+[PREPARE] action=GetProtocolInfo
+          url=http://192.168.88.249:7676/smp_23_
+          SOAPAction="urn:schemas-upnp-org:service:ConnectionManager:1#GetProtocolInfo"
+          arguments={}
+          read-only reason: SCPD: no input args for GetProtocolInfo/GetCurrentConnectionIDs; GetCurrentConnectionInfo takes only a ConnectionID obtained from a previous read; no Prepare/Complete.
+[SUCCESS    ] ConnectionManager  GetProtocolInfo                  http=200 out={"Source": "", "Sink": "http-get:*:audio/L16:DLNA.ORG_PN=LPCM;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:audio/mpeg:DLNA.ORG_PN=MP3;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:image/jpeg:DL
+
+[PREPARE] action=GetCurrentConnectionIDs
+          url=http://192.168.88.249:7676/smp_23_
+          SOAPAction="urn:schemas-upnp-org:service:ConnectionManager:1#GetCurrentConnectionIDs"
+          arguments={}
+          read-only reason: SCPD: no input args for GetProtocolInfo/GetCurrentConnectionIDs; GetCurrentConnectionInfo takes only a ConnectionID obtained from a previous read; no Prepare/Complete.
+[SUCCESS    ] ConnectionManager  GetCurrentConnectionIDs          http=200 out={"ConnectionIDs": "0"}
+
+[PREPARE] action=GetCurrentConnectionInfo -> SKIPPED (ConnectionID must come from GetCurrentConnectionIDs first)
+
+[SKIPPED    ] ConnectionManager  GetCurrentConnectionInfo         http=None out={}
+
+[PREPARE] action=GetMediaInfo
+          url=http://192.168.88.249:7676/smp_26_
+          SOAPAction="urn:schemas-upnp-org:service:AVTransport:1#GetMediaInfo"
+          arguments={"InstanceID": "0"}
+          read-only reason: SCPD: 'in' arg is InstanceID (query selector); all 'out' args are informational Get* values; no transport-changing action.
+[SUCCESS    ] AVTransport        GetMediaInfo                     http=200 out={"NrTracks": "0", "MediaDuration": "0:00:00", "CurrentURI": "", "CurrentURIMetaData": "", "NextURI": "NOT_IMPLEMENTED", "NextURIMetaData": "NOT_IMPLEMENTED", "PlayMedium": "NETWORK,NONE", "RecordMedium": "NOT_IMPLEMENTED
+
+[PREPARE] action=GetTransportInfo
+          url=http://192.168.88.249:7676/smp_26_
+          SOAPAction="urn:schemas-upnp-org:service:AVTransport:1#GetTransportInfo"
+          arguments={"InstanceID": "0"}
+          read-only reason: SCPD: 'in' arg is InstanceID (query selector); all 'out' args are informational Get* values; no transport-changing action.
+[SUCCESS    ] AVTransport        GetTransportInfo                 http=200 out={"CurrentTransportState": "NO_MEDIA_PRESENT", "CurrentTransportStatus": "OK", "CurrentSpeed": "1"}
+
+[PREPARE] action=GetPositionInfo
+          url=http://192.168.88.249:7676/smp_26_
+          SOAPAction="urn:schemas-upnp-org:service:AVTransport:1#GetPositionInfo"
+          arguments={"InstanceID": "0"}
+          read-only reason: SCPD: 'in' arg is InstanceID (query selector); all 'out' args are informational Get* values; no transport-changing action.
+[SUCCESS    ] AVTransport        GetPositionInfo                  http=200 out={"Track": "0", "TrackDuration": "0:00:00", "TrackMetaData": "", "TrackURI": "", "RelTime": "0:00:00", "AbsTime": "0:00:00", "RelCount": "2147483647", "AbsCount": "2147483647"}
+
+[PREPARE] action=GetDeviceCapabilities
+          url=http://192.168.88.249:7676/smp_26_
+          SOAPAction="urn:schemas-upnp-org:service:AVTransport:1#GetDeviceCapabilities"
+          arguments={"InstanceID": "0"}
+          read-only reason: SCPD: 'in' arg is InstanceID (query selector); all 'out' args are informational Get* values; no transport-changing action.
+[SUCCESS    ] AVTransport        GetDeviceCapabilities            http=200 out={"PlayMedia": "NETWORK,NONE", "RecMedia": "NOT_IMPLEMENTED", "RecQualityModes": "NOT_IMPLEMENTED"}
+
+[PREPARE] action=GetTransportSettings
+          url=http://192.168.88.249:7676/smp_26_
+          SOAPAction="urn:schemas-upnp-org:service:AVTransport:1#GetTransportSettings"
+          arguments={"InstanceID": "0"}
+          read-only reason: SCPD: 'in' arg is InstanceID (query selector); all 'out' args are informational Get* values; no transport-changing action.
+[SUCCESS    ] AVTransport        GetTransportSettings             http=200 out={"PlayMode": "NORMAL", "RecQualityMode": "NOT_IMPLEMENTED"}
+
+[PREPARE] action=GetCurrentTransportActions
+          url=http://192.168.88.249:7676/smp_26_
+          SOAPAction="urn:schemas-upnp-org:service:AVTransport:1#GetCurrentTransportActions"
+          arguments={"InstanceID": "0"}
+          read-only reason: SCPD: 'in' arg is InstanceID (query selector); all 'out' args are informational Get* values; no transport-changing action.
+[SUCCESS    ] AVTransport        GetCurrentTransportActions       http=200 out={"Actions": ""}
+
+
+=== DONE. results.json: /home/proudrykar/Develop/TV_proshivka/diagnostics/report/results.json ===
+{
+  "SUCCESS": 24,
+  "SOAP_FAULT": 0,
+  "HTTP_ERROR": 2,
+  "TIMEOUT": 3,
+  "SKIPPED": 1,
+  "PARSE_ERROR": 0
+}

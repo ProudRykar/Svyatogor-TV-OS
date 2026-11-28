@@ -1,0 +1,68 @@
+
+######## smp_11_ None ########
+GetAvailableActions              IN: (none)
+                                 OUT: Result[var=A_ARG_TYPE_Result,type=string,allowed=[]], AvailableActions[var=A_ARG_TYPE_AvailableActions,type=string,allowed=[]]
+GetCurrentMainTVChannel          IN: (none)
+                                 OUT: Result[var=A_ARG_TYPE_Result,type=string,allowed=[]], CurrentChannel[var=A_ARG_TYPE_Channel,type=string,allowed=[]]
+GetCurrentExternalSource         IN: (none)
+                                 OUT: Result[var=A_ARG_TYPE_Result,type=string,allowed=[]], CurrentExternalSource[var=A_ARG_TYPE_SourceType,type=string,allowed=[]], ID[var=A_ARG_TYPE_UID,type=ui4,allowed=[]]
+GetSourceList                    IN: (none)
+                                 OUT: Result[var=A_ARG_TYPE_Result,type=string,allowed=[]], SourceList[var=A_ARG_TYPE_SourceList,type=string,allowed=[]]
+GetCurrentProgramInformationURL  IN: (none)
+                                 OUT: Result[var=A_ARG_TYPE_Result,type=string,allowed=[]], CurrentProgInfoURL[var=A_ARG_TYPE_URL,type=string,allowed=[]]
+GetCurrentContentRecognition     IN: (none)
+                                 OUT: Result[var=A_ARG_TYPE_Result,type=string,allowed=[]], ChannelName[var=A_ARG_TYPE_String,type=string,allowed=[]], ProgramTitle[var=A_ARG_TYPE_String,type=string,allowed=[]]
+GetChannelListURL                IN: (none)
+                                 OUT: Result[var=A_ARG_TYPE_Result,type=string,allowed=[]], ChannelListVersion[var=A_ARG_TYPE_Version,type=ui4,allowed=[]], SupportChannelList[var=A_ARG_TYPE_SupportChannelList,type=string,allowed=[]], ChannelListURL[var=A_ARG_TYPE_URL,type=string,allowed=[]], ChannelListType[var=A_ARG_TYPE_ChannelListType,type=string,allowed=[]], SatelliteID[var=A_ARG_TYPE_Count,type=ui4,allowed=[]]
+GetScheduleListURL               IN: (none)
+                                 OUT: Result[var=A_ARG_TYPE_Result,type=string,allowed=[]], ScheduleListURL[var=A_ARG_TYPE_URL,type=string,allowed=[]]
+GetCurrentBrowserURL             IN: (none)
+                                 OUT: Result[var=A_ARG_TYPE_Result,type=string,allowed=[]], BrowserURL[var=A_ARG_TYPE_URL,type=string,allowed=[]]
+GetMBRDeviceList                 IN: (none)
+                                 OUT: Result[var=A_ARG_TYPE_Result,type=string,allowed=[]], MBRDeviceList[var=A_ARG_TYPE_MBRDeviceList,type=string,allowed=[]]
+GetDTVInformation                IN: (none)
+                                 OUT: Result[var=A_ARG_TYPE_Result,type=string,allowed=[]], DTVInformation[var=A_ARG_TYPE_DTVInformation,type=string,allowed=[]]
+GetAVOffStatus                   IN: (none)
+                                 OUT: Result[var=A_ARG_TYPE_Result,type=string,allowed=[]], AVOffStatus[var=A_ARG_TYPE_AVOff,type=string,allowed=[]]
+GetBannerInformation             IN: (none)
+                                 OUT: Result[var=A_ARG_TYPE_Result,type=string,allowed=[]], BannerInformation[var=A_ARG_TYPE_BannerInformation,type=string,allowed=[]]
+
+######## smp_19_ None ########
+GetVolume                        IN: InstanceID[var=A_ARG_TYPE_InstanceID,type=ui4,allowed=[]], Channel[var=A_ARG_TYPE_Channel,type=string,allowed=['Master']]
+                                 OUT: CurrentVolume[var=Volume,type=ui2,allowed=[]]
+GetMute                          IN: InstanceID[var=A_ARG_TYPE_InstanceID,type=ui4,allowed=[]], Channel[var=A_ARG_TYPE_Channel,type=string,allowed=['Master']]
+                                 OUT: CurrentMute[var=Mute,type=boolean,allowed=[]]
+GetBrightness                    IN: InstanceID[var=A_ARG_TYPE_InstanceID,type=ui4,allowed=[]]
+                                 OUT: CurrentBrightness[var=Brightness,type=ui2,allowed=[]]
+GetContrast                      IN: InstanceID[var=A_ARG_TYPE_InstanceID,type=ui4,allowed=[]]
+                                 OUT: CurrentContrast[var=Contrast,type=ui2,allowed=[]]
+GetSharpness                     IN: InstanceID[var=A_ARG_TYPE_InstanceID,type=ui4,allowed=[]]
+                                 OUT: CurrentSharpness[var=Sharpness,type=ui2,allowed=[]]
+GetColorTemperature              IN: InstanceID[var=A_ARG_TYPE_InstanceID,type=ui4,allowed=[]]
+                                 OUT: CurrentColorTemperature[var=ColorTemperature,type=ui2,allowed=[]]
+X_GetAudioSelection              IN: InstanceID[var=A_ARG_TYPE_InstanceID,type=ui4,allowed=[]]
+                                 OUT: AudioPID[var=X_AudioPID,type=ui2,allowed=[]], AudioEncoding[var=X_AudioEncoding,type=string,allowed=[]]
+X_GetVideoSelection              IN: InstanceID[var=A_ARG_TYPE_InstanceID,type=ui4,allowed=[]]
+                                 OUT: VideoPID[var=X_VideoPID,type=ui2,allowed=[]], VideoEncoding[var=X_VideoEncoding,type=string,allowed=[]]
+
+######## smp_22_ None ########
+GetProtocolInfo                  IN: (none)
+                                 OUT: Source[var=SourceProtocolInfo,type=string,allowed=[]], Sink[var=SinkProtocolInfo,type=string,allowed=[]]
+GetCurrentConnectionIDs          IN: (none)
+                                 OUT: ConnectionIDs[var=CurrentConnectionIDs,type=string,allowed=[]]
+GetCurrentConnectionInfo         IN: ConnectionID[var=A_ARG_TYPE_ConnectionID,type=i4,allowed=[]]
+                                 OUT: RcsID[var=A_ARG_TYPE_RcsID,type=i4,allowed=[]], AVTransportID[var=A_ARG_TYPE_AVTransportID,type=i4,allowed=[]], ProtocolInfo[var=A_ARG_TYPE_ProtocolInfo,type=string,allowed=[]], PeerConnectionManager[var=A_ARG_TYPE_ConnectionManager,type=string,allowed=[]], PeerConnectionID[var=A_ARG_TYPE_ConnectionID,type=i4,allowed=[]], Direction[var=A_ARG_TYPE_Direction,type=string,allowed=['Input', 'Output']], Status[var=A_ARG_TYPE_ConnectionStatus,type=string,allowed=['OK', 'ContentFormatMismatch', 'InsufficientBandwidth', 'UnreliableChannel', 'Unknown']]
+
+######## smp_25_ None ########
+GetMediaInfo                     IN: InstanceID[var=A_ARG_TYPE_InstanceID,type=ui4,allowed=[]]
+                                 OUT: NrTracks[var=NumberOfTracks,type=ui4,allowed=[]], MediaDuration[var=CurrentMediaDuration,type=string,allowed=[]], CurrentURI[var=AVTransportURI,type=string,allowed=[]], CurrentURIMetaData[var=AVTransportURIMetaData,type=string,allowed=[]], NextURI[var=NextAVTransportURI,type=string,allowed=[]], NextURIMetaData[var=NextAVTransportURIMetaData,type=string,allowed=[]], PlayMedium[var=PlaybackStorageMedium,type=string,allowed=['NONE', 'NETWORK']], RecordMedium[var=RecordStorageMedium,type=string,allowed=['NOT_IMPLEMENTED']], WriteStatus[var=RecordMediumWriteStatus,type=string,allowed=['NOT_IMPLEMENTED']]
+GetTransportInfo                 IN: InstanceID[var=A_ARG_TYPE_InstanceID,type=ui4,allowed=[]]
+                                 OUT: CurrentTransportState[var=TransportState,type=string,allowed=['STOPPED', 'PAUSED_PLAYBACK', 'PLAYING', 'TRANSITIONING', 'NO_MEDIA_PRESENT']], CurrentTransportStatus[var=TransportStatus,type=string,allowed=['OK', 'ERROR_OCCURRED']], CurrentSpeed[var=TransportPlaySpeed,type=string,allowed=[]]
+GetPositionInfo                  IN: InstanceID[var=A_ARG_TYPE_InstanceID,type=ui4,allowed=[]]
+                                 OUT: Track[var=CurrentTrack,type=ui4,allowed=[]], TrackDuration[var=CurrentTrackDuration,type=string,allowed=[]], TrackMetaData[var=CurrentTrackMetaData,type=string,allowed=[]], TrackURI[var=CurrentTrackURI,type=string,allowed=[]], RelTime[var=RelativeTimePosition,type=string,allowed=[]], AbsTime[var=AbsoluteTimePosition,type=string,allowed=[]], RelCount[var=RelativeCounterPosition,type=i4,allowed=[]], AbsCount[var=AbsoluteCounterPosition,type=i4,allowed=[]]
+GetDeviceCapabilities            IN: InstanceID[var=A_ARG_TYPE_InstanceID,type=ui4,allowed=[]]
+                                 OUT: PlayMedia[var=PossiblePlaybackStorageMedia,type=string,allowed=[]], RecMedia[var=PossibleRecordStorageMedia,type=string,allowed=[]], RecQualityModes[var=PossibleRecordQualityModes,type=string,allowed=[]]
+GetTransportSettings             IN: InstanceID[var=A_ARG_TYPE_InstanceID,type=ui4,allowed=[]]
+                                 OUT: PlayMode[var=CurrentPlayMode,type=string,allowed=['NORMAL']], RecQualityMode[var=CurrentRecordQualityMode,type=string,allowed=['NOT_IMPLEMENTED']]
+GetCurrentTransportActions       IN: InstanceID[var=A_ARG_TYPE_InstanceID,type=ui4,allowed=[]]
+                                 OUT: Actions[var=CurrentTransportActions,type=string,allowed=[]]

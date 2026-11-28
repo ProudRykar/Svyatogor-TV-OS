@@ -1,0 +1,22 @@
+{
+  "service": "RenderingControl",
+  "action": "GetVolume",
+  "control_url": "/smp_20_",
+  "soap_action": "\"urn:schemas-upnp-org:service:RenderingControl:1#GetVolume\"",
+  "http_status": 200,
+  "success": true,
+  "duration_ms": 14,
+  "input_arguments": {
+    "InstanceID": "0",
+    "Channel": "Master"
+  },
+  "output_arguments": {
+    "CurrentVolume": "0"
+  },
+  "raw_response_file": "/home/proudrykar/Develop/TV_proshivka/diagnostics/soap/raw/RenderingControl__GetVolume.response.xml",
+  "error": null,
+  "safety_classification": "READ_ONLY",
+  "status": "SUCCESS",
+  "soap_fault": null,
+  "retries": 0
+}

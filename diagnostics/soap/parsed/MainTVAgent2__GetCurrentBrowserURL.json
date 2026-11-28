@@ -1,0 +1,19 @@
+{
+  "service": "MainTVAgent2",
+  "action": "GetCurrentBrowserURL",
+  "control_url": "/smp_12_",
+  "soap_action": "\"urn:samsung.com:service:MainTVAgent2:1#GetCurrentBrowserURL\"",
+  "http_status": 200,
+  "success": true,
+  "duration_ms": 17,
+  "input_arguments": {},
+  "output_arguments": {
+    "Result": "NOTOK_OtherMode"
+  },
+  "raw_response_file": "/home/proudrykar/Develop/TV_proshivka/diagnostics/soap/raw/MainTVAgent2__GetCurrentBrowserURL.response.xml",
+  "error": null,
+  "safety_classification": "READ_ONLY",
+  "status": "SUCCESS",
+  "soap_fault": null,
+  "retries": 0
+}

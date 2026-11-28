@@ -1,0 +1,532 @@
+SSDP discovery started 2026-11-27T23:28:54.033285
+--- SENDING ST: ssdp:all
+--- SENDING ST: upnp:rootdevice
+--- RESPONSE from ('192.168.88.249', 47294) ---
+HTTP/1.1 200 OK
+CACHE-CONTROL: max-age= 1800
+Date: Thu, 01 Jan 1970 00:15:22 GMT
+EXT: 
+LOCATION: http://192.168.88.249:7676/smp_2_
+SERVER: SHP, UPnP/1.0, Samsung UPnP SDK/1.0
+ST: upnp:rootdevice
+USN: uuid:0c845880-00d2-1000-9130-f47b5e14f51d::upnp:rootdevice
+Content-Length: 0
+
+
+--- RESPONSE from ('192.168.88.249', 52042) ---
+HTTP/1.1 200 OK
+CACHE-CONTROL: max-age= 1800
+Date: Thu, 01 Jan 1970 00:15:22 GMT
+EXT: 
+LOCATION: http://192.168.88.249:7676/smp_2_
+SERVER: SHP, UPnP/1.0, Samsung UPnP SDK/1.0
+ST: uuid:0c845880-00d2-1000-9130-f47b5e14f51d
+USN: uuid:0c845880-00d2-1000-9130-f47b5e14f51d
+Content-Length: 0
+
+
+--- RESPONSE from ('192.168.88.249', 34027) ---
+HTTP/1.1 200 OK
+CACHE-CONTROL: max-age= 1800
+Date: Thu, 01 Jan 1970 00:15:22 GMT
+EXT: 
+LOCATION: http://192.168.88.249:7676/smp_2_
+SERVER: SHP, UPnP/1.0, Samsung UPnP SDK/1.0
+ST: urn:samsung.com:device:RemoteControlReceiver:1
+USN: uuid:0c845880-00d2-1000-9130-f47b5e14f51d::urn:samsung.com:device:RemoteControlReceiver:1
+Content-Length: 0
+
+
+--- RESPONSE from ('192.168.88.249', 42808) ---
+HTTP/1.1 200 OK
+CACHE-CONTROL: max-age= 1800
+Date: Thu, 01 Jan 1970 00:15:22 GMT
+EXT: 
+LOCATION: http://192.168.88.249:7676/smp_2_
+SERVER: SHP, UPnP/1.0, Samsung UPnP SDK/1.0
+ST: urn:samsung.com:service:MultiScreenService:1
+USN: uuid:0c845880-00d2-1000-9130-f47b5e14f51d::urn:samsung.com:service:MultiScreenService:1
+Content-Length: 0
+
+
+--- RESPONSE from ('192.168.88.249', 43261) ---
+HTTP/1.1 200 OK
+CACHE-CONTROL: max-age= 1800
+Date: Thu, 01 Jan 1970 00:15:22 GMT
+EXT: 
+LOCATION: http://192.168.88.249:7676/smp_6_
+SERVER: SHP, UPnP/1.0, Samsung UPnP SDK/1.0
+ST: upnp:rootdevice
+USN: uuid:0b532b80-00be-1000-9e09-f47b5e14f51d::upnp:rootdevice
+Content-Length: 0
+
+
+--- RESPONSE from ('192.168.88.249', 39685) ---
+HTTP/1.1 200 OK
+CACHE-CONTROL: max-age= 1800
+Date: Thu, 01 Jan 1970 00:15:22 GMT
+EXT: 
+LOCATION: http://192.168.88.249:7676/smp_6_
+SERVER: SHP, UPnP/1.0, Samsung UPnP SDK/1.0
+ST: uuid:0b532b80-00be-1000-9e09-f47b5e14f51d
+USN: uuid:0b532b80-00be-1000-9e09-f47b5e14f51d
+Content-Length: 0
+
+
+--- RESPONSE from ('192.168.88.249', 39455) ---
+HTTP/1.1 200 OK
+CACHE-CONTROL: max-age= 1800
+Date: Thu, 01 Jan 1970 00:15:22 GMT
+EXT: 
+LOCATION: http://192.168.88.249:7676/smp_6_
+SERVER: SHP, UPnP/1.0, Samsung UPnP SDK/1.0
+ST: urn:dial-multiscreen-org:device:dialreceiver:1
+USN: uuid:0b532b80-00be-1000-9e09-f47b5e14f51d::urn:dial-multiscreen-org:device:dialreceiver:1
+Content-Length: 0
+
+
+--- RESPONSE from ('192.168.88.249', 60514) ---
+HTTP/1.1 200 OK
+CACHE-CONTROL: max-age= 1800
+Date: Thu, 01 Jan 1970 00:15:22 GMT
+EXT: 
+LOCATION: http://192.168.88.249:7676/smp_6_
+SERVER: SHP, UPnP/1.0, Samsung UPnP SDK/1.0
+ST: urn:dial-multiscreen-org:service:dial:1
+USN: uuid:0b532b80-00be-1000-9e09-f47b5e14f51d::urn:dial-multiscreen-org:service:dial:1
+Content-Length: 0
+
+
+--- RESPONSE from ('192.168.88.249', 59795) ---
+HTTP/1.1 200 OK
+CACHE-CONTROL: max-age= 1800
+Date: Thu, 01 Jan 1970 00:15:22 GMT
+EXT: 
+LOCATION: http://192.168.88.249:7676/smp_10_
+SERVER: SHP, UPnP/1.0, Samsung UPnP SDK/1.0
+ST: upnp:rootdevice
+USN: uuid:0d1cef00-00dc-1000-b16f-f47b5e14f51d::upnp:rootdevice
+Content-Length: 0
+
+
+--- RESPONSE from ('192.168.88.249', 60427) ---
+HTTP/1.1 200 OK
+CACHE-CONTROL: max-age= 1800
+Date: Thu, 01 Jan 1970 00:15:22 GMT
+EXT: 
+LOCATION: http://192.168.88.249:7676/smp_10_
+SERVER: SHP, UPnP/1.0, Samsung UPnP SDK/1.0
+ST: uuid:0d1cef00-00dc-1000-b16f-f47b5e14f51d
+USN: uuid:0d1cef00-00dc-1000-b16f-f47b5e14f51d
+Content-Length: 0
+
+
+--- RESPONSE from ('192.168.88.249', 53568) ---
+HTTP/1.1 200 OK
+CACHE-CONTROL: max-age= 1800
+Date: Thu, 01 Jan 1970 00:15:22 GMT
+EXT: 
+LOCATION: http://192.168.88.249:7676/smp_10_
+SERVER: SHP, UPnP/1.0, Samsung UPnP SDK/1.0
+ST: urn:samsung.com:device:MainTVServer2:1
+USN: uuid:0d1cef00-00dc-1000-b16f-f47b5e14f51d::urn:samsung.com:device:MainTVServer2:1
+Content-Length: 0
+
+
+--- RESPONSE from ('192.168.88.249', 54655) ---
+HTTP/1.1 200 OK
+CACHE-CONTROL: max-age= 1800
+Date: Thu, 01 Jan 1970 00:15:22 GMT
+EXT: 
+LOCATION: http://192.168.88.249:7676/smp_10_
+SERVER: SHP, UPnP/1.0, Samsung UPnP SDK/1.0
+ST: urn:samsung.com:service:MainTVAgent2:1
+USN: uuid:0d1cef00-00dc-1000-b16f-f47b5e14f51d::urn:samsung.com:service:MainTVAgent2:1
+Content-Length: 0
+
+
+--- RESPONSE from ('192.168.88.249', 60842) ---
+HTTP/1.1 200 OK
+CACHE-CONTROL: max-age= 1800
+Date: Thu, 01 Jan 1970 00:15:22 GMT
+EXT: 
+LOCATION: http://192.168.88.249:7676/smp_18_
+SERVER: SHP, UPnP/1.0, Samsung UPnP SDK/1.0
+ST: upnp:rootdevice
+USN: uuid:0ee6b280-00fa-1000-aaaf-f47b5e14f51d::upnp:rootdevice
+Content-Length: 0
+
+
+--- RESPONSE from ('192.168.88.249', 54522) ---
+HTTP/1.1 200 OK
+CACHE-CONTROL: max-age= 1800
+Date: Thu, 01 Jan 1970 00:15:22 GMT
+EXT: 
+LOCATION: http://192.168.88.249:7676/smp_18_
+SERVER: SHP, UPnP/1.0, Samsung UPnP SDK/1.0
+ST: uuid:0ee6b280-00fa-1000-aaaf-f47b5e14f51d
+USN: uuid:0ee6b280-00fa-1000-aaaf-f47b5e14f51d
+Content-Length: 0
+
+
+--- RESPONSE from ('192.168.88.249', 36346) ---
+HTTP/1.1 200 OK
+CACHE-CONTROL: max-age= 1800
+Date: Thu, 01 Jan 1970 00:15:22 GMT
+EXT: 
+LOCATION: http://192.168.88.249:7676/smp_18_
+SERVER: SHP, UPnP/1.0, Samsung UPnP SDK/1.0
+ST: urn:schemas-upnp-org:device:MediaRenderer:1
+USN: uuid:0ee6b280-00fa-1000-aaaf-f47b5e14f51d::urn:schemas-upnp-org:device:MediaRenderer:1
+Content-Length: 0
+
+
+--- RESPONSE from ('192.168.88.249', 45087) ---
+HTTP/1.1 200 OK
+CACHE-CONTROL: max-age= 1800
+Date: Thu, 01 Jan 1970 00:15:22 GMT
+EXT: 
+LOCATION: http://192.168.88.249:7676/smp_18_
+SERVER: SHP, UPnP/1.0, Samsung UPnP SDK/1.0
+ST: urn:schemas-upnp-org:service:RenderingControl:1
+USN: uuid:0ee6b280-00fa-1000-aaaf-f47b5e14f51d::urn:schemas-upnp-org:service:RenderingControl:1
+Content-Length: 0
+
+
+--- RESPONSE from ('192.168.88.249', 47086) ---
+HTTP/1.1 200 OK
+CACHE-CONTROL: max-age= 1800
+Date: Thu, 01 Jan 1970 00:15:22 GMT
+EXT: 
+LOCATION: http://192.168.88.249:7676/smp_18_
+SERVER: SHP, UPnP/1.0, Samsung UPnP SDK/1.0
+ST: urn:schemas-upnp-org:service:ConnectionManager:1
+USN: uuid:0ee6b280-00fa-1000-aaaf-f47b5e14f51d::urn:schemas-upnp-org:service:ConnectionManager:1
+Content-Length: 0
+
+
+--- RESPONSE from ('192.168.88.249', 52765) ---
+HTTP/1.1 200 OK
+CACHE-CONTROL: max-age= 1800
+Date: Thu, 01 Jan 1970 00:15:22 GMT
+EXT: 
+LOCATION: http://192.168.88.249:7676/smp_18_
+SERVER: SHP, UPnP/1.0, Samsung UPnP SDK/1.0
+ST: urn:schemas-upnp-org:service:AVTransport:1
+USN: uuid:0ee6b280-00fa-1000-aaaf-f47b5e14f51d::urn:schemas-upnp-org:service:AVTransport:1
+Content-Length: 0
+
+
+--- RESPONSE from ('192.168.88.249', 59656) ---
+HTTP/1.1 200 OK
+CACHE-CONTROL: max-age= 1800
+Date: Thu, 01 Jan 1970 00:15:22 GMT
+EXT: 
+LOCATION: http://192.168.88.249:7676/smp_2_
+SERVER: SHP, UPnP/1.0, Samsung UPnP SDK/1.0
+ST: upnp:rootdevice
+USN: uuid:0c845880-00d2-1000-9130-f47b5e14f51d::upnp:rootdevice
+Content-Length: 0
+
+
+--- RESPONSE from ('192.168.88.249', 47683) ---
+HTTP/1.1 200 OK
+CACHE-CONTROL: max-age= 1800
+Date: Thu, 01 Jan 1970 00:15:22 GMT
+EXT: 
+LOCATION: http://192.168.88.249:7676/smp_2_
+SERVER: SHP, UPnP/1.0, Samsung UPnP SDK/1.0
+ST: uuid:0c845880-00d2-1000-9130-f47b5e14f51d
+USN: uuid:0c845880-00d2-1000-9130-f47b5e14f51d
+Content-Length: 0
+
+
+--- RESPONSE from ('192.168.88.249', 33657) ---
+HTTP/1.1 200 OK
+CACHE-CONTROL: max-age= 1800
+Date: Thu, 01 Jan 1970 00:15:22 GMT
+EXT: 
+LOCATION: http://192.168.88.249:7676/smp_2_
+SERVER: SHP, UPnP/1.0, Samsung UPnP SDK/1.0
+ST: urn:samsung.com:device:RemoteControlReceiver:1
+USN: uuid:0c845880-00d2-1000-9130-f47b5e14f51d::urn:samsung.com:device:RemoteControlReceiver:1
+Content-Length: 0
+
+
+--- RESPONSE from ('192.168.88.249', 55484) ---
+HTTP/1.1 200 OK
+CACHE-CONTROL: max-age= 1800
+Date: Thu, 01 Jan 1970 00:15:22 GMT
+EXT: 
+LOCATION: http://192.168.88.249:7676/smp_2_
+SERVER: SHP, UPnP/1.0, Samsung UPnP SDK/1.0
+ST: urn:samsung.com:service:MultiScreenService:1
+USN: uuid:0c845880-00d2-1000-9130-f47b5e14f51d::urn:samsung.com:service:MultiScreenService:1
+Content-Length: 0
+
+
+--- RESPONSE from ('192.168.88.249', 43674) ---
+HTTP/1.1 200 OK
+CACHE-CONTROL: max-age= 1800
+Date: Thu, 01 Jan 1970 00:15:22 GMT
+EXT: 
+LOCATION: http://192.168.88.249:7676/smp_6_
+SERVER: SHP, UPnP/1.0, Samsung UPnP SDK/1.0
+ST: upnp:rootdevice
+USN: uuid:0b532b80-00be-1000-9e09-f47b5e14f51d::upnp:rootdevice
+Content-Length: 0
+
+
+--- RESPONSE from ('192.168.88.249', 45300) ---
+HTTP/1.1 200 OK
+CACHE-CONTROL: max-age= 1800
+Date: Thu, 01 Jan 1970 00:15:22 GMT
+EXT: 
+LOCATION: http://192.168.88.249:7676/smp_6_
+SERVER: SHP, UPnP/1.0, Samsung UPnP SDK/1.0
+ST: uuid:0b532b80-00be-1000-9e09-f47b5e14f51d
+USN: uuid:0b532b80-00be-1000-9e09-f47b5e14f51d
+Content-Length: 0
+
+
+--- RESPONSE from ('192.168.88.249', 58633) ---
+HTTP/1.1 200 OK
+CACHE-CONTROL: max-age= 1800
+Date: Thu, 01 Jan 1970 00:15:22 GMT
+EXT: 
+LOCATION: http://192.168.88.249:7676/smp_6_
+SERVER: SHP, UPnP/1.0, Samsung UPnP SDK/1.0
+ST: urn:dial-multiscreen-org:device:dialreceiver:1
+USN: uuid:0b532b80-00be-1000-9e09-f47b5e14f51d::urn:dial-multiscreen-org:device:dialreceiver:1
+Content-Length: 0
+
+
+--- RESPONSE from ('192.168.88.249', 43073) ---
+HTTP/1.1 200 OK
+CACHE-CONTROL: max-age= 1800
+Date: Thu, 01 Jan 1970 00:15:22 GMT
+EXT: 
+LOCATION: http://192.168.88.249:7676/smp_6_
+SERVER: SHP, UPnP/1.0, Samsung UPnP SDK/1.0
+ST: urn:dial-multiscreen-org:service:dial:1
+USN: uuid:0b532b80-00be-1000-9e09-f47b5e14f51d::urn:dial-multiscreen-org:service:dial:1
+Content-Length: 0
+
+
+--- RESPONSE from ('192.168.88.249', 57722) ---
+HTTP/1.1 200 OK
+CACHE-CONTROL: max-age= 1800
+Date: Thu, 01 Jan 1970 00:15:22 GMT
+EXT: 
+LOCATION: http://192.168.88.249:7676/smp_10_
+SERVER: SHP, UPnP/1.0, Samsung UPnP SDK/1.0
+ST: upnp:rootdevice
+USN: uuid:0d1cef00-00dc-1000-b16f-f47b5e14f51d::upnp:rootdevice
+Content-Length: 0
+
+
+--- RESPONSE from ('192.168.88.249', 55586) ---
+HTTP/1.1 200 OK
+CACHE-CONTROL: max-age= 1800
+Date: Thu, 01 Jan 1970 00:15:22 GMT
+EXT: 
+LOCATION: http://192.168.88.249:7676/smp_10_
+SERVER: SHP, UPnP/1.0, Samsung UPnP SDK/1.0
+ST: uuid:0d1cef00-00dc-1000-b16f-f47b5e14f51d
+USN: uuid:0d1cef00-00dc-1000-b16f-f47b5e14f51d
+Content-Length: 0
+
+
+--- RESPONSE from ('192.168.88.249', 51133) ---
+HTTP/1.1 200 OK
+CACHE-CONTROL: max-age= 1800
+Date: Thu, 01 Jan 1970 00:15:22 GMT
+EXT: 
+LOCATION: http://192.168.88.249:7676/smp_10_
+SERVER: SHP, UPnP/1.0, Samsung UPnP SDK/1.0
+ST: urn:samsung.com:device:MainTVServer2:1
+USN: uuid:0d1cef00-00dc-1000-b16f-f47b5e14f51d::urn:samsung.com:device:MainTVServer2:1
+Content-Length: 0
+
+
+--- RESPONSE from ('192.168.88.249', 42854) ---
+HTTP/1.1 200 OK
+CACHE-CONTROL: max-age= 1800
+Date: Thu, 01 Jan 1970 00:15:22 GMT
+EXT: 
+LOCATION: http://192.168.88.249:7676/smp_10_
+SERVER: SHP, UPnP/1.0, Samsung UPnP SDK/1.0
+ST: urn:samsung.com:service:MainTVAgent2:1
+USN: uuid:0d1cef00-00dc-1000-b16f-f47b5e14f51d::urn:samsung.com:service:MainTVAgent2:1
+Content-Length: 0
+
+
+--- RESPONSE from ('192.168.88.249', 33118) ---
+HTTP/1.1 200 OK
+CACHE-CONTROL: max-age= 1800
+Date: Thu, 01 Jan 1970 00:15:22 GMT
+EXT: 
+LOCATION: http://192.168.88.249:7676/smp_18_
+SERVER: SHP, UPnP/1.0, Samsung UPnP SDK/1.0
+ST: upnp:rootdevice
+USN: uuid:0ee6b280-00fa-1000-aaaf-f47b5e14f51d::upnp:rootdevice
+Content-Length: 0
+
+
+--- RESPONSE from ('192.168.88.249', 34193) ---
+HTTP/1.1 200 OK
+CACHE-CONTROL: max-age= 1800
+Date: Thu, 01 Jan 1970 00:15:22 GMT
+EXT: 
+LOCATION: http://192.168.88.249:7676/smp_18_
+SERVER: SHP, UPnP/1.0, Samsung UPnP SDK/1.0
+ST: uuid:0ee6b280-00fa-1000-aaaf-f47b5e14f51d
+USN: uuid:0ee6b280-00fa-1000-aaaf-f47b5e14f51d
+Content-Length: 0
+
+
+--- RESPONSE from ('192.168.88.249', 33659) ---
+HTTP/1.1 200 OK
+CACHE-CONTROL: max-age= 1800
+Date: Thu, 01 Jan 1970 00:15:22 GMT
+EXT: 
+LOCATION: http://192.168.88.249:7676/smp_18_
+SERVER: SHP, UPnP/1.0, Samsung UPnP SDK/1.0
+ST: urn:schemas-upnp-org:device:MediaRenderer:1
+USN: uuid:0ee6b280-00fa-1000-aaaf-f47b5e14f51d::urn:schemas-upnp-org:device:MediaRenderer:1
+Content-Length: 0
+
+
+--- RESPONSE from ('192.168.88.249', 56261) ---
+HTTP/1.1 200 OK
+CACHE-CONTROL: max-age= 1800
+Date: Thu, 01 Jan 1970 00:15:22 GMT
+EXT: 
+LOCATION: http://192.168.88.249:7676/smp_18_
+SERVER: SHP, UPnP/1.0, Samsung UPnP SDK/1.0
+ST: urn:schemas-upnp-org:service:RenderingControl:1
+USN: uuid:0ee6b280-00fa-1000-aaaf-f47b5e14f51d::urn:schemas-upnp-org:service:RenderingControl:1
+Content-Length: 0
+
+
+--- RESPONSE from ('192.168.88.249', 40455) ---
+HTTP/1.1 200 OK
+CACHE-CONTROL: max-age= 1800
+Date: Thu, 01 Jan 1970 00:15:22 GMT
+EXT: 
+LOCATION: http://192.168.88.249:7676/smp_18_
+SERVER: SHP, UPnP/1.0, Samsung UPnP SDK/1.0
+ST: urn:schemas-upnp-org:service:ConnectionManager:1
+USN: uuid:0ee6b280-00fa-1000-aaaf-f47b5e14f51d::urn:schemas-upnp-org:service:ConnectionManager:1
+Content-Length: 0
+
+
+--- RESPONSE from ('192.168.88.249', 41642) ---
+HTTP/1.1 200 OK
+CACHE-CONTROL: max-age= 1800
+Date: Thu, 01 Jan 1970 00:15:22 GMT
+EXT: 
+LOCATION: http://192.168.88.249:7676/smp_18_
+SERVER: SHP, UPnP/1.0, Samsung UPnP SDK/1.0
+ST: urn:schemas-upnp-org:service:AVTransport:1
+USN: uuid:0ee6b280-00fa-1000-aaaf-f47b5e14f51d::urn:schemas-upnp-org:service:AVTransport:1
+Content-Length: 0
+
+
+--- RESPONSE from ('192.168.88.249', 46150) ---
+HTTP/1.1 200 OK
+CACHE-CONTROL: max-age= 1800
+Date: Thu, 01 Jan 1970 00:15:24 GMT
+EXT: 
+LOCATION: http://192.168.88.249:7676/smp_2_
+SERVER: SHP, UPnP/1.0, Samsung UPnP SDK/1.0
+ST: upnp:rootdevice
+USN: uuid:0c845880-00d2-1000-9130-f47b5e14f51d::upnp:rootdevice
+Content-Length: 0
+
+
+--- RESPONSE from ('192.168.88.249', 49389) ---
+HTTP/1.1 200 OK
+CACHE-CONTROL: max-age= 1800
+Date: Thu, 01 Jan 1970 00:15:24 GMT
+EXT: 
+LOCATION: http://192.168.88.249:7676/smp_6_
+SERVER: SHP, UPnP/1.0, Samsung UPnP SDK/1.0
+ST: upnp:rootdevice
+USN: uuid:0b532b80-00be-1000-9e09-f47b5e14f51d::upnp:rootdevice
+Content-Length: 0
+
+
+--- RESPONSE from ('192.168.88.249', 52524) ---
+HTTP/1.1 200 OK
+CACHE-CONTROL: max-age= 1800
+Date: Thu, 01 Jan 1970 00:15:24 GMT
+EXT: 
+LOCATION: http://192.168.88.249:7676/smp_10_
+SERVER: SHP, UPnP/1.0, Samsung UPnP SDK/1.0
+ST: upnp:rootdevice
+USN: uuid:0d1cef00-00dc-1000-b16f-f47b5e14f51d::upnp:rootdevice
+Content-Length: 0
+
+
+--- RESPONSE from ('192.168.88.249', 53913) ---
+HTTP/1.1 200 OK
+CACHE-CONTROL: max-age= 1800
+Date: Thu, 01 Jan 1970 00:15:24 GMT
+EXT: 
+LOCATION: http://192.168.88.249:7676/smp_18_
+SERVER: SHP, UPnP/1.0, Samsung UPnP SDK/1.0
+ST: upnp:rootdevice
+USN: uuid:0ee6b280-00fa-1000-aaaf-f47b5e14f51d::upnp:rootdevice
+Content-Length: 0
+
+
+--- RESPONSE from ('192.168.88.249', 53699) ---
+HTTP/1.1 200 OK
+CACHE-CONTROL: max-age= 1800
+Date: Thu, 01 Jan 1970 00:15:24 GMT
+EXT: 
+LOCATION: http://192.168.88.249:7676/smp_2_
+SERVER: SHP, UPnP/1.0, Samsung UPnP SDK/1.0
+ST: upnp:rootdevice
+USN: uuid:0c845880-00d2-1000-9130-f47b5e14f51d::upnp:rootdevice
+Content-Length: 0
+
+
+--- RESPONSE from ('192.168.88.249', 54313) ---
+HTTP/1.1 200 OK
+CACHE-CONTROL: max-age= 1800
+Date: Thu, 01 Jan 1970 00:15:24 GMT
+EXT: 
+LOCATION: http://192.168.88.249:7676/smp_6_
+SERVER: SHP, UPnP/1.0, Samsung UPnP SDK/1.0
+ST: upnp:rootdevice
+USN: uuid:0b532b80-00be-1000-9e09-f47b5e14f51d::upnp:rootdevice
+Content-Length: 0
+
+
+--- RESPONSE from ('192.168.88.249', 44957) ---
+HTTP/1.1 200 OK
+CACHE-CONTROL: max-age= 1800
+Date: Thu, 01 Jan 1970 00:15:24 GMT
+EXT: 
+LOCATION: http://192.168.88.249:7676/smp_10_
+SERVER: SHP, UPnP/1.0, Samsung UPnP SDK/1.0
+ST: upnp:rootdevice
+USN: uuid:0d1cef00-00dc-1000-b16f-f47b5e14f51d::upnp:rootdevice
+Content-Length: 0
+
+
+--- RESPONSE from ('192.168.88.249', 46431) ---
+HTTP/1.1 200 OK
+CACHE-CONTROL: max-age= 1800
+Date: Thu, 01 Jan 1970 00:15:24 GMT
+EXT: 
+LOCATION: http://192.168.88.249:7676/smp_18_
+SERVER: SHP, UPnP/1.0, Samsung UPnP SDK/1.0
+ST: upnp:rootdevice
+USN: uuid:0ee6b280-00fa-1000-aaaf-f47b5e14f51d::upnp:rootdevice
+Content-Length: 0
+
+
+responses: 44

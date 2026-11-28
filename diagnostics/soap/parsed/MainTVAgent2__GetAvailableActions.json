@@ -1,0 +1,17 @@
+{
+  "service": "MainTVAgent2",
+  "action": "GetAvailableActions",
+  "control_url": "/smp_12_",
+  "soap_action": "\"urn:samsung.com:service:MainTVAgent2:1#GetAvailableActions\"",
+  "http_status": null,
+  "success": false,
+  "duration_ms": 10516,
+  "input_arguments": {},
+  "output_arguments": {},
+  "raw_response_file": "/home/proudrykar/Develop/TV_proshivka/diagnostics/soap/raw/MainTVAgent2__GetAvailableActions.response.xml",
+  "error": "ReadTimeout: HTTPConnectionPool(host='192.168.88.249', port=7676): Read timed out. (read timeout=5)",
+  "safety_classification": "READ_ONLY",
+  "status": "TIMEOUT",
+  "soap_fault": null,
+  "retries": 2
+}

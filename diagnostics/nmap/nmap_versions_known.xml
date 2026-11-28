@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/bin/../share/nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.993 scan initiated Fri Nov 27 23:27:41 2026 as: nmap -sT -Pn -p80,443,3697,7676,9090 -sV -&#45;version-intensity 4 -&#45;host-timeout 100s -oA nmap/nmap_versions_known 192.168.88.249 -->
+<nmaprun scanner="nmap" args="nmap -sT -Pn -p80,443,3697,7676,9090 -sV -&#45;version-intensity 4 -&#45;host-timeout 100s -oA nmap/nmap_versions_known 192.168.88.249" start="1795811261" startstr="Fri Nov 27 23:27:41 2026" version="7.993" xmloutputversion="1.05">
+<scaninfo type="connect" protocol="tcp" numservices="5" services="80,443,3697,7676,9090"/>
+<verbose level="0"/>
+<debugging level="0"/>
+<host starttime="1795811262" endtime="1795811320"><status state="up" reason="user-set" reason_ttl="0"/>
+<address addr="192.168.88.249" addrtype="ipv4"/>
+<hostnames>
+</hostnames>
+<ports><port protocol="tcp" portid="80"><state state="open" reason="syn-ack" reason_ttl="0"/><service name="http" product="Samsung Swift httpd" version="1.0" devicetype="media device" method="probed" conf="10"/></port>
+<port protocol="tcp" portid="443"><state state="open" reason="syn-ack" reason_ttl="0"/><service name="http" product="Samsung Swift httpd" version="1.0" devicetype="media device" tunnel="ssl" method="probed" conf="10"/></port>
+<port protocol="tcp" portid="3697"><state state="open" reason="syn-ack" reason_ttl="0"/><service name="nw-license" method="table" conf="3"/></port>
+<port protocol="tcp" portid="7676"><state state="open" reason="syn-ack" reason_ttl="0"/><service name="upnp" product="AllShare UPnP" ostype="Bada" method="probed" conf="10"><cpe>cpe:/o:samsung:bada:1.2</cpe></service></port>
+<port protocol="tcp" portid="9090"><state state="open" reason="syn-ack" reason_ttl="0"/><service name="http" product="Samsung UE55D7000 TV http config" devicetype="media device" method="probed" conf="10"><cpe>cpe:/h:samsung:ue55d7000</cpe></service></port>
+</ports>
+<times srtt="506" rttvar="1702" to="100000"/>
+</host>
+<runstats><finished time="1795811320" timestr="Fri Nov 27 23:28:40 2026" summary="Nmap done at Fri Nov 27 23:28:40 2026; 1 IP address (1 host up) scanned in 59.23 seconds" elapsed="59.23" exit="success"/><hosts up="1" down="0" total="1"/>
+</runstats>
+</nmaprun>

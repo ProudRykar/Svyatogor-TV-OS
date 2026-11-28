@@ -1,0 +1,21 @@
+{
+  "service": "RenderingControl",
+  "action": "GetSharpness",
+  "control_url": "/smp_20_",
+  "soap_action": "\"urn:schemas-upnp-org:service:RenderingControl:1#GetSharpness\"",
+  "http_status": 200,
+  "success": true,
+  "duration_ms": 7,
+  "input_arguments": {
+    "InstanceID": "0"
+  },
+  "output_arguments": {
+    "CurrentSharpness": "88"
+  },
+  "raw_response_file": "/home/proudrykar/Develop/TV_proshivka/diagnostics/soap/raw/RenderingControl__GetSharpness.response.xml",
+  "error": null,
+  "safety_classification": "READ_ONLY",
+  "status": "SUCCESS",
+  "soap_fault": null,
+  "retries": 0
+}

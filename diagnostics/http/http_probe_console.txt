@@ -1,0 +1,69 @@
+[80/http GET /] code=404 ct=text/html size=345 err=
+[80/http HEAD /] code=404 ct=text/html size=0 err=
+[80/http OPTIONS /] code=200 ct=0 size= err=
+[80/http GET /description.xml] code=403 ct=text/html size=345 err=
+[80/http GET /rootDesc.xml] code=403 ct=text/html size=345 err=
+[80/http GET /dmr.xml] code=403 ct=text/html size=345 err=
+[80/http GET /upnp/description.xml] code=403 ct=text/html size=345 err=
+[80/http GET /smp_2_] code=403 ct=text/html size=345 err=
+[80/http GET /smp_4_] code=403 ct=text/html size=345 err=
+[80/http GET /smp_6_] code=403 ct=text/html size=345 err=
+[80/http GET /smp_10_] code=403 ct=text/html size=345 err=
+[80/http GET /smp_18_] code=403 ct=text/html size=345 err=
+[80/http GET /nservice/] code=403 ct=text/html size=345 err=
+[80/http GET /config] code=403 ct=text/html size=345 err=
+[80/http GET /config.xml] code=403 ct=text/html size=345 err=
+[80/http GET /api/] code=400 ct=0 size= err=
+[80/http GET /ws/] code=400 ct=0 size= err=
+[9090/http GET /] code=200 ct=application/octet-stream size=0 err=
+[9090/http HEAD /] code=200 ct=application/octet-stream size=0 err=
+[9090/http OPTIONS /] code=200 ct=application/octet-stream size=0 err=
+[9090/http GET /description.xml] code=200 ct=application/octet-stream size=0 err=
+[9090/http GET /rootDesc.xml] code=200 ct=application/octet-stream size=0 err=
+[9090/http GET /dmr.xml] code=200 ct=application/octet-stream size=0 err=
+[9090/http GET /upnp/description.xml] code=200 ct=application/octet-stream size=0 err=
+[9090/http GET /smp_2_] code=200 ct=application/octet-stream size=0 err=
+[9090/http GET /smp_4_] code=200 ct=application/octet-stream size=0 err=
+[9090/http GET /smp_6_] code=200 ct=application/octet-stream size=0 err=
+[9090/http GET /smp_10_] code=200 ct=application/octet-stream size=0 err=
+[9090/http GET /smp_18_] code=200 ct=application/octet-stream size=0 err=
+[9090/http GET /nservice/] code=200 ct=application/octet-stream size=0 err=
+[9090/http GET /config] code=200 ct=application/octet-stream size=0 err=
+[9090/http GET /config.xml] code=200 ct=application/octet-stream size=0 err=
+[9090/http GET /api/] code=200 ct=application/octet-stream size=0 err=
+[9090/http GET /ws/] code=200 ct=application/octet-stream size=0 err=
+[7676/http GET /] code=400 ct=0 size= err=
+[7676/http HEAD /] code=400 ct=0 size= err=
+[7676/http OPTIONS /] code=400 ct=0 size= err=
+[7676/http GET /description.xml] code=400 ct=0 size= err=
+[7676/http GET /rootDesc.xml] code=400 ct=0 size= err=
+[7676/http GET /dmr.xml] code=400 ct=0 size= err=
+[7676/http GET /upnp/description.xml] code=400 ct=0 size= err=
+[7676/http GET /smp_2_] code=401 ct=0 size= err=
+[7676/http GET /smp_4_] code=curl: (28) Operation timed out after 6001 milliseconds with 0 bytes received ct= size= err=
+[7676/http GET /smp_6_] code=401 ct=0 size= err=
+[7676/http GET /smp_10_] code=401 ct=0 size= err=
+[7676/http GET /smp_18_] code=401 ct=0 size= err=
+[7676/http GET /nservice/] code=400 ct=0 size= err=
+[7676/http GET /config] code=400 ct=0 size= err=
+[7676/http GET /config.xml] code=400 ct=0 size= err=
+[7676/http GET /api/] code=400 ct=0 size= err=
+[7676/http GET /ws/] code=400 ct=0 size= err=
+[443/http GET /] code=curl: (52) Empty reply from server ct= size= err=
+[443/http HEAD /] code=curl: (52) Empty reply from server ct= size= err=
+[443/http OPTIONS /] code=curl: (52) Empty reply from server ct= size= err=
+[443/http GET /description.xml] code=curl: (52) Empty reply from server ct= size= err=
+[443/http GET /rootDesc.xml] code=curl: (52) Empty reply from server ct= size= err=
+[443/http GET /dmr.xml] code=curl: (52) Empty reply from server ct= size= err=
+[443/http GET /upnp/description.xml] code=curl: (52) Empty reply from server ct= size= err=
+[443/http GET /smp_2_] code=curl: (52) Empty reply from server ct= size= err=
+[443/http GET /smp_4_] code=curl: (52) Empty reply from server ct= size= err=
+[443/http GET /smp_6_] code=curl: (52) Empty reply from server ct= size= err=
+[443/http GET /smp_10_] code=curl: (52) Empty reply from server ct= size= err=
+[443/http GET /smp_18_] code=curl: (52) Empty reply from server ct= size= err=
+[443/http GET /nservice/] code=curl: (52) Empty reply from server ct= size= err=
+[443/http GET /config] code=curl: (52) Empty reply from server ct= size= err=
+[443/http GET /config.xml] code=curl: (52) Empty reply from server ct= size= err=
+[443/http GET /api/] code=curl: (52) Empty reply from server ct= size= err=
+[443/http GET /ws/] code=curl: (52) Empty reply from server ct= size= err=
+DONE; index: /home/proudrykar/Develop/TV_proshivka/diagnostics/http/index.tsv

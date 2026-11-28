@@ -1,0 +1,42 @@
+=== nmap -sV -p6000 ===
+Starting Nmap 7.993 ( https://nmap.org ) at 2026-11-27 23:31 +0300
+Nmap scan report for 192.168.88.249
+Host is up (0.0030s latency).
+
+PORT     STATE SERVICE VERSION
+6000/tcp open  X11     (access denied)
+Service Info: OS: Unix
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 6.70 seconds
+EXIT=0
+=== nmap -sV -p3697 ===
+Starting Nmap 7.993 ( https://nmap.org ) at 2026-11-27 23:31 +0300
+Nmap scan report for 192.168.88.249
+Host is up (0.0016s latency).
+Skipping host 192.168.88.249 due to host timeout
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 39.21 seconds
+EXIT=0
+=== nmap -sV -p55000 ===
+Starting Nmap 7.993 ( https://nmap.org ) at 2026-11-27 23:32 +0300
+Nmap scan report for 192.168.88.249
+Host is up (0.0016s latency).
+
+PORT      STATE SERVICE VERSION
+55000/tcp open  unknown
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 11.70 seconds
+EXIT=0
+=== nmap -sV -p55001 ===
+Starting Nmap 7.993 ( https://nmap.org ) at 2026-11-27 23:32 +0300
+Nmap scan report for 192.168.88.249
+Host is up (0.0016s latency).
+
+PORT      STATE SERVICE    VERSION
+55001/tcp open  tcpwrapped
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 0.69 seconds
+EXIT=0

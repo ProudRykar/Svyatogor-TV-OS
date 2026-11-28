@@ -1,0 +1,21 @@
+{
+  "service": "RenderingControl",
+  "action": "GetColorTemperature",
+  "control_url": "/smp_20_",
+  "soap_action": "\"urn:schemas-upnp-org:service:RenderingControl:1#GetColorTemperature\"",
+  "http_status": 200,
+  "success": true,
+  "duration_ms": 8,
+  "input_arguments": {
+    "InstanceID": "0"
+  },
+  "output_arguments": {
+    "CurrentColorTemperature": "3"
+  },
+  "raw_response_file": "/home/proudrykar/Develop/TV_proshivka/diagnostics/soap/raw/RenderingControl__GetColorTemperature.response.xml",
+  "error": null,
+  "safety_classification": "READ_ONLY",
+  "status": "SUCCESS",
+  "soap_fault": null,
+  "retries": 0
+}

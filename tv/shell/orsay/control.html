@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+
+    <title>Svyatogor TV OS - Control</title>
+
+    <!-- Samsung Orsay API: detected only, never used for TV commands here. -->
+    <script type="text/javascript" src="$MANAGER_WIDGET/Common/API/Widget.js"></script>
+    <script type="text/javascript" src="$MANAGER_WIDGET/Common/API/TVKeyValue.js"></script>
+    <script type="text/javascript" src="$MANAGER_WIDGET/Common/API/Plugin.js"></script>
+    <script type="text/javascript" src="$MANAGER_WIDGET/Common/webapi/1.0/webapis.js"></script>
+
+    <!-- Svyatogor Runtime -->
+    <script type="text/javascript" src="js/runtime/api-registry.js"></script>
+    <script type="text/javascript" src="js/runtime/input-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/tv-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/system-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/media-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/control-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/real-renderingcontrol-provider.js"></script>
+    <script type="text/javascript" src="js/runtime/apps-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/application-registry.js"></script>
+    <script type="text/javascript" src="js/runtime/application-runtime.js"></script>
+    <script type="text/javascript" src="js/runtime/svyatogor-apps.js"></script>
+    <script type="text/javascript" src="js/runtime/runtime.js"></script>
+    <script type="text/javascript" src="js/runtime/display-diagnostics.js"></script>
+    <script type="text/javascript" src="js/runtime/device-data.js"></script>
+
+    <link rel="stylesheet" type="text/css" href="css/main.css">
+    <link rel="stylesheet" type="text/css" href="css/control.css">
+
+    <script type="text/javascript" src="js/navigation.js"></script>
+    <script type="text/javascript" src="js/control.js"></script>
+</head>
+
+<body onload="Control.onLoad();">
+
+    <div id="app">
+
+        <header id="header">
+            <div id="logo">SVYATOGOR <span>CONTROL</span></div>
+            <div id="control-policy">POLICY · READY</div>
+            <div id="clock">--.--.---- --:--</div>
+            <div id="version">SVYATOGOR RUNTIME</div>
+        </header>
+
+        <div id="mock-banner" class="mock-banner" style="display:none;">
+            MOCK MODE · DEMO COMMANDS ONLY · NO SOAP SET / KEY_* / SEF / TV OPERATIONS
+        </div>
+
+        <main id="main">
+
+            <section id="control-hero">
+                <div class="eyebrow">TV CONTROL LABORATORY</div>
+                <h1>Управление</h1>
+                <div id="control-summary">Источники и звук доступны только в Mock Mode</div>
+                <div id="control-policy-panel">
+                    <div id="control-policy-label">REAL TV CONTROL</div>
+                    <div id="control-policy-value">BLOCKED</div>
+                    <div id="control-policy-note">allowTVControl = false</div>
+                </div>
+            </section>
+
+            <section id="section-sources" class="control-section">
+                <h2>ИСТОЧНИКИ <small>MOCK · ВЫБОР БЕЗ ПЕРЕКЛЮЧЕНИЯ ТВ</small></h2>
+                <div id="control-sources" class="item-row"></div>
+            </section>
+
+            <section id="section-sound" class="control-section">
+                <h2>ЗВУК <small>MOCK · ГРОМКОСТЬ И MUTE</small></h2>
+                <div id="control-sound" class="item-row"></div>
+            </section>
+
+            <div id="control-focus">
+                <div id="control-focus-title">CONTROL READY</div>
+                <div id="control-focus-detail">Выберите источник или команду звука</div>
+            </div>
+
+        </main>
+
+        <footer id="footer">
+            <span>SVYATOGOR CONTROL</span>
+            <span id="status">CONTROL INITIALIZED</span>
+            <span id="keyhint">↑/↓ РАЗДЕЛ · ←/→ ЭЛЕМЕНТ · ENTER MOCK · ESC НАЗАД</span>
+        </footer>
+
+        <a href="javascript:void(0);" id="remote-focus"></a>
+
+    </div>
+
+</body>
+</html>

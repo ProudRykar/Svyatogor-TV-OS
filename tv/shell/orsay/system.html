@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+
+    <title>Svyatogor TV OS - System</title>
+
+    <script type="text/javascript" src="$MANAGER_WIDGET/Common/API/Widget.js"></script>
+    <script type="text/javascript" src="$MANAGER_WIDGET/Common/API/TVKeyValue.js"></script>
+    <script type="text/javascript" src="$MANAGER_WIDGET/Common/webapi/1.0/webapis.js"></script>
+
+    <script type="text/javascript" src="js/runtime/api-registry.js"></script>
+    <script type="text/javascript" src="js/runtime/input-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/system-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/control-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/native-read-provider.js"></script>
+    <script type="text/javascript" src="js/runtime/apps-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/application-registry.js"></script>
+    <script type="text/javascript" src="js/runtime/application-runtime.js"></script>
+    <script type="text/javascript" src="js/runtime/svyatogor-apps.js"></script>
+    <script type="text/javascript" src="js/runtime/runtime.js"></script>
+    <script type="text/javascript" src="js/navigation.js"></script>
+    <script type="text/javascript" src="js/system.js"></script>
+
+    <link rel="stylesheet" type="text/css" href="css/main.css">
+    <link rel="stylesheet" type="text/css" href="css/system.css">
+</head>
+
+<body onload="System.onLoad();">
+
+    <div id="app">
+
+        <header id="header">
+            <div id="logo">SVYATOGOR · SYSTEM</div>
+            <div id="version">NATIVE READ INTEGRATION</div>
+        </header>
+
+        <div id="mock-banner" class="mock-banner" style="display:none;">
+            MOCK MODE · NO SAMSUNG API CALLS
+        </div>
+
+        <main id="main">
+            <section id="system-hero">
+                <div id="system-eyebrow">SAMSUNG LEGACY WEBAPI · READ-ONLY</div>
+                <h1>Система</h1>
+                <div id="system-policy">LIVE DEVICE IDENTITY · NO SOAP · NO SEF · NO STATE CHANGE</div>
+            </section>
+
+            <section id="system-rows">
+                <h2>SYSTEM DATA <small>↑/↓ ВЫБОР · ENTER ПОДРОБНОСТИ · ESC НАЗАД</small></h2>
+                <div id="system-list"></div>
+            </section>
+
+            <div id="system-focus">
+                <div id="system-focus-title">READY</div>
+                <div id="system-focus-detail">Данные считываются один раз при открытии экрана; повторного опроса и проверки канала нет.</div>
+            </div>
+        </main>
+
+        <footer id="footer">
+            <span>SVYATOGOR PROJECT</span>
+            <span id="status">SYSTEM READY</span>
+            <span id="system-keyhint">↑/↓ ВЫБОР · ENTER ДЕТАЛИ · ESC НАЗАД · BACKSPACE ВЫХОД</span>
+        </footer>
+
+        <a href="javascript:void(0);" id="remote-focus"></a>
+
+    </div>
+
+</body>
+</html>

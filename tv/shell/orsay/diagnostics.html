@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+
+    <title>Svyatogor TV OS - Diagnostics</title>
+
+    <!-- Samsung Orsay Common API (missing scripts are ignored gracefully) -->
+    <script type="text/javascript" src="$MANAGER_WIDGET/Common/API/Widget.js"></script>
+    <script type="text/javascript" src="$MANAGER_WIDGET/Common/API/TVKeyValue.js"></script>
+    <script type="text/javascript" src="$MANAGER_WIDGET/Common/API/Plugin.js"></script>
+
+    <!-- Svyatogor Runtime -->
+    <script type="text/javascript" src="js/runtime/api-registry.js"></script>
+    <script type="text/javascript" src="js/runtime/input-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/tv-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/system-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/media-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/apps-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/application-registry.js"></script>
+    <script type="text/javascript" src="js/runtime/application-runtime.js"></script>
+    <script type="text/javascript" src="js/runtime/svyatogor-apps.js"></script>
+    <script type="text/javascript" src="js/runtime/runtime.js"></script>
+    <script type="text/javascript" src="js/runtime/display-diagnostics.js"></script>
+    <script type="text/javascript" src="js/runtime/diagnostics.js"></script>
+    <script type="text/javascript" src="js/navigation.js"></script>
+
+    <link rel="stylesheet" type="text/css" href="css/main.css">
+    <link rel="stylesheet" type="text/css" href="css/diagnostics.css">
+</head>
+
+<body onload="Diagnostics.onLoad();">
+
+    <div id="app">
+
+        <!-- Fixed chrome: it is never part of the scrollable diagnostic area. -->
+        <header id="header">
+            <div id="logo">SVYATOGOR · DIAGNOSTICS</div>
+            <div id="version">READ-ONLY API INSPECTION</div>
+        </header>
+
+        <!-- Only this container scrolls; #header and #footer stay in place. -->
+        <div id="diag-scroll">
+            <div id="diag-content">
+
+                <div id="mock-banner" class="mock-banner" style="display:none;">
+                    MOCK MODE · TEST DATA ONLY · NO SAMSUNG API / SEF / TV OPERATIONS
+                </div>
+
+                <section id="diag-runtime-status" class="diag-section">
+                    <h2>RUNTIME STATUS</h2>
+                    <div id="diagnostics-summary">
+                        <div class="diag-card">
+                            <div class="diag-label">RUNTIME STATE</div>
+                            <div class="diag-value" id="diag-status">INITIALIZING</div>
+                        </div>
+                        <div class="diag-card">
+                            <div class="diag-label">APPLICATION VERSION</div>
+                            <div class="diag-value" id="diag-version">-</div>
+                        </div>
+                        <div class="diag-card">
+                            <div class="diag-label">LAST REMOTE KEY</div>
+                            <div class="diag-value" id="diag-last-key">NONE</div>
+                        </div>
+                        <div class="diag-card">
+                            <div class="diag-label">LAST RUNTIME EVENT</div>
+                            <div class="diag-value" id="diag-last-event">NONE</div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="diag-display" class="diag-section">
+                    <h2>DISPLAY DIAGNOSTICS</h2>
+                    <div id="diag-display-info"></div>
+                </section>
+
+                <section id="diag-apis" class="diag-section">
+                    <h2>SAMSUNG COMMON API AVAILABILITY</h2>
+                    <div id="diag-api-table"></div>
+                </section>
+
+                <section id="diag-capabilities" class="diag-section">
+                    <h2>RUNTIME CAPABILITIES</h2>
+                    <div id="diag-capabilities-info"></div>
+                </section>
+
+                <section id="diag-events" class="diag-section">
+                    <h2>RECENT RUNTIME EVENTS</h2>
+                    <div id="diag-event-list"></div>
+                </section>
+
+                <section id="diag-errors" class="diag-section">
+                    <h2>RECENT RUNTIME ERRORS</h2>
+                    <div id="diag-error-list"></div>
+                </section>
+
+            </div>
+        </div>
+
+        <footer id="footer">
+            <span>SVYATOGOR PROJECT</span>
+            <span id="status">DIAGNOSTICS READY</span>
+            <span id="diag-keyhint">UP/DOWN · SCROLL &nbsp; RETURN · BACK</span>
+        </footer>
+
+        <a href="javascript:void(0);" id="remote-focus"></a>
+
+    </div>
+
+    <!--
+      SEF host used only for safe detection. probeSEF/allowSEFReads remain
+      false in Diagnostics.onLoad(), so no plugin is opened or executed.
+      Mock Mode never touches this object.
+    -->
+    <object id="pluginSef" classid="clsid:SAMSUNG-INFOLINK-SEF"
+            style="width:0px; height:0px;"></object>
+
+</body>
+</html>

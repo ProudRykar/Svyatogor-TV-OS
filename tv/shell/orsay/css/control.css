@@ -1,0 +1,285 @@
+/* Svyatogor TV OS - Mock-only control screen (native 960x540, no scaling). */
+
+html,
+body {
+    background-color: #060910;
+}
+
+#app {
+    background-color: #060910;
+}
+
+#header {
+    left: 50px;
+    top: 24px;
+    width: 860px;
+    height: 50px;
+    border-bottom: 1px solid #1e2735;
+}
+
+#logo {
+    position: absolute;
+    left: 0;
+    top: 2px;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: #ffffff;
+}
+
+#logo span {
+    margin-left: 8px;
+    color: #8daedc;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+#control-policy {
+    position: absolute;
+    left: 300px;
+    top: 8px;
+    width: 300px;
+    color: #ffc27a;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+#clock {
+    position: absolute;
+    right: 0;
+    left: auto;
+    width: auto;
+    top: 2px;
+    text-align: right;
+    color: #e8edf5;
+    font-size: 16px;
+    letter-spacing: 2px;
+}
+
+#version {
+    position: absolute;
+    right: 0;
+    left: auto;
+    top: 29px;
+    color: #69758a;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.mock-banner {
+    position: absolute;
+    left: 50px;
+    top: 78px;
+    width: 860px;
+    height: 18px;
+    border: 1px solid #a8692d;
+    background-color: #2a1c0d;
+    color: #ffc27a;
+    font-size: 9px;
+    line-height: 16px;
+    letter-spacing: 1px;
+}
+
+#main {
+    position: absolute;
+    left: 50px;
+    top: 100px;
+    width: 860px;
+    /* Sections are absolutely positioned; declare the full content height so
+       clientHeight matches scrollHeight (no artificial overflow). */
+    height: 300px;
+}
+
+#control-hero {
+    position: relative;
+    width: 860px;
+    height: 80px;
+}
+
+#control-hero .eyebrow {
+    color: #6ee7a8;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+#control-hero h1 {
+    margin-top: 6px;
+    font-size: 30px;
+    font-weight: normal;
+    letter-spacing: 1px;
+    color: #ffffff;
+}
+
+#control-summary {
+    margin-top: 5px;
+    color: #8490a4;
+    font-size: 11px;
+}
+
+#control-policy-panel {
+    position: absolute;
+    right: 0;
+    top: 10px;
+    width: 280px;
+    height: 56px;
+    padding-left: 14px;
+    border-left: 2px solid #a8692d;
+}
+
+#control-policy-label {
+    color: #7185a6;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+#control-policy-value {
+    margin-top: 4px;
+    color: #ffc27a;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+#control-policy-note {
+    margin-top: 3px;
+    color: #7185a6;
+    font-size: 9px;
+}
+
+.control-section {
+    position: absolute;
+    left: 0;
+    width: 860px;
+    height: 76px;
+}
+
+#section-sources {
+    top: 88px;
+}
+
+#section-sound {
+    top: 172px;
+}
+
+.control-section h2 {
+    color: #8daedc;
+    font-size: 11px;
+    font-weight: normal;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.control-section h2 small {
+    margin-left: 8px;
+    color: #7185a6;
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.item-row {
+    width: 860px;
+    overflow: hidden;
+}
+
+.item-row .home-card:last-child {
+    margin-right: 0;
+}
+
+.home-card {
+    position: relative;
+    float: left;
+    height: 30px;
+    margin-right: 8px;
+    padding: 6px 8px;
+    border: 1px solid #1e2735;
+    background-color: #0d121c;
+}
+
+.home-card .card-label {
+    color: #e8edf5;
+    font-size: 11px;
+    line-height: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.home-card .card-detail {
+    margin-top: 6px;
+    color: #7185a6;
+    font-size: 9px;
+    line-height: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Sources: 7 * (98 + 18) + 6 * 8 = 860. */
+#control-sources .home-card {
+    width: 98px;
+}
+
+/* Sound: 4 * (182 + 18) + 3 * 8 = 824 <= 860. */
+#control-sound .home-card {
+    width: 182px;
+}
+
+#control-sound .home-card.level-card {
+    background-color: #101b26;
+    border-color: #2b4256;
+}
+
+.home-card.active .card-detail {
+    color: #6ee7a8;
+}
+
+.home-card.focused {
+    background-color: #1b293c;
+    border-color: #8daedc;
+    outline: 2px solid #8daedc;
+    outline-offset: -2px;
+}
+
+.home-card.focused .card-label {
+    color: #ffffff;
+}
+
+#control-focus {
+    position: absolute;
+    left: 0;
+    top: 260px;
+    width: 838px;
+    height: 30px;
+    padding: 4px 10px;
+    border-top: 1px solid #1e2735;
+    border-bottom: 1px solid #1e2735;
+}
+
+#control-focus-title {
+    color: #ffffff;
+    font-size: 12px;
+    line-height: 14px;
+}
+
+#control-focus-detail {
+    margin-top: 2px;
+    color: #8490a4;
+    font-size: 9px;
+    line-height: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#footer {
+    left: 50px;
+    bottom: 28px;
+    width: 860px;
+}
+
+#remote-focus {
+    position: absolute;
+    left: -50px;
+    top: -50px;
+    width: 1px;
+    height: 1px;
+}

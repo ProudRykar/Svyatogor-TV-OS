@@ -1,0 +1,23 @@
+=== GET /ws/app/ on port 80 ===
+HTTP/1.1 200 OK
+Content-type: text/html
+Version: 1.0
+Connection: close
+Transfer-Encoding: chunked
+Date: Thu, 01 Jan 1970 00:17:04 GMT
+Server: Swift1.0
+BODY (317 bytes): b'131\r\n<?xml version="1.0" encoding="UTF-8"?><service xmlns="urn:dial-multiscreen-org:schemas:dial" xmlns:atom="http://www.w3.org/2005/Atom"><name>START \xd0\xa4\xd0\xb8\xd0\xbb\xd1\x8c\xd0\xbc\xd1\x8b \xd0\xb8 \xd1\x81\xd0\xb5\xd1\x80\xd0\xb8\xd0\xb0\xd0\xbb\xd1\x8b 4\xd0\x9a</name><options allowStop="true"/><state>stopped</state><version>3.24903</version><atom:link rel="run" href="run"/></service>\r\n0\r\n\r\n'
+=== GET /ws/app on port 80 ===
+HTTP/1.1 404 Not Found
+Content-Length: 0
+Connection: close
+Date: Thu, 01 Jan 1970 00:17:04 GMT
+Server: Swift1.0
+BODY (0 bytes): b''
+=== GET /ws/ on port 80 ===
+HTTP/1.1 400 Bad Request
+Content-Length: 0
+Connection: close
+Date: Thu, 01 Jan 1970 00:17:04 GMT
+Server: Swift1.0
+BODY (0 bytes): b''

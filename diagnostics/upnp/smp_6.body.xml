@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<root xmlns='urn:schemas-upnp-org:device-1-0' xmlns:sec='http://www.sec.co.kr/dlna' xmlns:dlna='urn:schemas-dlna-org:device-1-0'>
+ <specVersion>
+  <major>1</major>
+  <minor>0</minor>
+ </specVersion>
+ <device>
+  <deviceType>urn:dial-multiscreen-org:device:dialreceiver:1</deviceType>
+  <friendlyName>[TV]UE32ES6307</friendlyName>
+  <manufacturer>Samsung Electronics</manufacturer>
+  <manufacturerURL>http://www.samsung.com/sec</manufacturerURL>
+  <modelDescription>Samsung TV NS</modelDescription>
+  <modelName>UE32ES6307</modelName>
+  <modelNumber>1.0</modelNumber>
+  <modelURL>http://www.samsung.com/sec</modelURL>
+  <serialNumber>20090804RCR</serialNumber>
+  <UDN>uuid:0b532b80-00be-1000-9e09-f47b5e14f51d</UDN>
+  <sec:deviceID>7XCJEJIY7FJ4U</sec:deviceID>
+  <sec:ProductCap>Resolution:1280X720,ImageZoom,ImageRotate,Y2012</sec:ProductCap>
+  <serviceList>
+   <service>
+    <serviceType>urn:dial-multiscreen-org:service:dial:1</serviceType>
+    <serviceId>urn:dial-multiscreen-org:serviceId:dial</serviceId>
+    <controlURL>/smp_8_</controlURL>
+    <eventSubURL>/smp_9_</eventSubURL>
+    <SCPDURL>/smp_7_</SCPDURL>
+   </service>
+  </serviceList>
+ </device>
+</root>

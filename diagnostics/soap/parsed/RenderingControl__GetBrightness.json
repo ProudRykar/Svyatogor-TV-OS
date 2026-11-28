@@ -1,0 +1,21 @@
+{
+  "service": "RenderingControl",
+  "action": "GetBrightness",
+  "control_url": "/smp_20_",
+  "soap_action": "\"urn:schemas-upnp-org:service:RenderingControl:1#GetBrightness\"",
+  "http_status": 200,
+  "success": true,
+  "duration_ms": 7,
+  "input_arguments": {
+    "InstanceID": "0"
+  },
+  "output_arguments": {
+    "CurrentBrightness": "100"
+  },
+  "raw_response_file": "/home/proudrykar/Develop/TV_proshivka/diagnostics/soap/raw/RenderingControl__GetBrightness.response.xml",
+  "error": null,
+  "safety_classification": "READ_ONLY",
+  "status": "SUCCESS",
+  "soap_fault": null,
+  "retries": 0
+}

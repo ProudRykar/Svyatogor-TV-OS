@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+
+    <title>Svyatogor TV OS</title>
+
+    <!-- Samsung Orsay API -->
+    <script
+        type="text/javascript"
+        src="$MANAGER_WIDGET/Common/API/Widget.js">
+    </script>
+
+    <script
+        type="text/javascript"
+        src="$MANAGER_WIDGET/Common/API/TVKeyValue.js">
+    </script>
+
+    <script
+        type="text/javascript"
+        src="$MANAGER_WIDGET/Common/API/Plugin.js">
+    </script>
+
+    <!--
+      Documented read-only webapis.tv.info surface. It is optional: when the
+      script is absent, APIRegistry reports tv.info as unavailable and the
+      device snapshot is used with explicit provenance.
+    -->
+    <script
+        type="text/javascript"
+        src="$MANAGER_WIDGET/Common/webapi/1.0/webapis.js">
+    </script>
+
+    <!-- Svyatogor Runtime (ES5, no external dependencies) -->
+    <script type="text/javascript" src="js/runtime/api-registry.js"></script>
+    <script type="text/javascript" src="js/runtime/input-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/tv-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/system-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/media-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/control-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/apps-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/application-registry.js"></script>
+    <script type="text/javascript" src="js/runtime/application-runtime.js"></script>
+    <script type="text/javascript" src="js/runtime/svyatogor-apps.js"></script>
+    <script type="text/javascript" src="js/runtime/real-renderingcontrol-provider.js"></script>
+    <script type="text/javascript" src="js/runtime/native-read-provider.js"></script>
+    <script type="text/javascript" src="js/runtime/runtime.js"></script>
+    <script type="text/javascript" src="js/runtime/display-diagnostics.js"></script>
+    <script type="text/javascript" src="js/runtime/device-data.js"></script>
+    <script type="text/javascript" src="js/navigation.js"></script>
+
+    <!-- Application -->
+    <link rel="stylesheet" type="text/css" href="css/main.css">
+    <link rel="stylesheet" type="text/css" href="css/home.css">
+
+    <script type="text/javascript" src="js/main.js"></script>
+</head>
+
+<body onload="Main.onLoad();">
+
+    <div id="app">
+
+        <header id="header">
+            <div id="logo">SVYATOGOR <span>TV OS</span></div>
+            <div id="source-indicator">SOURCE · <span id="source-indicator-value">—</span></div>
+            <div id="system-status">SYSTEM · READY</div>
+            <div id="clock">--.--.---- --:--</div>
+            <div id="version">SVYATOGOR RUNTIME</div>
+        </header>
+
+        <div id="mock-banner" class="mock-banner" style="display:none;">
+            MOCK MODE · DEMO DATA ONLY · NO SAMSUNG API / SEF / TV OPERATIONS
+        </div>
+
+        <main id="main">
+
+            <section id="hero">
+                <div class="eyebrow">WELCOME HOME</div>
+                <h1>Svyatogor</h1>
+                <p>Unified home entertainment system</p>
+                <div id="hero-source">
+                    <div id="hero-source-label">CURRENT SOURCE</div>
+                    <div id="hero-source-value">—</div>
+                </div>
+            </section>
+
+            <section id="section-navigation" class="home-section">
+                <h2>РАЗДЕЛЫ <small>КРУПНЫЕ КАРТОЧКИ · ENTER ОТКРЫТЬ</small></h2>
+                <div id="sections-list" class="item-row"></div>
+            </section>
+
+            <section id="section-apps" class="home-section">
+                <h2>ПРИЛОЖЕНИЯ <small>ВНУТРЕННИЕ ПРИЛОЖЕНИЯ SVYATOGOR</small></h2>
+                <div id="apps-list" class="item-row"></div>
+            </section>
+
+            <div id="focus-panel">
+                <div id="focus-title">HOME READY</div>
+                <div id="focus-detail">Выберите раздел стрелками пульта</div>
+            </div>
+
+        </main>
+
+        <footer id="footer">
+            <span>SVYATOGOR PROJECT</span>
+            <span id="status">SYSTEM INITIALIZED</span>
+            <span id="keyhint">↑/↓ РАЗДЕЛ · ←/→ ЭЛЕМЕНТ · ENTER ОТКРЫТЬ</span>
+        </footer>
+
+        <!-- Remote control focus target. InputManager is the only key handler. -->
+        <a href="javascript:void(0);" id="remote-focus"></a>
+
+    </div>
+
+</body>
+</html>

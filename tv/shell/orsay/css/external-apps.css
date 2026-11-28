@@ -1,0 +1,209 @@
+/* Svyatogor TV OS - External Apps research skin (native 960x540). */
+
+html,
+body {
+    background-color: #060910;
+}
+
+#app {
+    background-color: #060910;
+}
+
+#header {
+    left: 50px;
+    top: 24px;
+    width: 860px;
+    height: 50px;
+    border-bottom: 1px solid #1e2735;
+}
+
+#logo {
+    left: 0;
+    top: 2px;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: #ffffff;
+}
+
+#version {
+    right: 0;
+    top: 29px;
+    color: #69758a;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.mock-banner {
+    position: absolute;
+    left: 50px;
+    top: 78px;
+    width: 860px;
+    height: 18px;
+    border: 1px solid #a8692d;
+    background-color: #2a1c0d;
+    color: #ffc27a;
+    font-size: 9px;
+    line-height: 16px;
+    letter-spacing: 1px;
+}
+
+#main {
+    position: absolute;
+    left: 50px;
+    top: 100px;
+    width: 860px;
+}
+
+#external-hero {
+    position: relative;
+    width: 860px;
+    height: 56px;
+}
+
+#external-eyebrow {
+    color: #6ee7a8;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+#external-hero h1 {
+    margin-top: 3px;
+    font-size: 26px;
+    font-weight: normal;
+    color: #ffffff;
+}
+
+#external-policy {
+    margin-top: 3px;
+    color: #8490a4;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+#external-list-section {
+    position: absolute;
+    left: 0;
+    top: 62px;
+    width: 860px;
+}
+
+#external-list-section h2 {
+    color: #8daedc;
+    font-size: 10px;
+    font-weight: normal;
+    letter-spacing: 2px;
+    margin-bottom: 7px;
+}
+
+#external-list-section h2 small {
+    margin-left: 8px;
+    color: #7185a6;
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.external-row {
+    position: relative;
+    height: 31px;
+    margin-bottom: 4px;
+    padding: 6px 10px;
+    border: 1px solid #1e2735;
+    background-color: #0d121c;
+}
+
+.external-row.focused {
+    background-color: #1b293c;
+    border-color: #8daedc;
+    outline: 2px solid #8daedc;
+    outline-offset: -2px;
+}
+
+.external-label {
+    color: #ffffff;
+    font-size: 11px;
+    line-height: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.external-value {
+    position: absolute;
+    left: 300px;
+    top: 8px;
+    width: 330px;
+    color: #91a9ce;
+    font-size: 10px;
+    line-height: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.external-status {
+    position: absolute;
+    right: 10px;
+    top: 8px;
+    max-width: 190px;
+    color: #6ee7a8;
+    font-size: 9px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#external-focus {
+    position: absolute;
+    left: 0;
+    top: 322px;
+    width: 860px;
+    height: 48px;
+    padding: 7px 10px;
+    border: 1px solid #1e2735;
+    background-color: #0b0f17;
+}
+
+#external-focus-title {
+    color: #ffffff;
+    font-size: 12px;
+    line-height: 14px;
+}
+
+#external-focus-detail {
+    margin-top: 5px;
+    color: #8490a4;
+    font-size: 10px;
+    line-height: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#footer {
+    left: 50px;
+    bottom: 20px;
+    width: 860px;
+}
+
+#footer #status {
+    left: 118px;
+    max-width: 420px;
+    color: #91a9ce;
+    white-space: nowrap;
+}
+
+#footer #external-apps-keyhint {
+    right: 0;
+    max-width: 340px;
+    white-space: nowrap;
+}
+
+#remote-focus {
+    position: absolute;
+    left: -50px;
+    top: -50px;
+    width: 1px;
+    height: 1px;
+}

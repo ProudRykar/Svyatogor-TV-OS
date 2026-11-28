@@ -1,0 +1,20 @@
+{
+  "service": "MainTVAgent2",
+  "action": "GetMBRDeviceList",
+  "control_url": "/smp_12_",
+  "soap_action": "\"urn:samsung.com:service:MainTVAgent2:1#GetMBRDeviceList\"",
+  "http_status": 200,
+  "success": true,
+  "duration_ms": 21,
+  "input_arguments": {},
+  "output_arguments": {
+    "Result": "OK",
+    "MBRDeviceList": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?><MBRDeviceList />"
+  },
+  "raw_response_file": "/home/proudrykar/Develop/TV_proshivka/diagnostics/soap/raw/MainTVAgent2__GetMBRDeviceList.response.xml",
+  "error": null,
+  "safety_classification": "READ_ONLY",
+  "status": "SUCCESS",
+  "soap_fault": null,
+  "retries": 0
+}

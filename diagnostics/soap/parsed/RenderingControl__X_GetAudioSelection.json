@@ -1,0 +1,26 @@
+{
+  "service": "RenderingControl",
+  "action": "X_GetAudioSelection",
+  "control_url": "/smp_20_",
+  "soap_action": "\"urn:schemas-upnp-org:service:RenderingControl:1#X_GetAudioSelection\"",
+  "http_status": 500,
+  "success": false,
+  "duration_ms": 7,
+  "input_arguments": {
+    "InstanceID": "0"
+  },
+  "output_arguments": {},
+  "raw_response_file": "/home/proudrykar/Develop/TV_proshivka/diagnostics/soap/raw/RenderingControl__X_GetAudioSelection.response.xml",
+  "error": "SOAP Fault received",
+  "safety_classification": "READ_ONLY",
+  "status": "SOAP_FAULT",
+  "soap_fault": {
+    "faultcode": "s:Client",
+    "faultstring": "UPnPError",
+    "upnpError": {
+      "errorCode": "501",
+      "errorDescription": "Action Failed"
+    }
+  },
+  "retries": 0
+}

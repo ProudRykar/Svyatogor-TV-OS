@@ -1,0 +1,36 @@
+=== HTTP/1.1 minimal, no UA ===
+HTTP/1.1 200 OK
+CONTENT-LANGUAGE: UTF-8
+CONTENT-TYPE: text/xml; charset="utf-8"
+CONTENT-LENGTH: 1211
+Date: Thu, 01 Jan 1970 00:16:45 GMT
+connection: close
+Application-URL: http://192.168.88.249:80/ws/app/
+SERVER: SHP, UPnP/1.0, Samsung UPnP SDK/1.0
+=== HTTP/1.1 + curl UA ===
+HTTP/1.1 200 OK
+CONTENT-LANGUAGE: UTF-8
+CONTENT-TYPE: text/xml; charset="utf-8"
+CONTENT-LENGTH: 1211
+Date: Thu, 01 Jan 1970 00:16:45 GMT
+connection: close
+Application-URL: http://192.168.88.249:80/ws/app/
+SERVER: SHP, UPnP/1.0, Samsung UPnP SDK/1.0
+=== HTTP/1.1 + empty UA ===
+HTTP/1.1 200 OK
+CONTENT-LANGUAGE: UTF-8
+CONTENT-TYPE: text/xml; charset="utf-8"
+CONTENT-LENGTH: 1211
+Date: Thu, 01 Jan 1970 00:16:45 GMT
+connection: close
+Application-URL: http://192.168.88.249:80/ws/app/
+SERVER: SHP, UPnP/1.0, Samsung UPnP SDK/1.0
+=== HTTP/1.0 no Host ===
+HTTP/1.1 200 OK
+CONTENT-LANGUAGE: UTF-8
+CONTENT-TYPE: text/xml; charset="utf-8"
+CONTENT-LENGTH: 1211
+Date: Thu, 01 Jan 1970 00:16:45 GMT
+connection: close
+Application-URL: http://192.168.88.249:80/ws/app/
+SERVER: SHP, UPnP/1.0, Samsung UPnP SDK/1.0

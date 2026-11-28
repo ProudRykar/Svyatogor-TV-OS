@@ -1,0 +1,19 @@
+{
+  "service": "ConnectionManager",
+  "action": "GetCurrentConnectionIDs",
+  "control_url": "/smp_23_",
+  "soap_action": "\"urn:schemas-upnp-org:service:ConnectionManager:1#GetCurrentConnectionIDs\"",
+  "http_status": 200,
+  "success": true,
+  "duration_ms": 7,
+  "input_arguments": {},
+  "output_arguments": {
+    "ConnectionIDs": "0"
+  },
+  "raw_response_file": "/home/proudrykar/Develop/TV_proshivka/diagnostics/soap/raw/ConnectionManager__GetCurrentConnectionIDs.response.xml",
+  "error": null,
+  "safety_classification": "READ_ONLY",
+  "status": "SUCCESS",
+  "soap_fault": null,
+  "retries": 0
+}

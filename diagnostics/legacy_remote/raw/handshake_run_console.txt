@@ -1,0 +1,21 @@
+handshake bytes : 81
+hex             : 0000004c006400140055335a35595852765a323979494652574945395414004d546b794c6a45324f4334344f4334794e54513d1c0055335a35595852765a323979494552705957647562334e3061574e7a
+base64          : AAAATABkABQAVTNaNVlYUnZaMjl5SUZSV0lFOVQUAE1Ua3lMakUyT0M0NE9DNHlOVFE9HABVM1o1WVhSdloyOXlJRVJwWVdkdWIzTjBhV056
+Legacy Remote Control handshake — field breakdown
+
+1) Outer frame
+   00                       datagram type (legacy handshake)
+   00 00                    app-name length = 0 (empty app identifier)
+   4c                       payload length = 76 bytes
+   00                       separator
+2) Payload
+   64 00                    handshake opcode (0x64 = 100) + subtype
+   14 00 55335a35595852765a3239794946525749453954  description, base64('Svyatogor TV OS')
+   14 00 4d546b794c6a45324f4334344f4334794e54513d  id, base64('192.168.88.254')
+   1c 00 55335a35595852765a323979494552705957647562334e3061574e7a  name, base64('Svyatogor Diagnostics')
+TCP connection established; sending handshake once.
+TV name        : iapp.samsung
+raw response   : 64000100
+status         : ACCESS_GRANTED
+TCP connection closed; nothing else was sent.
+saved: /home/proudrykar/Develop/TV_proshivka/diagnostics/legacy_remote/raw/session_20261127_235206.json

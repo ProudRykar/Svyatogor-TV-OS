@@ -1,0 +1,645 @@
+[
+  {
+    "service": "MainTVAgent2",
+    "action": "GetAvailableActions",
+    "control_url": "/smp_12_",
+    "soap_action": "\"urn:samsung.com:service:MainTVAgent2:1#GetAvailableActions\"",
+    "http_status": null,
+    "success": false,
+    "duration_ms": 10516,
+    "input_arguments": {},
+    "output_arguments": {},
+    "raw_response_file": "/home/proudrykar/Develop/TV_proshivka/diagnostics/soap/raw/MainTVAgent2__GetAvailableActions.response.xml",
+    "error": "ReadTimeout: HTTPConnectionPool(host='192.168.88.249', port=7676): Read timed out. (read timeout=5)",
+    "safety_classification": "READ_ONLY",
+    "status": "TIMEOUT",
+    "soap_fault": null,
+    "retries": 2
+  },
+  {
+    "service": "MainTVAgent2",
+    "action": "GetCurrentMainTVChannel",
+    "control_url": "/smp_12_",
+    "soap_action": "\"urn:samsung.com:service:MainTVAgent2:1#GetCurrentMainTVChannel\"",
+    "http_status": null,
+    "success": false,
+    "duration_ms": 10516,
+    "input_arguments": {},
+    "output_arguments": {},
+    "raw_response_file": "/home/proudrykar/Develop/TV_proshivka/diagnostics/soap/raw/MainTVAgent2__GetCurrentMainTVChannel.response.xml",
+    "error": "ReadTimeout: HTTPConnectionPool(host='192.168.88.249', port=7676): Read timed out. (read timeout=5)",
+    "safety_classification": "READ_ONLY",
+    "status": "TIMEOUT",
+    "soap_fault": null,
+    "retries": 2
+  },
+  {
+    "service": "MainTVAgent2",
+    "action": "GetCurrentExternalSource",
+    "control_url": "/smp_12_",
+    "soap_action": "\"urn:samsung.com:service:MainTVAgent2:1#GetCurrentExternalSource\"",
+    "http_status": null,
+    "success": false,
+    "duration_ms": 10517,
+    "input_arguments": {},
+    "output_arguments": {},
+    "raw_response_file": "/home/proudrykar/Develop/TV_proshivka/diagnostics/soap/raw/MainTVAgent2__GetCurrentExternalSource.response.xml",
+    "error": "ReadTimeout: HTTPConnectionPool(host='192.168.88.249', port=7676): Read timed out. (read timeout=5)",
+    "safety_classification": "READ_ONLY",
+    "status": "TIMEOUT",
+    "soap_fault": null,
+    "retries": 2
+  },
+  {
+    "service": "MainTVAgent2",
+    "action": "GetSourceList",
+    "control_url": "/smp_12_",
+    "soap_action": "\"urn:samsung.com:service:MainTVAgent2:1#GetSourceList\"",
+    "http_status": 200,
+    "success": true,
+    "duration_ms": 5561,
+    "input_arguments": {},
+    "output_arguments": {
+      "Result": "OK",
+      "SourceList": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?><SourceList><CurrentSourceType>TV</CurrentSourceType><ID>0</ID><Source><SourceType>TV</SourceType><ID>0</ID><Editable>No</Editable><EditNameType>NONE</EditNameType><DeviceName></DeviceName><Connected>Yes</Connected><SupportView>No</SupportView></Source><Source><SourceType>SCART</SourceType><ID>71</ID><Editable>Yes</Editable><EditNameType>NONE</EditNameType><DeviceName></DeviceName><Connected>Yes</Connected><SupportView>No</SupportView></Source><Source><SourceType>HDMI1/DVI</SourceType><ID>67</ID><Editable>Yes</Editable><EditNameType>NONE</EditNameType><DeviceName></DeviceName><Connected>No</Connected><SupportView>No</SupportView></Source><Source><SourceType>HDMI2</SourceType><ID>68</ID><Editable>Yes</Editable><EditNameType>NONE</EditNameType><DeviceName></DeviceName><Connected>No</Connected><SupportView>No</SupportView></Source><Source><SourceType>HDMI3</SourceType><ID>69</ID><Editable>Yes</Editable><EditNameType>NONE</EditNameType><DeviceName></DeviceName><Connected>No</Connected><SupportView>No</SupportView></Source><Source><SourceType>AV</SourceType><ID>55</ID><Editable>Yes</Editable><EditNameType>NONE</EditNameType><DeviceName></DeviceName><Connected>No</Connected><SupportView>No</SupportView></Source><Source><SourceType>COMPONENT</SourceType><ID>61</ID><Editable>Yes</Editable><EditNameType>NONE</EditNameType><DeviceName></DeviceName><Connected>No</Connected><SupportView>No</SupportView></Source></SourceList>"
+    },
+    "raw_response_file": "/home/proudrykar/Develop/TV_proshivka/diagnostics/soap/raw/MainTVAgent2__GetSourceList.response.xml",
+    "error": null,
+    "safety_classification": "READ_ONLY",
+    "status": "SUCCESS",
+    "soap_fault": null,
+    "retries": 1
+  },
+  {
+    "service": "MainTVAgent2",
+    "action": "GetCurrentProgramInformationURL",
+    "control_url": "/smp_12_",
+    "soap_action": "\"urn:samsung.com:service:MainTVAgent2:1#GetCurrentProgramInformationURL\"",
+    "http_status": 200,
+    "success": true,
+    "duration_ms": 110,
+    "input_arguments": {},
+    "output_arguments": {
+      "Result": "OK",
+      "CurrentProgInfoURL": "http://192.168.88.249:9090/BinaryBlob/1/CurrentProgInfo.dat"
+    },
+    "raw_response_file": "/home/proudrykar/Develop/TV_proshivka/diagnostics/soap/raw/MainTVAgent2__GetCurrentProgramInformationURL.response.xml",
+    "error": null,
+    "safety_classification": "READ_ONLY",
+    "status": "SUCCESS",
+    "soap_fault": null,
+    "retries": 0
+  },
+  {
+    "service": "MainTVAgent2",
+    "action": "GetCurrentContentRecognition",
+    "control_url": "/smp_12_",
+    "soap_action": "\"urn:samsung.com:service:MainTVAgent2:1#GetCurrentContentRecognition\"",
+    "http_status": 200,
+    "success": true,
+    "duration_ms": 16,
+    "input_arguments": {},
+    "output_arguments": {
+      "Result": "NOTOK"
+    },
+    "raw_response_file": "/home/proudrykar/Develop/TV_proshivka/diagnostics/soap/raw/MainTVAgent2__GetCurrentContentRecognition.response.xml",
+    "error": null,
+    "safety_classification": "READ_ONLY",
+    "status": "SUCCESS",
+    "soap_fault": null,
+    "retries": 0
+  },
+  {
+    "service": "MainTVAgent2",
+    "action": "GetChannelListURL",
+    "control_url": "/smp_12_",
+    "soap_action": "\"urn:samsung.com:service:MainTVAgent2:1#GetChannelListURL\"",
+    "http_status": 200,
+    "success": true,
+    "duration_ms": 33,
+    "input_arguments": {},
+    "output_arguments": {
+      "Result": "OK",
+      "ChannelListVersion": "249",
+      "SupportChannelList": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?><SupportChannelList><ChListInfo><ChListType>0x01</ChListType><Sort>Number</Sort></ChListInfo><ChListInfo><ChListType>0x03</ChListType><Sort>Number</Sort></ChListInfo><ChListInfo><ChListType>0x04</ChListType><Sort>Number</Sort></ChListInfo><ChListInfo><ChListType>0x06</ChListType><Sort>Number</Sort></ChListInfo></SupportChannelList>",
+      "ChannelListURL": "http://192.168.88.249:9090/BinaryBlob/2/ChannelList.dat",
+      "ChannelListType": "0x01",
+      "Sort": "Number"
+    },
+    "raw_response_file": "/home/proudrykar/Develop/TV_proshivka/diagnostics/soap/raw/MainTVAgent2__GetChannelListURL.response.xml",
+    "error": null,
+    "safety_classification": "READ_ONLY",
+    "status": "SUCCESS",
+    "soap_fault": null,
+    "retries": 0
+  },
+  {
+    "service": "MainTVAgent2",
+    "action": "GetScheduleListURL",
+    "control_url": "/smp_12_",
+    "soap_action": "\"urn:samsung.com:service:MainTVAgent2:1#GetScheduleListURL\"",
+    "http_status": 200,
+    "success": true,
+    "duration_ms": 22,
+    "input_arguments": {},
+    "output_arguments": {
+      "Result": "OK",
+      "ScheduleListURL": "http://192.168.88.249:9090/BinaryBlob/3/ScheduleList.dat"
+    },
+    "raw_response_file": "/home/proudrykar/Develop/TV_proshivka/diagnostics/soap/raw/MainTVAgent2__GetScheduleListURL.response.xml",
+    "error": null,
+    "safety_classification": "READ_ONLY",
+    "status": "SUCCESS",
+    "soap_fault": null,
+    "retries": 0
+  },
+  {
+    "service": "MainTVAgent2",
+    "action": "GetCurrentBrowserURL",
+    "control_url": "/smp_12_",
+    "soap_action": "\"urn:samsung.com:service:MainTVAgent2:1#GetCurrentBrowserURL\"",
+    "http_status": 200,
+    "success": true,
+    "duration_ms": 17,
+    "input_arguments": {},
+    "output_arguments": {
+      "Result": "NOTOK_OtherMode"
+    },
+    "raw_response_file": "/home/proudrykar/Develop/TV_proshivka/diagnostics/soap/raw/MainTVAgent2__GetCurrentBrowserURL.response.xml",
+    "error": null,
+    "safety_classification": "READ_ONLY",
+    "status": "SUCCESS",
+    "soap_fault": null,
+    "retries": 0
+  },
+  {
+    "service": "MainTVAgent2",
+    "action": "GetMBRDeviceList",
+    "control_url": "/smp_12_",
+    "soap_action": "\"urn:samsung.com:service:MainTVAgent2:1#GetMBRDeviceList\"",
+    "http_status": 200,
+    "success": true,
+    "duration_ms": 21,
+    "input_arguments": {},
+    "output_arguments": {
+      "Result": "OK",
+      "MBRDeviceList": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?><MBRDeviceList />"
+    },
+    "raw_response_file": "/home/proudrykar/Develop/TV_proshivka/diagnostics/soap/raw/MainTVAgent2__GetMBRDeviceList.response.xml",
+    "error": null,
+    "safety_classification": "READ_ONLY",
+    "status": "SUCCESS",
+    "soap_fault": null,
+    "retries": 0
+  },
+  {
+    "service": "MainTVAgent2",
+    "action": "GetDTVInformation",
+    "control_url": "/smp_12_",
+    "soap_action": "\"urn:samsung.com:service:MainTVAgent2:1#GetDTVInformation\"",
+    "http_status": 200,
+    "success": true,
+    "duration_ms": 20,
+    "input_arguments": {},
+    "output_arguments": {
+      "Result": "OK",
+      "DTVInformation": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?><DTVInformation><SupportTVVersion>2012</SupportTVVersion><SupportGetAvailableActions>Yes</SupportGetAvailableActions><SupportBluetooth>Yes</SupportBluetooth><TargetLocation></TargetLocation><SupportAntMode>1,2,3</SupportAntMode><SupportChSort>Yes</SupportChSort><SupportChannelLock>Yes</SupportChannelLock><SupportChannelInfo>Yes</SupportChannelInfo><SupportChannelDelete>Yes</SupportChannelDelete><SupportEditNumMode><EditNumMode><NumMode>DIGITAL_SWAP</NumMode><MinValue>1</MinValue><MaxValue>9999</MaxValue></EditNumMode><EditNumMode><NumMode>ANALOG_INSERT</NumMode><MinValue>0</MinValue><MaxValue>99</MaxValue></EditNumMode></SupportEditNumMode><SupportRegionalVariant>No</SupportRegionalVariant><SupportPVR>Yes</SupportPVR><NumberOfRecord>1</NumberOfRecord><SupportDTV>Yes</SupportDTV></DTVInformation>"
+    },
+    "raw_response_file": "/home/proudrykar/Develop/TV_proshivka/diagnostics/soap/raw/MainTVAgent2__GetDTVInformation.response.xml",
+    "error": null,
+    "safety_classification": "READ_ONLY",
+    "status": "SUCCESS",
+    "soap_fault": null,
+    "retries": 0
+  },
+  {
+    "service": "MainTVAgent2",
+    "action": "GetAVOffStatus",
+    "control_url": "/smp_12_",
+    "soap_action": "\"urn:samsung.com:service:MainTVAgent2:1#GetAVOffStatus\"",
+    "http_status": 200,
+    "success": true,
+    "duration_ms": 15,
+    "input_arguments": {},
+    "output_arguments": {
+      "Result": "NOTOK_NotSupport"
+    },
+    "raw_response_file": "/home/proudrykar/Develop/TV_proshivka/diagnostics/soap/raw/MainTVAgent2__GetAVOffStatus.response.xml",
+    "error": null,
+    "safety_classification": "READ_ONLY",
+    "status": "SUCCESS",
+    "soap_fault": null,
+    "retries": 0
+  },
+  {
+    "service": "MainTVAgent2",
+    "action": "GetBannerInformation",
+    "control_url": "/smp_12_",
+    "soap_action": "\"urn:samsung.com:service:MainTVAgent2:1#GetBannerInformation\"",
+    "http_status": 200,
+    "success": true,
+    "duration_ms": 16,
+    "input_arguments": {},
+    "output_arguments": {
+      "Result": "NOTOK_NotSupport"
+    },
+    "raw_response_file": "/home/proudrykar/Develop/TV_proshivka/diagnostics/soap/raw/MainTVAgent2__GetBannerInformation.response.xml",
+    "error": null,
+    "safety_classification": "READ_ONLY",
+    "status": "SUCCESS",
+    "soap_fault": null,
+    "retries": 0
+  },
+  {
+    "service": "RenderingControl",
+    "action": "GetVolume",
+    "control_url": "/smp_20_",
+    "soap_action": "\"urn:schemas-upnp-org:service:RenderingControl:1#GetVolume\"",
+    "http_status": 200,
+    "success": true,
+    "duration_ms": 14,
+    "input_arguments": {
+      "InstanceID": "0",
+      "Channel": "Master"
+    },
+    "output_arguments": {
+      "CurrentVolume": "0"
+    },
+    "raw_response_file": "/home/proudrykar/Develop/TV_proshivka/diagnostics/soap/raw/RenderingControl__GetVolume.response.xml",
+    "error": null,
+    "safety_classification": "READ_ONLY",
+    "status": "SUCCESS",
+    "soap_fault": null,
+    "retries": 0
+  },
+  {
+    "service": "RenderingControl",
+    "action": "GetMute",
+    "control_url": "/smp_20_",
+    "soap_action": "\"urn:schemas-upnp-org:service:RenderingControl:1#GetMute\"",
+    "http_status": 200,
+    "success": true,
+    "duration_ms": 8,
+    "input_arguments": {
+      "InstanceID": "0",
+      "Channel": "Master"
+    },
+    "output_arguments": {
+      "CurrentMute": "0"
+    },
+    "raw_response_file": "/home/proudrykar/Develop/TV_proshivka/diagnostics/soap/raw/RenderingControl__GetMute.response.xml",
+    "error": null,
+    "safety_classification": "READ_ONLY",
+    "status": "SUCCESS",
+    "soap_fault": null,
+    "retries": 0
+  },
+  {
+    "service": "RenderingControl",
+    "action": "GetBrightness",
+    "control_url": "/smp_20_",
+    "soap_action": "\"urn:schemas-upnp-org:service:RenderingControl:1#GetBrightness\"",
+    "http_status": 200,
+    "success": true,
+    "duration_ms": 7,
+    "input_arguments": {
+      "InstanceID": "0"
+    },
+    "output_arguments": {
+      "CurrentBrightness": "100"
+    },
+    "raw_response_file": "/home/proudrykar/Develop/TV_proshivka/diagnostics/soap/raw/RenderingControl__GetBrightness.response.xml",
+    "error": null,
+    "safety_classification": "READ_ONLY",
+    "status": "SUCCESS",
+    "soap_fault": null,
+    "retries": 0
+  },
+  {
+    "service": "RenderingControl",
+    "action": "GetContrast",
+    "control_url": "/smp_20_",
+    "soap_action": "\"urn:schemas-upnp-org:service:RenderingControl:1#GetContrast\"",
+    "http_status": 200,
+    "success": true,
+    "duration_ms": 7,
+    "input_arguments": {
+      "InstanceID": "0"
+    },
+    "output_arguments": {
+      "CurrentContrast": "65"
+    },
+    "raw_response_file": "/home/proudrykar/Develop/TV_proshivka/diagnostics/soap/raw/RenderingControl__GetContrast.response.xml",
+    "error": null,
+    "safety_classification": "READ_ONLY",
+    "status": "SUCCESS",
+    "soap_fault": null,
+    "retries": 0
+  },
+  {
+    "service": "RenderingControl",
+    "action": "GetSharpness",
+    "control_url": "/smp_20_",
+    "soap_action": "\"urn:schemas-upnp-org:service:RenderingControl:1#GetSharpness\"",
+    "http_status": 200,
+    "success": true,
+    "duration_ms": 7,
+    "input_arguments": {
+      "InstanceID": "0"
+    },
+    "output_arguments": {
+      "CurrentSharpness": "88"
+    },
+    "raw_response_file": "/home/proudrykar/Develop/TV_proshivka/diagnostics/soap/raw/RenderingControl__GetSharpness.response.xml",
+    "error": null,
+    "safety_classification": "READ_ONLY",
+    "status": "SUCCESS",
+    "soap_fault": null,
+    "retries": 0
+  },
+  {
+    "service": "RenderingControl",
+    "action": "GetColorTemperature",
+    "control_url": "/smp_20_",
+    "soap_action": "\"urn:schemas-upnp-org:service:RenderingControl:1#GetColorTemperature\"",
+    "http_status": 200,
+    "success": true,
+    "duration_ms": 8,
+    "input_arguments": {
+      "InstanceID": "0"
+    },
+    "output_arguments": {
+      "CurrentColorTemperature": "3"
+    },
+    "raw_response_file": "/home/proudrykar/Develop/TV_proshivka/diagnostics/soap/raw/RenderingControl__GetColorTemperature.response.xml",
+    "error": null,
+    "safety_classification": "READ_ONLY",
+    "status": "SUCCESS",
+    "soap_fault": null,
+    "retries": 0
+  },
+  {
+    "service": "RenderingControl",
+    "action": "X_GetAudioSelection",
+    "control_url": "/smp_20_",
+    "soap_action": "\"urn:schemas-upnp-org:service:RenderingControl:1#X_GetAudioSelection\"",
+    "http_status": 500,
+    "success": false,
+    "duration_ms": 7,
+    "input_arguments": {
+      "InstanceID": "0"
+    },
+    "output_arguments": {},
+    "raw_response_file": "/home/proudrykar/Develop/TV_proshivka/diagnostics/soap/raw/RenderingControl__X_GetAudioSelection.response.xml",
+    "error": "SOAP Fault received",
+    "safety_classification": "READ_ONLY",
+    "status": "SOAP_FAULT",
+    "soap_fault": {
+      "faultcode": "s:Client",
+      "faultstring": "UPnPError",
+      "upnpError": {
+        "errorCode": "501",
+        "errorDescription": "Action Failed"
+      }
+    },
+    "retries": 0
+  },
+  {
+    "service": "RenderingControl",
+    "action": "X_GetVideoSelection",
+    "control_url": "/smp_20_",
+    "soap_action": "\"urn:schemas-upnp-org:service:RenderingControl:1#X_GetVideoSelection\"",
+    "http_status": 500,
+    "success": false,
+    "duration_ms": 6,
+    "input_arguments": {
+      "InstanceID": "0"
+    },
+    "output_arguments": {},
+    "raw_response_file": "/home/proudrykar/Develop/TV_proshivka/diagnostics/soap/raw/RenderingControl__X_GetVideoSelection.response.xml",
+    "error": "SOAP Fault received",
+    "safety_classification": "READ_ONLY",
+    "status": "SOAP_FAULT",
+    "soap_fault": {
+      "faultcode": "s:Client",
+      "faultstring": "UPnPError",
+      "upnpError": {
+        "errorCode": "501",
+        "errorDescription": "Action Failed"
+      }
+    },
+    "retries": 0
+  },
+  {
+    "service": "ConnectionManager",
+    "action": "GetProtocolInfo",
+    "control_url": "/smp_23_",
+    "soap_action": "\"urn:schemas-upnp-org:service:ConnectionManager:1#GetProtocolInfo\"",
+    "http_status": 200,
+    "success": true,
+    "duration_ms": 11,
+    "input_arguments": {},
+    "output_arguments": {
+      "Source": "",
+      "Sink": "http-get:*:audio/L16:DLNA.ORG_PN=LPCM;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:audio/mpeg:DLNA.ORG_PN=MP3;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:image/jpeg:DLNA.ORG_PN=JPEG_SM,http-get:*:image/jpeg:DLNA.ORG_PN=JPEG_MED,http-get:*:image/jpeg:DLNA.ORG_PN=JPEG_LRG,http-get:*:image/jpeg:DLNA.ORG_PN=JPEG_TN,http-get:*:image/jpeg:DLNA.ORG_PN=JPEG_SM_ICO,http-get:*:image/jpeg:DLNA.ORG_PN=JPEG_LRG_ICO,http-get:*:image/png:DLNA.ORG_PN=PNG_TN,http-get:*:image/png:DLNA.ORG_PN=PNG_SM_ICO,http-get:*:image/png:DLNA.ORG_PN=PNG_LRG_ICO,http-get:*:audio/vnd.dolby.dd-raw:DLNA.ORG_PN=AC3;DLNA.ORG_FLAGS=8D100000000000000000000000000000,http-get:*:audio/mp4:DLNA.ORG_PN=AMR_3GPP;DLNA.ORG_FLAGS=8D100000000000000000000000000000,http-get:*:audio/3gpp:DLNA.ORG_PN=AMR_WBplus;DLNA.ORG_FLAGS=8D100000000000000000000000000000,http-get:*:audio/x-sony-oma:DLNA.ORG_PN=ATRAC3plus;DLNA.ORG_FLAGS=8D100000000000000000000000000000,http-get:*:audio/mpeg:DLNA.ORG_PN=MP3X;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:audio/vnd.dlna.adts:DLNA.ORG_PN=AAC_ADTS;DLNA.ORG_FLAGS=8D100000000000000000000000000000,http-get:*:audio/vnd.dlna.adts:DLNA.ORG_PN=AAC_ADTS_320;DLNA.ORG_FLAGS=8D100000000000000000000000000000,http-get:*:audio/mp4:DLNA.ORG_PN=AAC_ISO;DLNA.ORG_FLAGS=8D100000000000000000000000000000,http-get:*:audio/mp4:DLNA.ORG_PN=AAC_ISO_320;DLNA.ORG_FLAGS=8D100000000000000000000000000000,http-get:*:audio/mp4:DLNA.ORG_PN=AAC_LTP_ISO;DLNA.ORG_FLAGS=8D100000000000000000000000000000,http-get:*:audio/mp4:DLNA.ORG_PN=AAC_LTP_MULT5_ISO;DLNA.ORG_FLAGS=8D100000000000000000000000000000,http-get:*:audio/mp4:DLNA.ORG_PN=AAC_LTP_MULT7_ISO;DLNA.ORG_FLAGS=8D100000000000000000000000000000,http-get:*:audio/vnd.dlna.adts:DLNA.ORG_PN=AAC_MULT5_ADTS;DLNA.ORG_FLAGS=8D100000000000000000000000000000,http-get:*:audio/mp4:DLNA.ORG_PN=AAC_MULT5_ISO;DLNA.ORG_FLAGS=8D100000000000000000000000000000,http-get:*:audio/vnd.dlna.adts:DLNA.ORG_PN=HEAAC_L2_ADTS;DLNA.ORG_FLAGS=8D100000000000000000000000000000,http-get:*:audio/mp4:DLNA.ORG_PN=HEAAC_L2_ISO;DLNA.ORG_FLAGS=8D100000000000000000000000000000,http-get:*:audio/vnd.dlna.adts:DLNA.ORG_PN=HEAAC_L3_ADTS;DLNA.ORG_FLAGS=8D100000000000000000000000000000,http-get:*:audio/mp4:DLNA.ORG_PN=HEAAC_L3_ISO;DLNA.ORG_FLAGS=8D100000000000000000000000000000,http-get:*:audio/mp4:DLNA.ORG_PN=HEAAC_MULT5_ISO;DLNA.ORG_FLAGS=8D100000000000000000000000000000,http-get:*:audio/vnd.dlna.adts:DLNA.ORG_PN=HEAAC_L2_ADTS_320;DLNA.ORG_FLAGS=8D100000000000000000000000000000,http-get:*:audio/mp4:DLNA.ORG_PN=HEAAC_L2_ISO_320;DLNA.ORG_FLAGS=8D100000000000000000000000000000,http-get:*:audio/mp4:DLNA.ORG_PN=BSAC_ISO;DLNA.ORG_FLAGS=8D100000000000000000000000000000,http-get:*:audio/mp4:DLNA.ORG_PN=BSAC_MULT5_ISO;DLNA.ORG_FLAGS=8D100000000000000000000000000000,http-get:*:audio/x-ms-wma:DLNA.ORG_PN=WMABASE;DLNA.ORG_FLAGS=8D100000000000000000000000000000,http-get:*:audio/x-ms-wma:DLNA.ORG_PN=WMAFULL;DLNA.ORG_FLAGS=8D100000000000000000000000000000,http-get:*:audio/x-ms-wma:DLNA.ORG_PN=WMAPRO;DLNA.ORG_FLAGS=8D100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG1;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_PS_NTSC;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_PS_NTSC_XAC3;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_PS_PAL;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_PS_PAL_XAC3;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_NA;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_NA_T;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_SD_NA_ISO;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_HD_NA;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_HD_NA_T;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_HD_NA_ISO;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_EU;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_EU_T;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_SD_EU_ISO;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_KO;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_KO_T;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_SD_KO_ISO;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_HD_KO;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_HD_KO_T;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_HD_KO_ISO;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_HD_KO_XAC3;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_HD_KO_XAC3_T;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_HD_KO_XAC3_ISO;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_HD_NA_XAC3;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_HD_NA_XAC3_T;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_HD_NA_XAC3_ISO;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_KO_XAC3;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_KO_XAC3_T;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_SD_KO_XAC3_ISO;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_NA_XAC3;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_NA_XAC3_T;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_SD_NA_XAC3_ISO;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_MP_LL_AAC;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_MP_LL_AAC_T;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_MP_LL_AAC_ISO;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_ES_PAL;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_ES_NTSC;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_ES_PAL_XAC3;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_ES_NTSC_XAC3;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mp4:DLNA.ORG_PN=MPEG4_P2_MP4_SP_AAC;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mp4:DLNA.ORG_PN=MPEG4_P2_MP4_SP_HEAAC;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mp4:DLNA.ORG_PN=MPEG4_P2_MP4_SP_ATRAC3plus;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mp4:DLNA.ORG_PN=MPEG4_P2_MP4_SP_AAC_LTP;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mp4:DLNA.ORG_PN=MPEG4_P2_MP4_SP_L2_AAC;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mp4:DLNA.ORG_PN=MPEG4_P2_MP4_SP_L2_AMR;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG4_P2_TS_SP_AAC;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG4_P2_TS_SP_AAC_T;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG4_P2_TS_SP_AAC_ISO;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG4_P2_TS_SP_MPEG1_L3;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG4_P2_TS_SP_MPEG1_L3_T;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG4_P2_TS_SP_MPEG1_L3_ISO;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG4_P2_TS_SP_AC3;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG4_P2_TS_SP_AC3_T;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG4_P2_TS_SP_AC3_ISO;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG4_P2_TS_SP_MPEG2_L2;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG4_P2_TS_SP_MPEG2_L2_T;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG4_P2_TS_SP_MPEG2_L2_ISO;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/x-ms-asf:DLNA.ORG_PN=MPEG4_P2_ASF_SP_G726;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mp4:DLNA.ORG_PN=MPEG4_P2_MP4_SP_VGA_AAC;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mp4:DLNA.ORG_PN=MPEG4_P2_MP4_SP_VGA_HEAAC;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mp4:DLNA.ORG_PN=MPEG4_P2_MP4_ASP_AAC;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mp4:DLNA.ORG_PN=MPEG4_P2_MP4_ASP_HEAAC;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mp4:DLNA.ORG_PN=MPEG4_P2_MP4_ASP_HEAAC_MULT5;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mp4:DLNA.ORG_PN=MPEG4_P2_MP4_ASP_ATRAC3plus;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG4_P2_TS_ASP_AAC;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG4_P2_TS_ASP_AAC_T;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG4_P2_TS_ASP_AAC_ISO;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG4_P2_TS_ASP_MPEG1_L3;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG4_P2_TS_ASP_MPEG1_L3_T;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG4_P2_TS_ASP_MPEG1_L3_ISO;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG4_P2_TS_ASP_AC3;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG4_P2_TS_ASP_AC3_T;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG4_P2_TS_ASP_AC3_ISO;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mp4:DLNA.ORG_PN=MPEG4_P2_MP4_ASP_L5_SO_AAC;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mp4:DLNA.ORG_PN=MPEG4_P2_MP4_ASP_L5_SO_HEAAC;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mp4:DLNA.ORG_PN=MPEG4_P2_MP4_ASP_L5_SO_HEAAC_MULT5;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/x-ms-asf:DLNA.ORG_PN=MPEG4_P2_ASF_ASP_L5_SO_G726;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mp4:DLNA.ORG_PN=MPEG4_P2_MP4_ASP_L4_SO_AAC;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mp4:DLNA.ORG_PN=MPEG4_P2_MP4_ASP_L4_SO_HEAAC;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mp4:DLNA.ORG_PN=MPEG4_P2_MP4_ASP_L4_SO_HEAAC_MULT5;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/x-ms-asf:DLNA.ORG_PN=MPEG4_P2_ASF_ASP_L4_SO_G726;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/3gpp:DLNA.ORG_PN=MPEG4_H263_MP4_P0_L10_AAC_LTP;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/3gpp:DLNA.ORG_PN=MPEG4_H263_3GPP_P0_L10_AMR_WBplus;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG4_P2_TS_CO_AC3;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG4_P2_TS_CO_AC3_T;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG4_P2_TS_CO_AC3_ISO;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG4_P2_TS_CO_MPEG2_L2;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG4_P2_TS_CO_MPEG2_L2_T;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG4_P2_TS_CO_MPEG2_L2_ISO;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/3gpp:DLNA.ORG_PN=MPEG4_P2_3GPP_SP_L0B_AAC;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/3gpp:DLNA.ORG_PN=MPEG4_P2_3GPP_SP_L0B_AMR;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/3gpp:DLNA.ORG_PN=MPEG4_H263_3GPP_P3_L10_AMR;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_MP_SD_AAC_MULT5;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_MP_SD_AAC_MULT5_T;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=AVC_TS_MP_SD_AAC_MULT5_ISO;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_MP_SD_HEAAC_L2;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_MP_SD_HEAAC_L2_T;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=AVC_TS_MP_SD_HEAAC_L2_ISO;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_MP_SD_MPEG1_L3;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_MP_SD_MPEG1_L3_T;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=AVC_TS_MP_SD_MPEG1_L3_ISO;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_MP_SD_AC3;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_MP_SD_AC3_T;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=AVC_TS_MP_SD_AC3_ISO;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_MP_SD_AAC_LTP;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_MP_SD_AAC_LTP_T;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=AVC_TS_MP_SD_AAC_LTP_ISO;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_MP_SD_AAC_LTP_MULT5;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_MP_SD_AAC_LTP_MULT5_T;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=AVC_TS_MP_SD_AAC_LTP_MULT5_ISO;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_MP_SD_AAC_LTP_MULT7;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_MP_SD_AAC_LTP_MULT7_T;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=AVC_TS_MP_SD_AAC_LTP_MULT7_ISO;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_MP_SD_BSAC;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_MP_SD_BSAC_T;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=AVC_TS_MP_SD_BSAC_ISO;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mp4:DLNA.ORG_PN=AVC_MP4_MP_SD_AAC_MULT5;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mp4:DLNA.ORG_PN=AVC_MP4_MP_SD_HEAAC_L2;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mp4:DLNA.ORG_PN=AVC_MP4_MP_SD_MPEG1_L3;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mp4:DLNA.ORG_PN=AVC_MP4_MP_SD_AC3;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mp4:DLNA.ORG_PN=AVC_MP4_MP_SD_AAC_LTP;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mp4:DLNA.ORG_PN=AVC_MP4_MP_SD_AAC_LTP_MULT5;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mp4:DLNA.ORG_PN=AVC_MP4_MP_SD_AAC_LTP_MULT7;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mp4:DLNA.ORG_PN=AVC_MP4_MP_SD_ATRAC3plus;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mp4:DLNA.ORG_PN=AVC_MP4_BL_L3L_SD_AAC;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mp4:DLNA.ORG_PN=AVC_MP4_BL_L3L_SD_HEAAC;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mp4:DLNA.ORG_PN=AVC_MP4_BL_L3_SD_AAC;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mp4:DLNA.ORG_PN=AVC_MP4_MP_SD_BSAC;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_BL_CIF30_AAC_MULT5;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_BL_CIF30_AAC_MULT5_T;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=AVC_TS_BL_CIF30_AAC_MULT5_ISO;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_BL_CIF30_HEAAC_L2;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_BL_CIF30_HEAAC_L2_T;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=AVC_TS_BL_CIF30_HEAAC_L2_ISO;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_BL_CIF30_MPEG1_L3;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_BL_CIF30_MPEG1_L3_T;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=AVC_TS_BL_CIF30_MPEG1_L3_ISO;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_BL_CIF30_AC3;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_BL_CIF30_AC3_T;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=AVC_TS_BL_CIF30_AC3_ISO;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_BL_CIF30_AAC_LTP;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_BL_CIF30_AAC_LTP_T;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=AVC_TS_BL_CIF30_AAC_LTP_ISO;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_BL_CIF30_AAC_LTP_MULT5;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_BL_CIF30_AAC_LTP_MULT5_T;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=AVC_TS_BL_CIF30_AAC_LTP_MULT5_ISO;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_BL_CIF30_AAC_940;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_BL_CIF30_AAC_940_T;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=AVC_TS_BL_CIF30_AAC_940_ISO;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mp4:DLNA.ORG_PN=AVC_MP4_BL_CIF30_AAC_MULT5;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mp4:DLNA.ORG_PN=AVC_MP4_BL_CIF30_HEAAC_L2;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mp4:DLNA.ORG_PN=AVC_MP4_BL_CIF30_MPEG1_L3;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mp4:DLNA.ORG_PN=AVC_MP4_BL_CIF30_AC3;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mp4:DLNA.ORG_PN=AVC_MP4_BL_CIF30_AAC_LTP;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mp4:DLNA.ORG_PN=AVC_MP4_BL_CIF30_AAC_LTP_MULT5;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mp4:DLNA.ORG_PN=AVC_MP4_BL_L2_CIF30_AAC;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mp4:DLNA.ORG_PN=AVC_MP4_BL_CIF30_BSAC;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mp4:DLNA.ORG_PN=AVC_MP4_BL_CIF30_BSAC_MULT5;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mp4:DLNA.ORG_PN=AVC_MP4_BL_CIF30_AAC_940;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mp4:DLNA.ORG_PN=AVC_MP4_BL_CIF15_HEAAC;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mp4:DLNA.ORG_PN=AVC_MP4_BL_CIF15_AMR;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_MP_HD_AAC_MULT5;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_MP_HD_AAC_MULT5_T;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=AVC_TS_MP_HD_AAC_MULT5_ISO;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_MP_HD_HEAAC_L2;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_MP_HD_HEAAC_L2_T;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=AVC_TS_MP_HD_HEAAC_L2_ISO;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_MP_HD_MPEG1_L3;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_MP_HD_MPEG1_L3_T;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=AVC_TS_MP_HD_MPEG1_L3_ISO;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_MP_HD_AC3;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_MP_HD_AC3_T;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=AVC_TS_MP_HD_AC3_ISO;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_MP_HD_AAC;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_MP_HD_AAC_T;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=AVC_TS_MP_HD_AAC_ISO;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_MP_HD_AAC_LTP;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_MP_HD_AAC_LTP_T;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=AVC_TS_MP_HD_AAC_LTP_ISO;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_MP_HD_AAC_LTP_MULT5;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_MP_HD_AAC_LTP_MULT5_T;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=AVC_TS_MP_HD_AAC_LTP_MULT5_ISO;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_MP_HD_AAC_LTP_MULT7;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_MP_HD_AAC_LTP_MULT7_T;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=AVC_TS_MP_HD_AAC_LTP_MULT7_ISO;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_BL_CIF15_AAC;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_BL_CIF15_AAC_T;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=AVC_TS_BL_CIF15_AAC_ISO;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_BL_CIF15_AAC_540;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_BL_CIF15_AAC_540_T;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=AVC_TS_BL_CIF15_AAC_540_ISO;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_BL_CIF15_AAC_LTP;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_BL_CIF15_AAC_LTP_T;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=AVC_TS_BL_CIF15_AAC_LTP_ISO;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_BL_CIF15_BSAC;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_BL_CIF15_BSAC_T;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=AVC_TS_BL_CIF15_BSAC_ISO;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_HD_60_AC3;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mp4:DLNA.ORG_PN=AVC_MP4_BL_CIF15_AAC;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mp4:DLNA.ORG_PN=AVC_MP4_BL_CIF15_AAC_520;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mp4:DLNA.ORG_PN=AVC_MP4_BL_CIF15_AAC_LTP;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mp4:DLNA.ORG_PN=AVC_MP4_BL_CIF15_AAC_LTP_520;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mp4:DLNA.ORG_PN=AVC_MP4_BL_CIF15_BSAC;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mp4:DLNA.ORG_PN=AVC_MP4_BL_L12_CIF15_HEAAC;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/mp4:DLNA.ORG_PN=AVC_MP4_BL_L1B_QCIF15_HEAAC;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/3gpp:DLNA.ORG_PN=AVC_3GPP_BL_CIF30_AMR_WBplus;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/3gpp:DLNA.ORG_PN=AVC_3GPP_BL_CIF15_AMR_WBplus;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/3gpp:DLNA.ORG_PN=AVC_3GPP_BL_QCIF15_AAC;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/3gpp:DLNA.ORG_PN=AVC_3GPP_BL_QCIF15_AAC_LTP;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/3gpp:DLNA.ORG_PN=AVC_3GPP_BL_QCIF15_HEAAC;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/3gpp:DLNA.ORG_PN=AVC_3GPP_BL_QCIF15_AMR_WBplus;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/3gpp:DLNA.ORG_PN=AVC_3GPP_BL_QCIF15_AMR;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVMED_BASE;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVMED_FULL;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVMED_PRO;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVHIGH_FULL;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVHIGH_PRO;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVHM_BASE;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVSPLL_BASE;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVSPML_BASE;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVSPML_MP3;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_JP_T;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=AVC_TS_HD_60_AC3_T;DLNA.ORG_FLAGS=ED100000000000000000000000000000,http-get:*:text/xml:SEC.COM_DIDLSIMAGE=1;SEC.COM_DIDLSAUDIO=1;SEC.COM_DIDLSVIDEO=1,http-get:*:image/jpeg:*,http-get:*:image/png:*,http-get:*:image/bmp:*,http-get:*:audio/mpeg:*,http-get:*:audio/x-ms-wma:*,http-get:*:audio/mp4:*,http-get:*:audio/x-m4a:*,http-get:*:audio/3ga:*,http-get:*:audio/ogg:*,http-get:*:audio/x-wav:*,http-get:*:audio/x-flac:*,http-get:*:smi/caption:*,http-get:*:video/x-msvideo:*,http-get:*:video/x-ms-asf:*,http-get:*:video/x-divx:*,http-get:*:video/x-ms-wmv:*,http-get:*:video/x-mkv:*,http-get:*:video/mp4:*,http-get:*:video/x-avi:*,http-get:*:video/avi:*,http-get:*:video/x-flv:*,http-get:*:video/mpeg:*,http-get:*:video/3gpp:*,http-get:*:video/webm:*"
+    },
+    "raw_response_file": "/home/proudrykar/Develop/TV_proshivka/diagnostics/soap/raw/ConnectionManager__GetProtocolInfo.response.xml",
+    "error": null,
+    "safety_classification": "READ_ONLY",
+    "status": "SUCCESS",
+    "soap_fault": null,
+    "retries": 0
+  },
+  {
+    "service": "ConnectionManager",
+    "action": "GetCurrentConnectionIDs",
+    "control_url": "/smp_23_",
+    "soap_action": "\"urn:schemas-upnp-org:service:ConnectionManager:1#GetCurrentConnectionIDs\"",
+    "http_status": 200,
+    "success": true,
+    "duration_ms": 7,
+    "input_arguments": {},
+    "output_arguments": {
+      "ConnectionIDs": "0"
+    },
+    "raw_response_file": "/home/proudrykar/Develop/TV_proshivka/diagnostics/soap/raw/ConnectionManager__GetCurrentConnectionIDs.response.xml",
+    "error": null,
+    "safety_classification": "READ_ONLY",
+    "status": "SUCCESS",
+    "soap_fault": null,
+    "retries": 0
+  },
+  {
+    "service": "ConnectionManager",
+    "action": "GetCurrentConnectionInfo",
+    "control_url": "/smp_23_",
+    "soap_action": "\"urn:schemas-upnp-org:service:ConnectionManager:1#GetCurrentConnectionInfo\"",
+    "http_status": 200,
+    "success": true,
+    "duration_ms": 5,
+    "input_arguments": {
+      "ConnectionID": "0"
+    },
+    "output_arguments": {
+      "RcsID": "0",
+      "AVTransportID": "0",
+      "ProtocolInfo": "",
+      "PeerConnectionManager": "",
+      "PeerConnectionID": "-1",
+      "Direction": "Output",
+      "Status": "Unknown"
+    },
+    "raw_response_file": "/home/proudrykar/Develop/TV_proshivka/diagnostics/soap/raw/ConnectionManager__GetCurrentConnectionInfo.response.xml",
+    "error": null,
+    "safety_classification": "READ_ONLY",
+    "status": "SUCCESS",
+    "soap_fault": null,
+    "retries": 0
+  },
+  {
+    "service": "AVTransport",
+    "action": "GetMediaInfo",
+    "control_url": "/smp_26_",
+    "soap_action": "\"urn:schemas-upnp-org:service:AVTransport:1#GetMediaInfo\"",
+    "http_status": 200,
+    "success": true,
+    "duration_ms": 12,
+    "input_arguments": {
+      "InstanceID": "0"
+    },
+    "output_arguments": {
+      "NrTracks": "0",
+      "MediaDuration": "0:00:00",
+      "CurrentURI": "",
+      "CurrentURIMetaData": "",
+      "NextURI": "NOT_IMPLEMENTED",
+      "NextURIMetaData": "NOT_IMPLEMENTED",
+      "PlayMedium": "NETWORK,NONE",
+      "RecordMedium": "NOT_IMPLEMENTED",
+      "WriteStatus": "NOT_IMPLEMENTED"
+    },
+    "raw_response_file": "/home/proudrykar/Develop/TV_proshivka/diagnostics/soap/raw/AVTransport__GetMediaInfo.response.xml",
+    "error": null,
+    "safety_classification": "READ_ONLY",
+    "status": "SUCCESS",
+    "soap_fault": null,
+    "retries": 0
+  },
+  {
+    "service": "AVTransport",
+    "action": "GetTransportInfo",
+    "control_url": "/smp_26_",
+    "soap_action": "\"urn:schemas-upnp-org:service:AVTransport:1#GetTransportInfo\"",
+    "http_status": 200,
+    "success": true,
+    "duration_ms": 5,
+    "input_arguments": {
+      "InstanceID": "0"
+    },
+    "output_arguments": {
+      "CurrentTransportState": "NO_MEDIA_PRESENT",
+      "CurrentTransportStatus": "OK",
+      "CurrentSpeed": "1"
+    },
+    "raw_response_file": "/home/proudrykar/Develop/TV_proshivka/diagnostics/soap/raw/AVTransport__GetTransportInfo.response.xml",
+    "error": null,
+    "safety_classification": "READ_ONLY",
+    "status": "SUCCESS",
+    "soap_fault": null,
+    "retries": 0
+  },
+  {
+    "service": "AVTransport",
+    "action": "GetPositionInfo",
+    "control_url": "/smp_26_",
+    "soap_action": "\"urn:schemas-upnp-org:service:AVTransport:1#GetPositionInfo\"",
+    "http_status": 200,
+    "success": true,
+    "duration_ms": 15,
+    "input_arguments": {
+      "InstanceID": "0"
+    },
+    "output_arguments": {
+      "Track": "0",
+      "TrackDuration": "0:00:00",
+      "TrackMetaData": "",
+      "TrackURI": "",
+      "RelTime": "0:00:00",
+      "AbsTime": "0:00:00",
+      "RelCount": "2147483647",
+      "AbsCount": "2147483647"
+    },
+    "raw_response_file": "/home/proudrykar/Develop/TV_proshivka/diagnostics/soap/raw/AVTransport__GetPositionInfo.response.xml",
+    "error": null,
+    "safety_classification": "READ_ONLY",
+    "status": "SUCCESS",
+    "soap_fault": null,
+    "retries": 0
+  },
+  {
+    "service": "AVTransport",
+    "action": "GetDeviceCapabilities",
+    "control_url": "/smp_26_",
+    "soap_action": "\"urn:schemas-upnp-org:service:AVTransport:1#GetDeviceCapabilities\"",
+    "http_status": 200,
+    "success": true,
+    "duration_ms": 9,
+    "input_arguments": {
+      "InstanceID": "0"
+    },
+    "output_arguments": {
+      "PlayMedia": "NETWORK,NONE",
+      "RecMedia": "NOT_IMPLEMENTED",
+      "RecQualityModes": "NOT_IMPLEMENTED"
+    },
+    "raw_response_file": "/home/proudrykar/Develop/TV_proshivka/diagnostics/soap/raw/AVTransport__GetDeviceCapabilities.response.xml",
+    "error": null,
+    "safety_classification": "READ_ONLY",
+    "status": "SUCCESS",
+    "soap_fault": null,
+    "retries": 0
+  },
+  {
+    "service": "AVTransport",
+    "action": "GetTransportSettings",
+    "control_url": "/smp_26_",
+    "soap_action": "\"urn:schemas-upnp-org:service:AVTransport:1#GetTransportSettings\"",
+    "http_status": 200,
+    "success": true,
+    "duration_ms": 5,
+    "input_arguments": {
+      "InstanceID": "0"
+    },
+    "output_arguments": {
+      "PlayMode": "NORMAL",
+      "RecQualityMode": "NOT_IMPLEMENTED"
+    },
+    "raw_response_file": "/home/proudrykar/Develop/TV_proshivka/diagnostics/soap/raw/AVTransport__GetTransportSettings.response.xml",
+    "error": null,
+    "safety_classification": "READ_ONLY",
+    "status": "SUCCESS",
+    "soap_fault": null,
+    "retries": 0
+  },
+  {
+    "service": "AVTransport",
+    "action": "GetCurrentTransportActions",
+    "control_url": "/smp_26_",
+    "soap_action": "\"urn:schemas-upnp-org:service:AVTransport:1#GetCurrentTransportActions\"",
+    "http_status": 200,
+    "success": true,
+    "duration_ms": 7,
+    "input_arguments": {
+      "InstanceID": "0"
+    },
+    "output_arguments": {
+      "Actions": ""
+    },
+    "raw_response_file": "/home/proudrykar/Develop/TV_proshivka/diagnostics/soap/raw/AVTransport__GetCurrentTransportActions.response.xml",
+    "error": null,
+    "safety_classification": "READ_ONLY",
+    "status": "SUCCESS",
+    "soap_fault": null,
+    "retries": 0
+  }
+]

@@ -1,0 +1,139 @@
+/* Svyatogor TV OS - system apps diagnostics skin (native 960x540). */
+
+#external-hero {
+    height: 48px;
+}
+
+#sys-eyebrow {
+    color: #6ee7a8;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+#external-hero h1 {
+    margin-top: 2px;
+    font-size: 24px;
+}
+
+#sys-policy {
+    margin-top: 2px;
+    color: #8490a4;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+#sys-list-section {
+    position: absolute;
+    left: 0;
+    top: 54px;
+    width: 555px;
+}
+
+#sys-list-section h2 {
+    color: #8daedc;
+    font-size: 9px;
+    font-weight: normal;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+#sys-list-section h2 small {
+    margin-left: 6px;
+    color: #7185a6;
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.sys-row {
+    position: relative;
+    height: 14px;
+    margin-bottom: 1px;
+    padding: 1px 8px;
+    border: 1px solid #1e2735;
+    background-color: #0d121c;
+}
+
+.sys-row.focused {
+    background-color: #1b293c;
+    border-color: #8daedc;
+    outline: 1px solid #8daedc;
+    outline-offset: -1px;
+}
+
+.sys-label {
+    position: absolute;
+    left: 8px;
+    top: 1px;
+    width: 170px;
+    color: #ffffff;
+    font-size: 9px;
+    line-height: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sys-value {
+    position: absolute;
+    left: 184px;
+    top: 1px;
+    width: 205px;
+    color: #91a9ce;
+    font-size: 9px;
+    line-height: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sys-status {
+    position: absolute;
+    right: 8px;
+    top: 1px;
+    width: 150px;
+    color: #6ee7a8;
+    font-size: 8px;
+    line-height: 11px;
+    letter-spacing: 1px;
+    text-align: right;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#sys-detail {
+    position: absolute;
+    right: 0;
+    top: 54px;
+    width: 285px;
+    height: 330px;
+    padding: 8px;
+    border: 1px solid #1e2735;
+    background-color: #0b0f17;
+    overflow: hidden;
+}
+
+#sys-detail-title {
+    color: #ffffff;
+    font-size: 11px;
+    line-height: 13px;
+}
+
+#sys-detail-text {
+    margin-top: 7px;
+    color: #8490a4;
+    font-size: 9px;
+    line-height: 12px;
+}
+
+#sys-detail-source {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    height: 24px;
+    color: #6ee7a8;
+    font-size: 8px;
+    line-height: 11px;
+    overflow: hidden;
+}

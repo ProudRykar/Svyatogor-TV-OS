@@ -1,0 +1,145 @@
+=== FETCH /smp_2_ ===
+HTTP/1.1 200 OK body bytes: 1211
+  friendlyName: [TV]UE32ES6307
+  modelName: UE32ES6307 modelNumber: 1.0
+  UDN: uuid:0c845880-00d2-1000-9130-f47b5e14f51d
+  presentationURL: 
+  SERVICE: urn:samsung.com:service:MultiScreenService:1 SCPD: /smp_3_
+=== FETCH /smp_6_ ===
+HTTP/1.1 200 OK body bytes: 1188
+  friendlyName: [TV]UE32ES6307
+  modelName: UE32ES6307 modelNumber: 1.0
+  UDN: uuid:0b532b80-00be-1000-9e09-f47b5e14f51d
+  presentationURL: 
+  SERVICE: urn:dial-multiscreen-org:service:dial:1 SCPD: /smp_7_
+=== FETCH /smp_10_ ===
+HTTP/1.1 200 OK body bytes: 1203
+  friendlyName: [TV]UE32ES6307
+  modelName: UE32ES6307 modelNumber: 1.0
+  UDN: uuid:0d1cef00-00dc-1000-b16f-f47b5e14f51d
+  presentationURL: 
+  SERVICE: urn:samsung.com:service:MainTVAgent2:1 SCPD: /smp_11_
+=== FETCH /smp_18_ ===
+HTTP/1.1 200 OK body bytes: 2606
+  friendlyName: [TV]UE32ES6307
+  modelName: UE32ES6307 modelNumber: AllShare1.0
+  UDN: uuid:0ee6b280-00fa-1000-aaaf-f47b5e14f51d
+  presentationURL: 
+  SERVICE: urn:schemas-upnp-org:service:RenderingControl:1 SCPD: /smp_19_
+  SERVICE: urn:schemas-upnp-org:service:ConnectionManager:1 SCPD: /smp_22_
+  SERVICE: urn:schemas-upnp-org:service:AVTransport:1 SCPD: /smp_25_
+=== SCPD /smp_3_ ===
+HTTP/1.1 200 OK bytes: 1142
+  ACTION: SendKeyCode ( in:KeyCode, in:KeyDescription )
+=== SCPD /smp_7_ ===
+HTTP/1.1 200 OK bytes: 1142
+  ACTION: SendKeyCode ( in:KeyCode, in:KeyDescription )
+=== SCPD /smp_11_ ===
+HTTP/1.1 200 OK bytes: 42942
+  ACTION: AddSchedule ( out:Result, in:ReservationType, in:RemindInfo, out:ConflictRemindInfo, out:ConflictRemindInfoURL )
+  ACTION: ChangeSchedule ( out:Result, in:ReservationType, in:RemindInfo, out:ConflictRemindInfo, out:ConflictRemindInfoURL )
+  ACTION: CheckPIN ( out:Result, in:PIN )
+  ACTION: DeleteChannelList ( out:Result, in:AntennaMode, in:ChannelList )
+  ACTION: DeleteChannelListPIN ( out:Result, in:AntennaMode, in:ChannelList, in:PIN )
+  ACTION: DeleteRecordedItem ( out:Result, in:UID )
+  ACTION: DeleteSchedule ( out:Result, in:UID )
+  ACTION: EditChannelNumber ( out:Result, in:AntennaMode, in:Source, in:Destination, in:ForcedFlag )
+  ACTION: EditSourceName ( out:Result, in:SourceType, in:SourceNameType )
+  ACTION: EnforceAKE ( out:Result )
+  ACTION: GetAllProgramInformationURL ( out:Result, in:AntennaMode, in:Channel, out:AllProgramInformationURL )
+  ACTION: GetAvailableActions ( out:Result, out:AvailableActions )
+  ACTION: GetAVOffStatus ( out:Result, out:AVOffStatus )
+  ACTION: GetBannerInformation ( out:Result, out:BannerInformation )
+  ACTION: GetBDVideoID ( out:Result, out:VideoID )
+  ACTION: GetChannelListURL ( out:Result, out:ChannelListVersion, out:SupportChannelList, out:ChannelListURL, out:ChannelListType, out:SatelliteID )
+  ACTION: GetChannelLockInformation ( out:Result, in:Channel, in:AntennaMode, out:Lock, out:StartTime, out:EndTime )
+  ACTION: GetCurrentBrowserMode ( out:Result, out:BrowserMode )
+  ACTION: GetCurrentBrowserURL ( out:Result, out:BrowserURL )
+  ACTION: GetCurrentContentRecognition ( out:Result, out:ChannelName, out:ProgramTitle )
+  ACTION: GetCurrentExternalSource ( out:Result, out:CurrentExternalSource, out:ID )
+  ACTION: GetCurrentMainTVChannel ( out:Result, out:CurrentChannel )
+  ACTION: GetCurrentProgramInformationURL ( out:Result, out:CurrentProgInfoURL )
+  ACTION: GetDetailChannelInformation ( out:Result, in:Channel, in:AntennaMode, out:DetailChannelInformation )
+  ACTION: GetDetailProgramInformation ( out:Result, in:AntennaMode, in:Channel, in:StartTime, out:DetailProgramInformation )
+  ACTION: GetDTVInformation ( out:Result, out:DTVInformation )
+  ACTION: GetHTSAllSpeakerDistance ( out:Result, out:MaxDistance, out:AllSpeakerDistance )
+  ACTION: GetHTSAllSpeakerLevel ( out:Result, out:MaxLevel, out:AllSpeakerLevel )
+  ACTION: GetHTSSoundEffect ( out:Result, out:SoundEffect, out:SoundEffectList )
+  ACTION: GetHTSSpeakerConfig ( out:Result, out:SpeakerChannel, out:SpeakerLFE )
+  ACTION: GetMBRDeviceList ( out:Result, out:MBRDeviceList )
+  ACTION: GetMBRDongleStatus ( out:Result, out:MBRDongleStatus )
+  ACTION: GetRecordChannel ( out:Result, out:RecordChannel, out:RecordChannel2 )
+  ACTION: GetRegionalVariantList ( out:Result, in:AntennaMode, in:Channel, out:RegionalVariantList )
+  ACTION: GetScheduleListURL ( out:Result, out:ScheduleListURL )
+  ACTION: GetSourceList ( out:Result, out:SourceList )
+  ACTION: ModifyChannelName ( out:Result, out:ReturnChannelName, in:AntennaMode, in:Channel, in:ChannelName )
+  ACTION: ModifyFavoriteChannel ( out:Result, in:AntennaMode, in:FavoriteChList )
+  ACTION: PlayRecordedItem ( out:Result, in:UID )
+  ACTION: ReorderSatelliteChannel ( out:Result )
+  ACTION: RunBrowser ( out:Result, in:BrowserURL )
+  ACTION: SendBrowserCommand ( out:Result, in:BrowserCommand )
+  ACTION: SendMBRIRKey ( out:Result, in:MBRDevice, in:MBRIRKey )
+  ACTION: SetAntennaMode ( out:Result, in:AntennaMode )
+  ACTION: SetAVOff ( out:Result, in:AVOff )
+  ACTION: SetChannelLock ( out:Result, in:AntennaMode, in:ChannelList, in:Lock, in:PIN, in:StartTime, in:EndTime )
+  ACTION: SetHTSAllSpeakerDistance ( out:Result, in:AllSpeakerDistance )
+  ACTION: SetHTSAllSpeakerLevel ( out:Result, in:AllSpeakerLevel )
+  ACTION: SetHTSSoundEffect ( out:Result, in:SoundEffect )
+  ACTION: SetMainTVChannel ( out:Result, in:ChannelListType, in:SatelliteID, in:Channel )
+  ACTION: SetMainTVChannelPIN ( out:Result, in:ChannelListType, in:PIN, in:SatelliteID, in:Channel )
+  ACTION: SetMainTVSource ( out:Result, in:Source, in:ID, in:UiID )
+  ACTION: SetRecordDuration ( out:Result, in:Channel, in:RecordDuration )
+  ACTION: SetRegionalVariant ( out:Result, in:AntennaMode, in:Channel, out:LogicalNumber )
+  ACTION: StartCloneView ( out:Result, in:ForcedFlag, out:CloneViewURL )
+  ACTION: StartExtSourceView ( out:Result, in:Source, in:ID, out:ForcedFlag, out:ExtSourceViewURL )
+  ACTION: StartInstantRecording ( out:Result, in:Channel )
+  ACTION: StartSecondTVView ( out:Result, in:AntennaMode, in:ChannelListType, in:SatelliteID, in:Channel, in:ForcedFlag, out:SecondTVURL )
+  ACTION: StopBrowser ( out:Result )
+  ACTION: StopRecord ( out:Result, in:Channel )
+  ACTION: StopView ( out:Result, in:ViewURL )
+=== SCPD /smp_19_ ===
+HTTP/1.1 200 OK bytes: 13331
+  ACTION: ListPresets ( in:InstanceID, out:CurrentPresetNameList )
+  ACTION: SelectPreset ( in:InstanceID, in:PresetName )
+  ACTION: GetMute ( in:InstanceID, in:Channel, out:CurrentMute )
+  ACTION: SetMute ( in:InstanceID, in:Channel, in:DesiredMute )
+  ACTION: GetVolume ( in:InstanceID, in:Channel, out:CurrentVolume )
+  ACTION: SetVolume ( in:InstanceID, in:Channel, in:DesiredVolume )
+  ACTION: GetBrightness ( in:InstanceID, out:CurrentBrightness )
+  ACTION: SetBrightness ( in:InstanceID, in:DesiredBrightness )
+  ACTION: GetContrast ( in:InstanceID, out:CurrentContrast )
+  ACTION: SetContrast ( in:InstanceID, in:DesiredContrast )
+  ACTION: GetSharpness ( in:InstanceID, out:CurrentSharpness )
+  ACTION: SetSharpness ( in:InstanceID, in:DesiredSharpness )
+  ACTION: GetColorTemperature ( in:InstanceID, out:CurrentColorTemperature )
+  ACTION: SetColorTemperature ( in:InstanceID, in:DesiredColorTemperature )
+  ACTION: X_UpdateAudioSelection ( in:InstanceID, in:AudioPID, in:AudioEncoding )
+  ACTION: X_GetAudioSelection ( in:InstanceID, out:AudioPID, out:AudioEncoding )
+  ACTION: X_UpdateVideoSelection ( in:InstanceID, in:VideoPID, in:VideoEncoding )
+  ACTION: X_GetVideoSelection ( in:InstanceID, out:VideoPID, out:VideoEncoding )
+=== SCPD /smp_22_ ===
+HTTP/1.1 200 OK bytes: 6342
+  ACTION: GetCurrentConnectionInfo ( in:ConnectionID, out:RcsID, out:AVTransportID, out:ProtocolInfo, out:PeerConnectionManager, out:PeerConnectionID, out:Direction, out:Status )
+  ACTION: GetProtocolInfo ( out:Source, out:Sink )
+  ACTION: GetCurrentConnectionIDs ( out:ConnectionIDs )
+  ACTION: PrepareForConnection ( in:RemoteProtocolInfo, in:PeerConnectionManager, in:PeerConnectionID, in:Direction, out:ConnectionID, out:AVTransportID, out:RcsID )
+  ACTION: ConnectionComplete ( in:ConnectionID )
+=== SCPD /smp_25_ ===
+HTTP/1.1 200 OK bytes: 19056
+  ACTION: Play ( in:InstanceID, in:Speed )
+  ACTION: Stop ( in:InstanceID )
+  ACTION: Next ( in:InstanceID )
+  ACTION: Previous ( in:InstanceID )
+  ACTION: SetPlayMode ( in:InstanceID, in:NewPlayMode )
+  ACTION: GetMediaInfo ( in:InstanceID, out:NrTracks, out:MediaDuration, out:CurrentURI, out:CurrentURIMetaData, out:NextURI, out:NextURIMetaData, out:PlayMedium, out:RecordMedium, out:WriteStatus )
+  ACTION: GetDeviceCapabilities ( in:InstanceID, out:PlayMedia, out:RecMedia, out:RecQualityModes )
+  ACTION: SetAVTransportURI ( in:InstanceID, in:CurrentURI, in:CurrentURIMetaData )
+  ACTION: GetTransportSettings ( in:InstanceID, out:PlayMode, out:RecQualityMode )
+  ACTION: GetTransportInfo ( in:InstanceID, out:CurrentTransportState, out:CurrentTransportStatus, out:CurrentSpeed )
+  ACTION: Pause ( in:InstanceID )
+  ACTION: Seek ( in:InstanceID, in:Unit, in:Target )
+  ACTION: GetPositionInfo ( in:InstanceID, out:Track, out:TrackDuration, out:TrackMetaData, out:TrackURI, out:RelTime, out:AbsTime, out:RelCount, out:AbsCount )
+  ACTION: GetCurrentTransportActions ( in:InstanceID, out:Actions )
+  ACTION: X_DLNA_GetBytePositionInfo ( in:InstanceID, out:TrackSize, out:RelByte, out:AbsByte )
+  ACTION: X_GetStoppedReason ( in:InstanceID, out:StoppedReason, out:StoppedReasonData )
+Saved: /home/proudrykar/Develop/TV_proshivka/diagnostics/upnp/parsed_summary.txt

@@ -1,0 +1,273 @@
+/* Svyatogor TV OS - Application Runtime demo skin (native 960x540). */
+
+html,
+body {
+    background-color: #060910;
+}
+
+#app {
+    background-color: #060910;
+}
+
+#header {
+    left: 50px;
+    top: 24px;
+    width: 860px;
+    height: 50px;
+    border-bottom: 1px solid #1e2735;
+}
+
+#logo {
+    left: 0;
+    top: 2px;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #ffffff;
+}
+
+#version {
+    right: 0;
+    top: 29px;
+    color: #69758a;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.mock-banner {
+    position: absolute;
+    left: 50px;
+    top: 78px;
+    width: 860px;
+    height: 18px;
+    border: 1px solid #a8692d;
+    background-color: #2a1c0d;
+    color: #ffc27a;
+    font-size: 9px;
+    line-height: 16px;
+    letter-spacing: 1px;
+}
+
+#main {
+    position: absolute;
+    left: 50px;
+    top: 100px;
+    width: 860px;
+}
+
+#runtime-hero {
+    position: relative;
+    width: 860px;
+    height: 52px;
+}
+
+#runtime-eyebrow {
+    color: #6ee7a8;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+#runtime-hero h1 {
+    margin-top: 3px;
+    font-size: 24px;
+    font-weight: normal;
+    color: #ffffff;
+}
+
+#runtime-policy {
+    color: #8490a4;
+    font-size: 9px;
+}
+
+#runtime-list-section {
+    position: absolute;
+    left: 0;
+    top: 58px;
+    width: 860px;
+    height: 150px;
+}
+
+#runtime-state-section {
+    position: absolute;
+    left: 0;
+    top: 214px;
+    width: 860px;
+    height: 102px;
+}
+
+#runtime-events-section {
+    position: absolute;
+    left: 0;
+    top: 322px;
+    width: 860px;
+    height: 128px;
+}
+
+#main h2 {
+    color: #8daedc;
+    font-size: 11px;
+    font-weight: normal;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+}
+
+#main h2 small {
+    margin-left: 8px;
+    color: #7185a6;
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.runtime-app-row {
+    position: relative;
+    height: 32px;
+    margin-bottom: 4px;
+    padding: 4px 8px;
+    border: 1px solid #1e2735;
+    background-color: #0d121c;
+}
+
+.runtime-app-row.focused {
+    background-color: #1b293c;
+    border-color: #8daedc;
+    outline: 2px solid #8daedc;
+    outline-offset: -2px;
+}
+
+.runtime-cell {
+    position: absolute;
+    top: 8px;
+    height: 14px;
+    line-height: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.runtime-name {
+    left: 8px;
+    width: 150px;
+    color: #e8edf5;
+    font-size: 11px;
+}
+
+.runtime-id {
+    left: 166px;
+    width: 260px;
+    color: #7185a6;
+    font-size: 9px;
+}
+
+.runtime-state {
+    left: 434px;
+    width: 140px;
+    font-size: 10px;
+    text-align: right;
+}
+
+.runtime-state.RUNNING,
+.runtime-state.ACTIVE {
+    color: #6ee7a8;
+}
+
+.runtime-state.ERROR {
+    color: #ff8f8f;
+}
+
+.runtime-marker {
+    left: 582px;
+    width: 260px;
+    color: #91a9ce;
+    font-size: 9px;
+    text-align: right;
+}
+
+#runtime-state-grid {
+    width: 860px;
+    height: 44px;
+    overflow: hidden;
+}
+
+#runtime-state-grid div {
+    float: left;
+    width: 205px;
+    margin-right: 10px;
+    padding: 5px 7px;
+    border: 1px solid #1e2735;
+}
+
+#runtime-state-grid span {
+    display: block;
+    color: #7185a6;
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+#runtime-state-grid b {
+    display: block;
+    margin-top: 3px;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: normal;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#runtime-focus-detail {
+    margin-top: 8px;
+    color: #91a9ce;
+    font-size: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#runtime-events {
+    height: 90px;
+    padding: 4px 8px;
+    border: 1px solid #1e2735;
+    background-color: #0d121c;
+    overflow: hidden;
+}
+
+.runtime-event {
+    height: 13px;
+    line-height: 13px;
+    color: #8490a4;
+    font-size: 9px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.runtime-event.error {
+    color: #ff8f8f;
+}
+
+#footer {
+    left: 50px;
+    bottom: 20px;
+    width: 860px;
+}
+
+#footer #status {
+    left: 118px;
+    max-width: 420px;
+    color: #91a9ce;
+    white-space: nowrap;
+}
+
+#footer #runtime-keyhint {
+    right: 0;
+    max-width: 340px;
+    white-space: nowrap;
+}
+
+#remote-focus {
+    position: absolute;
+    left: -50px;
+    top: -50px;
+    width: 1px;
+    height: 1px;
+}

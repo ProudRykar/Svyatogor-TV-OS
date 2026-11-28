@@ -1,0 +1,10 @@
+=== PORT 3697 (connect + passive banner read, 4s) ===
+CONNECT_OK
+=== PORT 55000 (connect + passive banner read, 4s) ===
+CONNECT_OK
+=== PORT 55001 (connect + passive banner read, 4s) ===
+CONNECT_OK
+=== PORT 6000 (connect + passive banner read, 4s) ===
+CONNECT_OK
+=== PORT 7676 (connect + passive banner read, 4s) ===
+CONNECT_OK
