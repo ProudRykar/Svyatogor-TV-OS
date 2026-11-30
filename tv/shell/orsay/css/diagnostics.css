@@ -147,6 +147,47 @@
     margin-top: 2px;
 }
 
+.diag-test-row.selected {
+    background-color: #1b2740;
+    outline: 1px solid #7fa8df;
+}
+
+.diag-test-details {
+    white-space: pre-wrap;
+    max-height: 110px;
+    overflow: hidden;
+}
+
+#diag-widget-manager .diag-table th:first-child,
+#diag-widget-manager .diag-table td:first-child {
+    width: 27%;
+}
+
+#diag-widget-manager .diag-table th:nth-child(2),
+#diag-widget-manager .diag-table td:nth-child(2) {
+    width: 24%;
+}
+
+#diag-widget-manager .diag-table th:nth-child(3),
+#diag-widget-manager .diag-table td:nth-child(3) {
+    width: 49%;
+}
+
+#diag-contentsmgr .diag-table th:first-child,
+#diag-contentsmgr .diag-table td:first-child {
+    width: 27%;
+}
+
+#diag-contentsmgr .diag-table th:nth-child(2),
+#diag-contentsmgr .diag-table td:nth-child(2) {
+    width: 24%;
+}
+
+#diag-contentsmgr .diag-table th:nth-child(3),
+#diag-contentsmgr .diag-table td:nth-child(3) {
+    width: 49%;
+}
+
 /* Explicit widths per table keep headers readable at 960x540. */
 #diag-display .diag-table th:first-child,
 #diag-display .diag-table td:first-child {

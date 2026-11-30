@@ -3,9 +3,9 @@
     <list>
         <widget id="Svyatogor">
             <title>Svyatogor</title>
-            <compression size="130480" type="zip"/>
-            <description>Svyatogor TV OS UI Organization 1.9.5</description>
-            <download>http://192.168.88.254/Widget/Svyatogor_1_10_1_external_browser_Europe_20261128.zip</download>
+            <compression size="509548" type="zip"/>
+            <description>Svyatogor TV OS 1.11.3 · Svyatogor Music Player: single-screen library, real ID3 provider support, explicit METADATA/PLAYER/OBSERVED/UNKNOWN duration sources, elapsed-only progress when total is unknown, A→B library sync and isolated USB file-read diagnostics</description>
+            <download>http://192.168.88.254/Widget/Svyatogor_1_11_3_file_read_diagnostics_Europe_20261130.zip</download>
         </widget>
     </list>
 </rsp>

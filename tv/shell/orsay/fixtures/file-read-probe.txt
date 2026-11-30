@@ -1,0 +1,3 @@
+SVYATOGOR_FILE_READ_PROBE_V1
+local widget resource only
+no USB content

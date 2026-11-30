@@ -20,7 +20,14 @@ Svyatogor.Runtime = Svyatogor.Runtime || {};
         "38": "UP",
         "39": "RIGHT",
         "40": "DOWN",
-        "46": "DELETE"
+        "46": "DELETE",
+        /* PC-only transport keys for the Stage 0 audio probe. */
+        "79": "PAUSE",
+        "80": "PLAY",
+        "83": "STOP",
+        /* PC-only Q/W aliases for documented TV KEY_RW / KEY_FF. */
+        "81": "PREVIOUS",
+        "87": "NEXT"
     };
 
     function InputManager(runtime) {

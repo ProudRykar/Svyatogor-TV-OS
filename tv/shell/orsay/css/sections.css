@@ -1,12 +1,13 @@
-/* Svyatogor TV OS - section hub skin (native 960x540). */
+/* Svyatogor TV OS - user section skin (native 960x540). */
 
 html,
 body {
-    background-color: #060910;
+    background-color: #070b12;
 }
 
 #app {
-    background-color: #060910;
+    background-color: #070b12;
+    background-image: linear-gradient(180deg, #0d1626 0%, #070b12 58%);
 }
 
 #header {
@@ -14,22 +15,29 @@ body {
     top: 24px;
     width: 860px;
     height: 50px;
-    border-bottom: 1px solid #1e2735;
+    border-bottom: 1px solid #243249;
 }
 
 #logo {
     left: 0;
-    top: 2px;
-    font-size: 20px;
+    top: 4px;
+    font-size: 21px;
     font-weight: bold;
-    letter-spacing: 3px;
+    letter-spacing: 2px;
     color: #ffffff;
+}
+
+#logo span {
+    margin-left: 8px;
+    color: #7fd8ff;
+    font-size: 11px;
+    letter-spacing: 2px;
 }
 
 #version {
     right: 0;
-    top: 29px;
-    color: #69758a;
+    top: 32px;
+    color: #60728d;
     font-size: 9px;
     letter-spacing: 1px;
 }
@@ -37,14 +45,14 @@ body {
 .mock-banner {
     position: absolute;
     left: 50px;
-    top: 78px;
+    top: 80px;
     width: 860px;
-    height: 18px;
-    border: 1px solid #a8692d;
-    background-color: #2a1c0d;
+    height: 20px;
+    border: 1px solid #7d5523;
+    background-color: #251a0d;
     color: #ffc27a;
-    font-size: 9px;
-    line-height: 16px;
+    font-size: 10px;
+    line-height: 18px;
     letter-spacing: 1px;
 }
 
@@ -53,91 +61,218 @@ body {
     left: 50px;
     top: 100px;
     width: 860px;
+    height: 380px;
 }
 
 #section-hero {
     position: relative;
     width: 860px;
-    height: 58px;
+    height: 76px;
 }
 
 #section-eyebrow {
-    color: #6ee7a8;
-    font-size: 10px;
+    color: #7fd8ff;
+    font-size: 11px;
     letter-spacing: 3px;
 }
 
 #section-hero h1 {
-    margin-top: 2px;
-    font-size: 24px;
-    font-weight: normal;
+    margin-top: 4px;
     color: #ffffff;
+    font-size: 28px;
+    font-weight: normal;
+    line-height: 34px;
 }
 
 #section-description {
-    margin-top: 2px;
-    color: #8490a4;
-    font-size: 10px;
+    margin-top: 4px;
+    color: #9fb4cf;
+    font-size: 13px;
+    line-height: 18px;
 }
 
 #section-list-section {
     position: absolute;
     left: 0;
-    top: 58px;
+    top: 76px;
+    width: 860px;
+    height: 300px;
+}
+
+#section-tools {
+    position: absolute;
+    left: 0;
+    top: 0;
     width: 860px;
 }
 
-#section-list-section h2 {
-    color: #8daedc;
-    font-size: 10px;
-    font-weight: normal;
-    letter-spacing: 2px;
-    margin-bottom: 6px;
+.system-section #section-tools {
+    left: 250px;
+    width: 610px;
 }
 
-#section-list-section h2 small {
-    margin-left: 8px;
-    color: #7185a6;
-    font-size: 9px;
-    letter-spacing: 1px;
+#system-groups {
+    display: none;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 230px;
+}
+
+.system-section #system-groups {
+    display: block;
+}
+
+.system-group {
+    height: 44px;
+    margin-bottom: 6px;
+    padding: 12px 14px;
+    border: 1px solid #22334b;
+    background-color: #101a29;
+    box-sizing: border-box;
+    color: #c8d9ee;
+    font-size: 15px;
+    line-height: 18px;
+    transition: background-color 120ms, border-color 120ms;
+}
+
+.system-group.focused {
+    border-color: #7fd8ff;
+    background-color: #17283f;
+    color: #ffffff;
+    box-shadow: 0 0 12px rgba(127, 216, 255, 0.25);
 }
 
 .section-tool {
     position: relative;
-    height: 34px;
-    margin-bottom: 3px;
-    padding: 4px 12px;
-    border: 1px solid #1e2735;
-    background-color: #0d121c;
+    height: 64px;
+    margin-bottom: 8px;
+    padding: 11px 16px;
+    border: 1px solid #22334b;
+    background-color: #101a29;
+    box-sizing: border-box;
+    transition: background-color 120ms, border-color 120ms;
 }
 
 .section-tool.focused {
-    background-color: #1b293c;
-    border-color: #8daedc;
-    outline: 2px solid #8daedc;
-    outline-offset: -2px;
+    border-color: #7fd8ff;
+    background-color: #17283f;
+    box-shadow: 0 0 14px rgba(127, 216, 255, 0.28);
+}
+
+.section-tool.unavailable {
+    opacity: 0.62;
 }
 
 .section-tool-name {
     color: #ffffff;
-    font-size: 12px;
-    line-height: 14px;
+    font-size: 18px;
+    line-height: 22px;
+    white-space: nowrap;
 }
 
 .section-tool-description {
-    margin-top: 1px;
-    color: #8490a4;
-    font-size: 9px;
-    line-height: 10px;
+    margin-top: 2px;
+    color: #9fb4cf;
+    font-size: 12px;
+    line-height: 16px;
+    white-space: nowrap;
 }
 
 .section-tool-status {
     position: absolute;
-    right: 12px;
-    top: 6px;
-    color: #6ee7a8;
-    font-size: 9px;
+    right: 16px;
+    top: 21px;
+    color: #7fd8ff;
+    font-size: 11px;
     letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.section-tool.unavailable .section-tool-status {
+    color: #d6a36a;
+}
+
+/* Applications launcher cards: external TV apps are visibly distinct from
+ * internal Svyatogor screens. Only confirmed TV apps offer a launch action. */
+.app-card {
+    height: 78px;
+    margin-bottom: 6px;
+    padding: 8px 16px;
+}
+
+.app-card-type {
+    color: #6fa8c8;
+    font-size: 9px;
+    line-height: 11px;
+    letter-spacing: 1px;
+}
+
+.app-card .section-tool-name {
+    margin-top: 1px;
+    font-size: 17px;
+    line-height: 20px;
+}
+
+.app-card .section-tool-description {
+    margin-top: 0;
+    font-size: 11px;
+    line-height: 14px;
+}
+
+.app-card-launch {
+    margin-top: 1px;
+    color: #7fd8ff;
+    font-size: 10px;
+    line-height: 12px;
+    letter-spacing: 1px;
+}
+
+.app-card.app-internal {
+    border-color: #2c3c56;
+    background-color: #0f1726;
+}
+
+.app-card.app-internal .app-card-type,
+.app-card.app-internal .app-card-launch {
+    color: #9fb4cf;
+}
+
+.app-card.app-launchable {
+    border-color: #2d5c7a;
+}
+
+.app-card.app-launchable.focused {
+    border-color: #7fd8ff;
+}
+
+.app-card.app-unconfirmed,
+.app-card.app-unavailable {
+    border-color: #5b452a;
+    background-color: #1a150f;
+}
+
+.app-card.app-unconfirmed .app-card-launch,
+.app-card.app-unavailable .app-card-launch,
+.app-card.app-unconfirmed .section-tool-status,
+.app-card.app-unavailable .section-tool-status {
+    color: #d6a36a;
+}
+
+#applications-note {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 860px;
+    height: 26px;
+    padding: 5px 10px;
+    border: 1px solid #273449;
+    background-color: #0c1420;
+    box-sizing: border-box;
+    color: #8fa5c0;
+    font-size: 10px;
+    line-height: 14px;
+    letter-spacing: 0.5px;
 }
 
 #footer {
@@ -146,16 +281,26 @@ body {
     width: 860px;
 }
 
+#footer span:nth-child(1) {
+    left: 0;
+    color: #5f728d;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
 #footer #status {
-    left: 118px;
-    max-width: 420px;
-    color: #91a9ce;
+    left: 150px;
+    max-width: 320px;
+    color: #7fd8ff;
+    font-size: 11px;
     white-space: nowrap;
 }
 
 #footer #section-keyhint {
     right: 0;
-    max-width: 340px;
+    max-width: 480px;
+    color: #7f91aa;
+    font-size: 10px;
     white-space: nowrap;
 }
 

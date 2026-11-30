@@ -1,23 +1,35 @@
+/*
+ * Svyatogor TV OS - Home Screen controller.
+ *
+ * ES5 only. The Home Screen is a compact launcher for a television viewer:
+ * one horizontal row of large, clearly named cards and a short description of
+ * the focused card. There are no diagnostic tools and no technical status
+ * values on this screen.
+ *
+ * Runtime owns the only remote-key pipeline: InputManager emits "input:key"
+ * and Main.onRuntimeKey() reacts to that event. Mock Mode translates ordinary
+ * browser keys into the same Runtime input records; it never touches Samsung
+ * APIs. The confirmed Full Browser launch is performed only by a deliberate
+ * ENTER on the Browser card, through ExternalAppsProvider.
+ */
 var Main = {
-    selectedSection: 0,
-    selectedIndex: [0, 0, 0],
-    sections: [],
+    selectedIndex: 0,
+    cards: [],
     widgetAPI: null,
     tvKey: null,
     runtime: null,
     deviceData: null,
     mockMode: false,
     previousDocumentHandler: null,
-    clockTimer: null,
-    currentSourceText: "НЕ ДОСТУПНО"
+    clockTimer: null
 };
 
 /**
  * Initializes the Home Screen, Samsung API modules and Svyatogor Runtime.
  *
- * Runtime owns the only remote-key pipeline: InputManager emits "input:key"
- * and Main.onRuntimeKey() reacts to that event. There is no second DOM key
- * handler and no duplicate Main.keyDown() path.
+ * Runtime is optional: the shell keeps working without it. All TV control is
+ * fail-closed. DeviceData collection is read-only and never substitutes demo
+ * values for real TV data outside Mock Mode.
  */
 Main.onLoad = function () {
     try {
@@ -34,20 +46,24 @@ Main.onLoad = function () {
     }
 
     if (Main.widgetAPI && typeof Main.widgetAPI.sendReadyEvent === "function") {
-        Main.widgetAPI.sendReadyEvent();
+        try {
+            Main.widgetAPI.sendReadyEvent();
+        } catch (error) {
+            /* Local QA has no Application Manager. */
+        }
     }
 
-    // Runtime is optional: the shell keeps working without it.
     if (window.Svyatogor && Svyatogor.Runtime && Svyatogor.Runtime.init) {
         Main.runtime = Svyatogor.Runtime.init({
             appName: "Svyatogor TV OS",
-            appVersion: "1.10.2-system-apps",
+            appVersion: "1.1050",
             notifyWidgetReady: false,
             // On TV InputManager attaches to the hidden anchor. Mock Mode uses
             // document.onkeydown below, so no element handler is attached.
             inputTarget: Main.mockMode ? null : "remote-focus",
             probeSEF: false,
             allowSEFReads: false,
+            allowTVRead: false,
             allowTVControl: false,
             controlMock: Main.mockMode
         });
@@ -60,33 +76,31 @@ Main.onLoad = function () {
         Main.focusRemote();
     };
 
-    Main.buildSections();
+    Main.buildCards();
     Main.renderAll();
-    Main.focusRequestedSection();
+    Main.restoreFocusFromQuery();
     Main.startClock();
 
     if (Main.mockMode) {
         Main.installMockKeys();
-        Main.setStatus("HOME READY · 960x540 · MOCK");
+        Main.setStatus("ПРОВЕРКА ИНТЕРФЕЙСА");
     } else {
         Main.focusRemote();
-        Main.setStatus("HOME READY · 960x540");
+        Main.setStatus("ГЛАВНЫЙ ЭКРАН");
     }
 };
 
 /**
  * Collects real device facts through DeviceData. If the module is absent,
  * every field degrades to an explicit unavailable state; no demo values are
- * ever mixed into real TV mode.
+ * ever mixed into real TV mode. Home uses the result only for a general
+ * readiness indicator, never as a claim that a control API works.
  */
 Main.collectDeviceData = function () {
     var unavailable = function (display, source) {
         return {value: null, display: display, available: false, source: source,
             confidence: "unavailable", freshness: "none", status: display};
     };
-    var labels = ["TV", "SCART", "HDMI 1 / DVI", "HDMI 2", "HDMI 3", "AV", "COMPONENT"];
-    var sources = [];
-    var i;
 
     if (Svyatogor && Svyatogor.Runtime && Svyatogor.Runtime.DeviceData &&
             typeof Svyatogor.Runtime.DeviceData.collect === "function") {
@@ -94,17 +108,14 @@ Main.collectDeviceData = function () {
         return;
     }
 
-    for (i = 0; i < labels.length; i++) {
-        sources.push({label: labels[i], sourceType: labels[i], id: "", connected: false});
-    }
     Main.deviceData = {
         mock: Main.mockMode,
         capturedAt: "none",
         model: unavailable("НЕДОСТУПНО", "DeviceData module unavailable"),
         productCode: unavailable("НЕДОСТУПНО", "DeviceData module unavailable"),
         firmware: unavailable("НЕДОСТУПНО", "DeviceData module unavailable"),
-        currentSource: unavailable("НЕ ДОСТУПНО", "DeviceData module unavailable"),
-        sources: {value: sources, display: "НЕДОСТУПНО", available: false,
+        currentSource: unavailable("НЕ ОПРЕДЕЛЁН", "DeviceData module unavailable"),
+        sources: {value: [], display: "НЕДОСТУПНО",
             source: "DeviceData module unavailable", confidence: "unavailable",
             freshness: "none", status: "НЕДОСТУПНО"},
         apps: unavailable("НЕДОСТУПНО", "DeviceData module unavailable"),
@@ -115,7 +126,7 @@ Main.collectDeviceData = function () {
 
 /**
  * Mock Mode is explicit via ?mock=1 / #mock and is also the safe fallback
- * when Samsung Common API is absent (ordinary Chromium page).
+ * when Samsung Common API is absent (ordinary browser page).
  */
 Main.detectMockMode = function () {
     var search = String(window.location.search || "");
@@ -149,15 +160,15 @@ Main.enableMockChrome = function () {
         banner.style.display = "block";
     }
     if (version) {
-        version.innerHTML = "MOCK MODE · DEMO DATA";
+        version.innerHTML = "ПРОВЕРКА";
     }
     if (hint) {
-        hint.innerHTML = "MOCK ↑↓ РАЗДЕЛ · ←→ ЭЛЕМЕНТ · ENTER/ESC/BACKSPACE";
+        hint.innerHTML = "◀ ▶ ВЫБОР · ENTER ОТКРЫТЬ · RETURN НАЗАД · EXIT ВЫХОД";
     }
 };
 
 /**
- * Translates ordinary Chromium keys into Runtime input:key records.
+ * Translates ordinary browser keys into Runtime input:key records.
  * This is the only key path in Mock Mode; InputManager is not attached to
  * any DOM element there.
  */
@@ -169,8 +180,8 @@ Main.installMockKeys = function () {
         "37": 37,  /* ArrowLeft  -> KEY_LEFT */
         "39": 39,  /* ArrowRight -> KEY_RIGHT */
         "13": 13,  /* Enter      -> KEY_ENTER */
-        "27": 46,  /* Escape     -> KEY_RETURN (generic DELETE) */
-        "8": 8     /* Backspace  -> KEY_EXIT   (generic BACKSPACE) */
+        "27": 46,  /* Escape     -> KEY_RETURN */
+        "8": 8     /* Backspace  -> KEY_EXIT */
     };
 
     Main.previousDocumentHandler = document.onkeydown || null;
@@ -181,12 +192,8 @@ Main.installMockKeys = function () {
         var previous = Main.previousDocumentHandler;
 
         if (!tvCode || !self.runtime || !self.runtime.input) {
-            if (previous) {
-                return previous(eventObject);
-            }
-            return true;
+            return previous ? previous(eventObject) : true;
         }
-
         if (eventObject && typeof eventObject.preventDefault === "function") {
             eventObject.preventDefault();
         } else if (eventObject) {
@@ -224,28 +231,32 @@ Main.normalizeKeyName = function (name) {
 /**
  * Handles remote control key events received from Runtime.
  *
+ * Left/Right move between the large Home cards. Up/Down are accepted as a
+ * forgiving equivalent so focus is never lost on a single-row layout; the
+ * detailed Up/Down item navigation lives inside the sections.
+ *
  * @param {Object} record - input:key record emitted by InputManager.
  */
 Main.onRuntimeKey = function (record) {
     var key = Main.normalizeKeyName(record ? record.name : "");
 
-    if (key === "KEY_UP") {
-        Main.moveSection(-1);
-    } else if (key === "KEY_DOWN") {
-        Main.moveSection(1);
-    } else if (key === "KEY_LEFT") {
-        Main.moveItem(-1);
+    if (key === "KEY_LEFT") {
+        Main.moveSelection(-1);
     } else if (key === "KEY_RIGHT") {
-        Main.moveItem(1);
+        Main.moveSelection(1);
+    } else if (key === "KEY_UP") {
+        Main.moveSelection(-1);
+    } else if (key === "KEY_DOWN") {
+        Main.moveSelection(1);
     } else if (key === "KEY_ENTER") {
         Main.activateSelection();
     } else if (key === "KEY_RETURN") {
-        Main.setStatus("RETURN PRESSED · HOME");
+        Main.setStatus("ВЫ НА ГЛАВНОМ ЭКРАНЕ");
     } else if (key === "KEY_EXIT") {
         Main.requestExit();
     } else if (key === "KEY_GREEN") {
         Main.renderAll();
-        Main.setStatus("HOME REFRESHED");
+        Main.setStatus("ЭКРАН ОБНОВЛЁН");
     }
 };
 
@@ -253,18 +264,18 @@ Main.onRuntimeKey = function (record) {
  * Requests application exit using the existing Widget lifecycle path.
  */
 Main.requestExit = function () {
-    var result = false;
+    var sent = false;
 
     if (Main.widgetAPI && typeof Main.widgetAPI.sendExitEvent === "function") {
         try {
             Main.widgetAPI.sendExitEvent();
-            result = true;
+            sent = true;
         } catch (error) {
-            result = false;
+            sent = false;
         }
     }
-    Main.setStatus(result ? "EXIT REQUESTED" :
-        (Main.mockMode ? "EXIT SIMULATED · NO TV OPERATION" : "EXIT UNAVAILABLE"));
+    Main.setStatus(sent ? "ВЫХОД" :
+        (Main.mockMode ? "ВЫХОД В РЕЖИМЕ ПРОВЕРКИ" : "ВЫХОД НЕДОСТУПЕН"));
 };
 
 /**
@@ -283,20 +294,18 @@ Main.focusRemote = function () {
 };
 
 /**
- * Restores focus to the section card that opened the current page.
+ * Restores focus to the card that opened the current section page.
  */
-Main.focusRequestedSection = function () {
+Main.restoreFocusFromQuery = function () {
     var requested = SvyatogorNavigation.getQuery("section");
-    var section = Main.sections[0];
     var i;
 
-    if (!SvyatogorNavigation.isSection(requested) || !section) {
+    if (!SvyatogorNavigation.isSection(requested)) {
         return;
     }
-    for (i = 0; i < section.items.length; i += 1) {
-        if (section.items[i].sectionId === requested) {
-            Main.selectedSection = 0;
-            Main.selectedIndex[0] = i;
+    for (i = 0; i < Main.cards.length; i += 1) {
+        if (Main.cards[i].sectionId === requested) {
+            Main.selectedIndex = i;
             Main.updateSelection();
             return;
         }
@@ -304,90 +313,55 @@ Main.focusRequestedSection = function () {
 };
 
 /**
- * Moves between the three horizontal sections of the Home Screen.
+ * Moves between the large Home cards.
  *
- * @param {Number} direction - -1 for up, 1 for down.
+ * @param {Number} direction - -1 for previous, 1 for next.
  */
-Main.moveSection = function (direction) {
-    var count = Main.sections.length;
+Main.moveSelection = function (direction) {
+    var count = Main.cards.length;
 
     if (!count) {
         return;
     }
-    Main.selectedSection += direction;
-    if (Main.selectedSection < 0) {
-        Main.selectedSection = count - 1;
+    Main.selectedIndex += direction;
+    while (Main.selectedIndex < 0) {
+        Main.selectedIndex += count;
     }
-    if (Main.selectedSection >= count) {
-        Main.selectedSection = 0;
-    }
-    Main.updateSelection();
-};
-
-/**
- * Moves inside the currently selected horizontal section.
- *
- * @param {Number} direction - -1 for left, 1 for right.
- */
-Main.moveItem = function (direction) {
-    var section = Main.sections[Main.selectedSection];
-    var count;
-
-    if (!section || !section.items.length) {
-        return;
-    }
-    count = section.items.length;
-    Main.selectedIndex[Main.selectedSection] += direction;
-    if (Main.selectedIndex[Main.selectedSection] < 0) {
-        Main.selectedIndex[Main.selectedSection] = count - 1;
-    }
-    if (Main.selectedIndex[Main.selectedSection] >= count) {
-        Main.selectedIndex[Main.selectedSection] = 0;
+    while (Main.selectedIndex >= count) {
+        Main.selectedIndex -= count;
     }
     Main.updateSelection();
 };
 
 /**
- * Returns the currently focused item object.
+ * Returns the currently focused card object.
  */
-Main.getSelectedItem = function () {
-    var section = Main.sections[Main.selectedSection];
-    var index;
-
-    if (!section || !section.items.length) {
+Main.getSelectedCard = function () {
+    if (!Main.cards.length) {
         return null;
     }
-    index = Main.selectedIndex[Main.selectedSection];
-    if (index < 0 || index >= section.items.length) {
-        index = 0;
+    if (Main.selectedIndex < 0 || Main.selectedIndex >= Main.cards.length) {
+        Main.selectedIndex = 0;
     }
-    return section.items[index];
+    return Main.cards[Main.selectedIndex];
 };
 
 /**
- * Updates focus styling and the detail strip below the sections.
+ * Updates focus styling and the short description strip below the cards.
  */
 Main.updateSelection = function () {
-    var i;
-    var j;
-    var section;
-    var item;
-    var selected = Main.getSelectedItem();
+    var selected = Main.getSelectedCard();
     var title = document.getElementById("focus-title");
     var detail = document.getElementById("focus-detail");
+    var i;
 
-    for (i = 0; i < Main.sections.length; i++) {
-        section = Main.sections[i];
-        for (j = 0; j < section.items.length; j++) {
-            item = section.items[j];
-            if (!item.element) {
-                continue;
-            }
-            item.element.className = "home-card" +
-                (item.active ? " active" : "") +
-                (i === Main.selectedSection && j === Main.selectedIndex[i] ?
-                    " focused" : "");
+    for (i = 0; i < Main.cards.length; i += 1) {
+        if (!Main.cards[i].element) {
+            continue;
         }
+        Main.cards[i].element.className = "home-card" +
+            (Main.cards[i].disabled ? " unavailable" : "") +
+            (i === Main.selectedIndex ? " focused" : "");
     }
 
     if (selected) {
@@ -397,354 +371,171 @@ Main.updateSelection = function () {
         if (detail) {
             detail.innerHTML = Main.escape(selected.fullDetail || selected.detail);
         }
-        Main.setStatus("SELECTED: " + selected.label);
     }
 };
 
 /**
- * Activates the focused card. Source switching and app launching remain
- * interface-only until the corresponding control operations are researched.
+ * Activates the focused card. Only confirmed actions are performed: section
+ * navigation and the device-confirmed Full Browser launch. Unavailable cards
+ * stay visibly unavailable and never claim to control the TV.
  */
 Main.activateSelection = function () {
-    var item = Main.getSelectedItem();
-    var suffix = Main.mockMode ? " · MOCK" : "";
+    var card = Main.getSelectedCard();
 
-    if (!item) {
+    if (!card) {
         return;
     }
-    if (item.action === "section") {
-        Main.setStatus("OPENING: " + item.label.toUpperCase());
-        window.location.href = SvyatogorNavigation.sectionUrl(
-            item.sectionId, Main.mockMode);
+    if (card.disabled) {
+        Main.setStatus("ЭТА ВОЗМОЖНОСТЬ ПОКА НЕДОСТУПНА");
         return;
     }
-    if (item.action === "control") {
-        Main.setStatus("OPENING: CONTROL");
-        window.location.href = Main.mockMode ?
-            "control.html?mock=1" : "control.html";
+    if (card.action === "section" && SvyatogorNavigation.isSection(card.sectionId)) {
+        Main.setStatus("ОТКРЫВАЕМ: " + card.label.toUpperCase());
+        window.location.href = SvyatogorNavigation.sectionUrl(card.sectionId, Main.mockMode);
         return;
     }
-    if (item.action === "diagnostics") {
-        Main.setStatus("OPENING: DIAGNOSTICS");
-        window.location.href = "diagnostics.html";
+    if (card.action === "external") {
+        Main.launchBrowser();
         return;
     }
-    if (item.action === "soapRead") {
-        Main.setStatus("OPENING: SOAP READ TEST");
-        window.location.href = Main.mockMode ?
-            "soap-read.html?read=1&mock=1" : "soap-read.html?read=1";
-        return;
-    }
-    if (item.action === "nativeRead") {
-        Main.setStatus("OPENING: NATIVE READ TEST");
-        window.location.href = Main.mockMode ?
-            "native-read.html?read=1&mock=1" : "native-read.html?read=1";
-        return;
-    }
-    if (item.action === "system") {
-        Main.setStatus("OPENING: SYSTEM");
-        window.location.href = Main.mockMode ? "system.html?mock=1" : "system.html";
-        return;
-    }
-    if (item.action === "apps") {
-        Main.setStatus("OPENING: APPS");
-        window.location.href = Main.mockMode ? "apps.html?mock=1" : "apps.html";
-        return;
-    }
-    if (item.action === "runtimeApps") {
-        Main.setStatus("OPENING: APPLICATION RUNTIME");
-        window.location.href = Main.mockMode ?
-            "runtime-apps.html?mock=1" : "runtime-apps.html";
-        return;
-    }
-    if (item.action === "appRuntime") {
-        var launchResult = Main.runtime && Main.runtime.application ?
-            Main.runtime.application.launch(item.appId, {source: "home"}) :
-            {status: "ERROR", error: "Application Runtime unavailable"};
-        Main.setStatus("APP RUNTIME · " + item.label + " · " +
-            launchResult.status + suffix);
-        Main.buildSections();
-        Main.renderAll();
-        return;
-    }
-    if (item.action === "source") {
-        Main.setStatus("SOURCE READ-ONLY · " + item.label +
-            " · ПЕРЕКЛЮЧЕНИЕ НЕ ВЫПОЛНЕНО" + suffix);
-        return;
-    }
-    if (item.action === "app") {
-        Main.setStatus("APP LAUNCH НЕ РЕАЛИЗОВАНО · " + item.label + suffix);
-        return;
-    }
-    Main.setStatus(item.label + " · " + item.detail + suffix);
+    Main.setStatus(card.label.toUpperCase() + " · " + card.detail);
 };
 
 /**
- * Builds all Home Screen sections from confirmed or safely mocked data.
+ * Launches only the device-confirmed Samsung Full Browser scenario. A
+ * CALL_ACCEPTED result is reported as a request, never as verified playback
+ * or a confirmed browser state.
  */
-Main.buildSections = function () {
-    var data = Main.deviceData;
-    var runtimeText = Main.runtime ? Main.runtime.config.appVersion : "UNAVAILABLE";
-    var viewportText = Main.getViewportText();
-
-    Main.currentSourceText = data ? data.currentSource.display : "НЕ ДОСТУПНО";
-
-    function shortSystem(text) {
-        var value = String(text || "");
-        if (value.indexOf("[MOCK]") === 0 || value === "MOCK") {
-            return "MOCK";
-        }
-        if (value === "НЕ ПОДТВЕРЖДЕНО" || value === "НЕДОСТУПНО" ||
-                value === "НЕ ДОСТУПНО") {
-            return "N/A";
-        }
-        return value.replace(" ДОСТУПНО", "");
-    }
-
-    function systemItem(label, value, itemData) {
-        return {
-            label: label,
-            detail: value.display,
-            shortDetail: shortSystem(value.display),
-            fullDetail: value.display + " · " + itemData.confidence + " · " +
-                itemData.freshness + " · " + itemData.source,
-            action: "info"
-        };
-    }
-
-    Main.sections = [
-        {
-            name: "РАЗДЕЛЫ",
-            items: Main.buildSectionItems(runtimeText, viewportText)
-        },
-        {
-            name: "ПРИЛОЖЕНИЯ",
-            items: Main.buildAppItems()
-        }
-    ];
-};
-
-/**
- * Builds the large section cards. Low-level tools stay available inside their
- * section pages and are no longer mixed into the Home Screen.
- */
-Main.buildSectionItems = function (runtimeText, viewportText) {
-    var definitions = [
-        {sectionId: "diagnostics", label: "Диагностика",
-         detail: "READ-ONLY", fullDetail: "Diagnostics · SOAP Read · Native Read · System Diagnostics",
-         action: "section"},
-        {sectionId: "system", label: "Система",
-         detail: "DEVICE INFO", fullDetail: "Model · Product · Firmware · API Registry · " + viewportText,
-         action: "section"},
-        {sectionId: "control", label: "Управление",
-         detail: "LOCAL", fullDetail: "Control laboratory and read-only Sources · " + runtimeText,
-         action: "section"},
-        {sectionId: "applications", label: "Приложения",
-         detail: "RUNTIME", fullDetail: "Apps Manager · Application Runtime · External Apps research",
-         action: "section"},
-        {sectionId: "media", label: "Мультимедиа",
-         detail: "RUNTIME API", fullDetail: "Media Manager API · dedicated screen not implemented",
-         action: "section"}
-    ];
-    return definitions;
-};
-
-/**
- * Builds the source row from the device-confirmed SOAP list. No switching API
- * is called; the reported current source is only highlighted.
- */
-Main.buildSourceItems = function () {
-    var data = Main.deviceData;
-    var sources = data && data.sources && data.sources.value ? data.sources.value : [];
-    var currentValue = data && data.currentSource ? data.currentSource.value : null;
-    var currentType = currentValue && currentValue.type ? currentValue.type : "";
-    var items = [];
-    var i;
-    var source;
-    var current;
-
-    for (i = 0; i < sources.length; i++) {
-        source = sources[i];
-        current = source.sourceType === currentType || source.label === currentType;
-        items.push({
-            label: source.label,
-            shortDetail: "ID " + source.id + " · " + (source.connected ? "YES" : "NO"),
-            detail: source.label + " · ID " + source.id + " · " +
-                (source.connected ? "CONNECTED" : "NOT CONNECTED") + " · " +
-                (current ? "CURRENT" : "READ-ONLY") + " · " + data.sources.source,
-            action: "source",
-            active: current
-        });
-    }
-    return items;
-};
-
-/**
- * Returns only applications that are really detected. There is no confirmed
- * read-only app inventory API for this device, so the TV list stays empty.
- */
-Main.getInstalledApps = function () {
-    if (!Main.mockMode || !Main.deviceData.apps ||
-            !Main.deviceData.apps.value) {
-        return [];
-    }
-    return [
-        {label: "[MOCK] Media Center", detail: "DEMO DATA · НЕ УСТАНОВЛЕНО"},
-        {label: "[MOCK] DLNA Browser", detail: "DEMO DATA · НЕ УСТАНОВЛЕНО"},
-        {label: "[MOCK] Screen Mirroring", detail: "DEMO DATA · НЕ УСТАНОВЛЕНО"}
-    ];
-};
-
-/**
- * Returns internal applications registered in the current Runtime instance.
- * These descriptors are local; no external widget inventory is implied.
- */
-Main.getRuntimeApps = function () {
-    if (!Main.runtime || !Main.runtime.application ||
-            typeof Main.runtime.application.getSnapshot !== "function") {
-        return {apps: [], states: {}};
-    }
-    return Main.runtime.application.getSnapshot();
-};
-
-/**
- * Builds the Applications row, including a calm empty state.
- */
-Main.buildAppItems = function () {
-    /* Mock Mode keeps the old demo list out of this row; the internal runtime
-     * descriptors below are real local registrations, not fabricated TV apps. */
-    var apps = Main.mockMode ? [] : Main.getInstalledApps();
-    var internal = Main.getRuntimeApps();
-    var items = [];
-    var i;
-    var app;
-
-    if (!apps.length) {
-        items.push({
-            label: "Нет доступных приложений",
-            detail: "Нет read-only инвентаря · " + Main.deviceData.apps.status,
-            action: "none",
-            active: false,
-            emptyState: true
-        });
-    }
-    for (i = 0; i < apps.length; i++) {
-        items.push({
-            label: apps[i].label,
-            detail: apps[i].detail,
-            action: "app",
-            active: false
-        });
-    }
-    for (i = 0; i < internal.apps.length; i++) {
-        app = internal.apps[i];
-        items.push({
-            label: app.name,
-            shortDetail: app.id + " · v" + app.version,
-            detail: "INTERNAL · " + app.id + " · " +
-                (internal.states[app.id] || "REGISTERED"),
-            fullDetail: app.description + " · " + app.entry + " · " +
-                (internal.states[app.id] || "REGISTERED"),
-            action: "appRuntime",
-            appId: app.id,
-            active: internal.states[app.id] === "RUNNING"
-        });
-    }
-    return items;
-};
-
-/**
- * Returns the current source with explicit provenance from DeviceData.
- */
-Main.getCurrentSourceText = function () {
-    return Main.deviceData ? Main.deviceData.currentSource.display : "НЕ ДОСТУПНО";
-};
-
-/**
- * Returns the TV model from DeviceData: live webapis.tv.info when detected,
- * otherwise the device-confirmed UPnP snapshot. No SEF call is used.
- */
-Main.getModelText = function () {
-    return Main.deviceData ? Main.deviceData.model.display : "НЕ ПОДТВЕРЖДЕНО";
-};
-
-/**
- * Reports the locally measured viewport. This is not a claim about the
- * physical LCD panel matrix.
- */
-Main.getViewportText = function () {
-    var width = window.innerWidth ||
-        (document.documentElement ? document.documentElement.clientWidth : 0) || 960;
-    var height = window.innerHeight ||
-        (document.documentElement ? document.documentElement.clientHeight : 0) || 540;
-    var text = width + " x " + height;
+Main.launchBrowser = function () {
+    var provider = Svyatogor.Runtime ? Svyatogor.Runtime.ExternalAppsProvider : null;
+    var result;
 
     if (Main.mockMode) {
-        text = "[MOCK] " + text;
+        Main.setStatus("В РЕЖИМЕ ПРОВЕРКИ БРАУЗЕР НЕ ЗАПУСКАЕТСЯ");
+        return;
     }
-    return text;
+    if (!provider || typeof provider.launch !== "function") {
+        Main.setStatus("БРАУЗЕР НЕДОСТУПЕН");
+        return;
+    }
+
+    result = provider.launch("browser-example", {
+        confirmed: true,
+        mockMode: Main.mockMode
+    });
+    Main.lastBrowserLaunch = result;
+
+    if (result.status === "CALL_ACCEPTED") {
+        Main.setStatus("БРАУЗЕР ОТКРЫВАЕТСЯ");
+    } else if (result.status === "ERROR") {
+        Main.setStatus("НЕ УДАЛОСЬ ОТКРЫТЬ БРАУЗЕР");
+    } else {
+        Main.setStatus("БРАУЗЕР НЕДОСТУПЕН");
+    }
 };
 
 /**
- * Summarizes API detection from the shared DeviceData result.
+ * Builds the six large Home cards. Low-level tools are intentionally absent
+ * here: they are gathered in the single System section.
  */
-Main.getApiText = function () {
-    return Main.deviceData ? Main.deviceData.apiStatus.display : "Реестр недоступен";
+Main.buildCards = function () {
+    Main.cards = [
+        {
+            id: "vkmusic",
+            label: "VK Music",
+            icon: "VK",
+            detail: "Stage 0 · звук и ограничения",
+            fullDetail: "Проверка доступности каталога и воспроизведения на Orsay",
+            action: "section",
+            sectionId: "vkmusic"
+        },
+        {
+            id: "usbmusic",
+            label: "Музыка",
+            icon: "MP3",
+            detail: "Файлы с USB",
+            fullDetail: "Папки и композиции с флешки через динамики телевизора",
+            action: "section",
+            sectionId: "usbmusic"
+        },
+        {
+            id: "applications",
+            label: "Приложения",
+            icon: "ПР",
+            detail: "Открыть приложения",
+            fullDetail: "Приложения телевизора и приложения Svyatogor",
+            action: "section",
+            sectionId: "applications"
+        },
+        {
+            id: "media",
+            label: "Медиа",
+            icon: "МД",
+            detail: "Фото и видео",
+            fullDetail: "Просмотр медиа пока не доступен",
+            action: "section",
+            sectionId: "media"
+        },
+        {
+            id: "browser",
+            label: "Браузер",
+            icon: "WWW",
+            detail: "Открыть интернет",
+            fullDetail: "Запуск Samsung Full Browser",
+            action: "external"
+        },
+        {
+            id: "system",
+            label: "Система",
+            icon: "СИС",
+            detail: "Информация и проверки",
+            fullDetail: "Информация о телевизоре и все проверки в одном месте",
+            action: "section",
+            sectionId: "system"
+        }
+    ];
 };
 
 /**
- * Renders the top source indicators and all three card rows.
+ * Renders the top readiness indicator and all Home cards.
  */
 Main.renderAll = function () {
-    var sourceValue = document.getElementById("source-indicator-value");
-    var heroValue = document.getElementById("hero-source-value");
     var version = document.getElementById("version");
-
-    if (sourceValue) {
-        sourceValue.innerHTML = Main.escape(Main.currentSourceText);
-    }
-    if (heroValue) {
-        heroValue.innerHTML = Main.escape(Main.currentSourceText);
-    }
-    if (version && !Main.mockMode) {
-        version.innerHTML = Main.escape(Main.runtime ? Main.runtime.config.appVersion : "RUNTIME");
-    }
-
     var systemStatus = document.getElementById("system-status");
+
     if (systemStatus) {
         systemStatus.innerHTML = Main.escape(
-            "SYS · " + (Main.runtime ? "READY" : "N/A"));
+            Main.mockMode ? "ПРОВЕРКА" :
+                (Main.runtime ? "ТЕЛЕВИЗОР ГОТОВ" : "НЕТ ДАННЫХ"));
+    }
+    if (version && !Main.mockMode) {
+        version.innerHTML = "SVYATOGOR TV OS";
     }
 
-    Main.renderSection("sections-list", Main.sections[0]);
-    Main.renderSection("apps-list", Main.sections[1]);
+    Main.renderSection("sections-list", Main.cards);
     Main.renderClock();
     Main.updateSelection();
 };
 
 /**
- * Renders one horizontal section into its target element.
+ * Renders one card row into its target element.
  */
-Main.renderSection = function (targetId, section) {
+Main.renderSection = function (targetId, cards) {
     var target = document.getElementById(targetId);
-    var html;
+    var html = "";
     var i;
-    var item;
-    var className;
+    var card;
 
-    if (!target || !section) {
+    if (!target) {
         return;
     }
-    html = "";
-    for (i = 0; i < section.items.length; i++) {
-        item = section.items[i];
-        className = "home-card" + (item.active ? " active" : "") +
-            (item.emptyState ? " empty-state" : "");
-        html += "<div class=\"" + className + "\">" +
-                "<div class=\"card-label\">" + Main.escape(item.label) + "</div>" +
-                "<div class=\"card-detail\">" +
-                Main.escape(item.shortDetail || item.detail) + "</div>" +
-                "</div>";
+    for (i = 0; i < cards.length; i += 1) {
+        card = cards[i];
+        html += "<div class=\"home-card" + (card.disabled ? " unavailable" : "") + "\">" +
+            "<div class=\"card-icon\">" + Main.escape(card.icon) + "</div>" +
+            "<div class=\"card-label\">" + Main.escape(card.label) + "</div>" +
+            "<div class=\"card-detail\">" + Main.escape(card.detail) + "</div>" +
+            "</div>";
     }
     if (Main.runtime && typeof Main.runtime.putHTML === "function") {
         Main.runtime.putHTML(target, html);
@@ -753,8 +544,8 @@ Main.renderSection = function (targetId, section) {
     }
 
     // Re-read elements after putHTML() so focus styling can be applied.
-    for (i = 0; i < section.items.length; i++) {
-        section.items[i].element = target.getElementsByClassName("home-card")[i] || null;
+    for (i = 0; i < cards.length; i += 1) {
+        cards[i].element = target.getElementsByClassName("home-card")[i] || null;
     }
 };
 
@@ -811,7 +602,7 @@ Main.escape = function (value) {
 };
 
 /**
- * Updates the system status text in the bottom bar.
+ * Updates the bottom status text. Messages stay in plain viewer language.
  */
 Main.setStatus = function (message) {
     var status = document.getElementById("status");

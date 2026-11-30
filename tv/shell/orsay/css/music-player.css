@@ -1,0 +1,646 @@
+/*
+ * Svyatogor TV OS - Svyatogor Music Player UI.
+ * Target: UE32ES6307 / Samsung Orsay / legacy WebKit / 960x540.
+ *
+ * Fixed root viewport, no page scrolling. Left library column 280px,
+ * right now-playing card 580px. All overflow uses the JavaScript manual row
+ * viewport. Diagnostics stay hidden and never enter the ordinary user UI.
+ */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 960px;
+    height: 540px;
+    overflow: hidden;
+    background: #07111f;
+    color: #eaf3ff;
+    font-family: "Samsung One", "Arial", sans-serif;
+}
+
+.mp-root {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    width: 960px;
+    height: 540px;
+    overflow: hidden;
+    background: #07111f;
+}
+
+.remote-focus {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.mp-header {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    width: 960px;
+    height: 50px;
+    box-sizing: border-box;
+    border-bottom: 1px solid #1b3552;
+    background: #0a1729;
+}
+
+.mp-brand {
+    position: absolute;
+    left: 30px;
+    top: 14px;
+    width: 500px;
+    height: 24px;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #d8ecff;
+}
+
+.mp-usb-indicator {
+    position: absolute;
+    right: 30px;
+    top: 17px;
+    width: 180px;
+    height: 20px;
+    text-align: right;
+    font-size: 14px;
+    color: #5dd6b4;
+}
+
+.mp-mock-banner {
+    display: none;
+    position: absolute;
+    right: 30px;
+    top: 54px;
+    z-index: 20;
+    padding: 3px 8px;
+    background: #243a57;
+    color: #9fd8ff;
+    font-size: 11px;
+}
+
+.mp-main {
+    position: absolute;
+    left: 0px;
+    top: 50px;
+    width: 960px;
+    height: 430px;
+}
+
+.mp-library {
+    position: absolute;
+    left: 30px;
+    top: 0px;
+    width: 280px;
+    height: 430px;
+    overflow: hidden;
+    border-right: 1px solid #1b3552;
+}
+
+.mp-library-title {
+    position: absolute;
+    left: 0px;
+    top: 4px;
+    width: 270px;
+    height: 24px;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #7fb6e8;
+}
+
+.mp-library-location {
+    position: absolute;
+    left: 0px;
+    top: 31px;
+    width: 270px;
+    height: 24px;
+    font-size: 14px;
+    color: #cfe3f7;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mp-cover {
+    position: absolute;
+    left: 215px;
+    top: 8px;
+    width: 150px;
+    height: 150px;
+    border-radius: 4px;
+    background: #0d1f35;
+    overflow: hidden;
+}
+
+.mp-cover-image {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    width: 150px;
+    height: 150px;
+}
+
+.mp-vinyl {
+    position: absolute;
+    left: 9px;
+    top: 9px;
+    width: 132px;
+    height: 132px;
+    border-radius: 66px;
+    background: #050608;
+}
+
+.mp-vinyl-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid #20242b;
+}
+
+.mp-vinyl-ring-outer {
+    left: 10px;
+    top: 10px;
+    width: 110px;
+    height: 110px;
+}
+
+.mp-vinyl-ring-mid {
+    left: 28px;
+    top: 28px;
+    width: 74px;
+    height: 74px;
+    border-color: #2c313a;
+}
+
+.mp-vinyl-label {
+    position: absolute;
+    left: 47px;
+    top: 47px;
+    width: 38px;
+    height: 38px;
+    line-height: 38px;
+    border-radius: 19px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: bold;
+    color: #d9f3ff;
+    background: #17659a;
+}
+
+.mp-vinyl-hole {
+    position: absolute;
+    left: 61px;
+    top: 61px;
+    width: 10px;
+    height: 10px;
+    border-radius: 5px;
+    background: #07111f;
+}
+
+.mp-fact-label {
+    position: absolute;
+    left: 0px;
+    top: 5px;
+    width: 100%;
+    height: 14px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #557da1;
+}
+
+.mp-fact-value {
+    position: absolute;
+    left: 0px;
+    top: 21px;
+    width: 100%;
+    height: 20px;
+    line-height: 20px;
+    font-size: 14px;
+    color: #c7dcf0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mp-progress {
+    position: absolute;
+    left: 20px;
+    top: 308px;
+    width: 540px;
+    height: 28px;
+}
+
+.mp-time {
+    position: absolute;
+    top: 5px;
+    width: 52px;
+    height: 20px;
+    line-height: 20px;
+    font-size: 13px;
+    color: #88a9c8;
+}
+
+.mp-time-elapsed {
+    left: 0px;
+    text-align: left;
+}
+
+.mp-time-duration {
+    right: 0px;
+    text-align: right;
+}
+
+.mp-progress-track {
+    position: absolute;
+    left: 60px;
+    top: 12px;
+    width: 420px;
+    height: 6px;
+    background: #1a3b5a;
+    border-radius: 3px;
+}
+
+.mp-progress-fill {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    width: 0%;
+    height: 6px;
+    background: #39a6e8;
+    border-radius: 3px;
+}
+
+.mp-progress-knob {
+    position: absolute;
+    left: 0%;
+    top: -3px;
+    width: 12px;
+    height: 12px;
+    margin-left: -6px;
+    border-radius: 6px;
+    background: #7ed4ff;
+}
+
+/* No trustworthy total: the strip is deliberately inactive. Only the numeric
+   elapsed readout moves, so it cannot be mistaken for track position. */
+.mp-progress-elapsed-only .mp-progress-track {
+    background: #17324a;
+}
+
+.mp-progress-elapsed-only .mp-progress-fill {
+    background: #17324a;
+}
+
+.mp-duration-source {
+    position: absolute;
+    left: 60px;
+    top: 22px;
+    width: 420px;
+    height: 12px;
+    line-height: 12px;
+    font-size: 10px;
+    color: #5c82a7;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mp-library-viewport {
+    position: absolute;
+    left: 0px;
+    top: 62px;
+    width: 270px;
+    height: 338px;
+    overflow: hidden;
+}
+
+.mp-library-rows {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    width: 270px;
+}
+
+.mp-row {
+    position: relative;
+    width: 270px;
+    height: 37px;
+    line-height: 37px;
+    box-sizing: border-box;
+    border-bottom: 1px solid #12263c;
+    font-size: 15px;
+    color: #c4d8ed;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mp-row-icon {
+    position: absolute;
+    left: 8px;
+    top: 0px;
+    width: 22px;
+    height: 37px;
+    font-size: 15px;
+    color: #4a90c8;
+}
+
+.mp-row-label {
+    position: absolute;
+    left: 34px;
+    top: 0px;
+    width: 228px;
+    height: 37px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.mp-row-folder {
+    color: #d5e8fb;
+    font-weight: bold;
+}
+
+.mp-row-file {
+    color: #b9d1e8;
+}
+
+.mp-row-unverified {
+    color: #9cb3c9;
+}
+
+.mp-row.focus {
+    background: #143b63;
+    color: #ffffff;
+    border-left: 4px solid #4fc3f7;
+}
+
+.mp-row.focus .mp-row-label {
+    left: 30px;
+    width: 232px;
+}
+
+.mp-row-current {
+    box-shadow: inset 0 0 0 1px #205d88;
+    color: #e8f6ff;
+}
+
+.mp-row-playing {
+    position: absolute;
+    right: 8px;
+    top: 0px;
+    width: 18px;
+    height: 37px;
+    line-height: 37px;
+    text-align: right;
+    font-size: 11px;
+    color: #5dd6b4;
+}
+
+.mp-row-current .mp-row-label {
+    width: 208px;
+}
+
+.mp-empty {
+    position: absolute;
+    left: 0px;
+    top: 206px;
+    width: 270px;
+    height: 60px;
+    line-height: 24px;
+    text-align: center;
+    font-size: 15px;
+    color: #8fa9c2;
+}
+
+.mp-scroll-note {
+    position: absolute;
+    left: 0px;
+    top: 406px;
+    width: 270px;
+    height: 20px;
+    text-align: right;
+    font-size: 12px;
+    color: #587da2;
+}
+
+.mp-now {
+    position: absolute;
+    left: 350px;
+    top: 0px;
+    width: 580px;
+    height: 430px;
+    overflow: hidden;
+}
+
+.mp-track-block {
+    position: absolute;
+    left: 20px;
+    top: 168px;
+    width: 540px;
+    height: 80px;
+    overflow: hidden;
+}
+
+.mp-track-line {
+    position: relative;
+    width: 540px;
+    height: 32px;
+}
+
+.mp-track-title {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    width: 452px;
+    height: 32px;
+    line-height: 32px;
+    font-size: 22px;
+    font-weight: bold;
+    color: #f2f8ff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mp-title-source {
+    position: absolute;
+    right: 0px;
+    top: 8px;
+    width: 80px;
+    height: 16px;
+    line-height: 16px;
+    font-size: 10px;
+    text-align: right;
+    color: #5b83a9;
+}
+
+.mp-track-artist {
+    position: absolute;
+    left: 0px;
+    top: 34px;
+    width: 540px;
+    height: 24px;
+    line-height: 24px;
+    font-size: 16px;
+    color: #9fc3e5;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mp-track-album {
+    position: absolute;
+    left: 0px;
+    top: 58px;
+    width: 540px;
+    height: 20px;
+    line-height: 20px;
+    font-size: 14px;
+    color: #789ab9;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mp-facts {
+    position: absolute;
+    left: 20px;
+    top: 252px;
+    width: 540px;
+    height: 46px;
+    border-top: 1px solid #18314b;
+    border-bottom: 1px solid #18314b;
+}
+
+.mp-fact {
+    position: absolute;
+    top: 0px;
+    height: 46px;
+    overflow: hidden;
+}
+
+.mp-fact-genre {
+    left: 0px;
+    width: 140px;
+}
+
+.mp-fact-extra {
+    left: 150px;
+    width: 180px;
+}
+
+.mp-fact-tags {
+    left: 340px;
+    width: 200px;
+}
+
+.mp-fact-extra .mp-fact-label,
+.mp-fact-tags .mp-fact-label {
+    font-size: 9px;
+    letter-spacing: 0px;
+}
+
+.mp-fact-extra .mp-fact-value,
+.mp-fact-tags .mp-fact-value {
+    font-size: 12px;
+}
+
+.mp-controls {
+    position: absolute;
+    left: 94px;
+    top: 346px;
+    width: 392px;
+    height: 74px;
+}
+
+.mp-control {
+    position: absolute;
+    top: 0px;
+    width: 106px;
+    height: 66px;
+    line-height: 66px;
+    text-align: center;
+    border: 1px solid #244a6e;
+    background: #102538;
+    color: #9fc6e8;
+}
+
+.mp-control-prev {
+    left: 0px;
+}
+
+.mp-control-play {
+    left: 143px;
+    width: 106px;
+}
+
+.mp-control-next {
+    right: 0px;
+}
+
+.mp-control-main {
+    border-color: #3e8fc6;
+    background: #174269;
+    color: #ffffff;
+}
+
+.mp-control.focus {
+    border-color: #6fd0ff;
+    background: #1c5684;
+    color: #ffffff;
+}
+
+.mp-control-icon {
+    font-size: 24px;
+    letter-spacing: -2px;
+}
+
+.mp-message-bar {
+    position: absolute;
+    left: 30px;
+    top: 480px;
+    width: 900px;
+    height: 26px;
+    line-height: 26px;
+    font-size: 14px;
+    color: #87a9c8;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.mp-footer {
+    position: absolute;
+    left: 0px;
+    top: 508px;
+    width: 960px;
+    height: 32px;
+    box-sizing: border-box;
+    border-top: 1px solid #1b3552;
+    background: #081525;
+    line-height: 31px;
+    font-size: 12px;
+    color: #6289ad;
+}
+
+.mp-footer span {
+    display: inline-block;
+    padding: 0 18px;
+}
+
+.mp-diagnostics {
+    display: none;
+}
+
+.mp-native-object {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    width: 0px;
+    height: 0px;
+    overflow: hidden;
+}

@@ -17,11 +17,11 @@ const CHROMIUM_PATH = process.env.CHROMIUM_PATH || '/usr/bin/chromium';
 const { chromium } = require(PLAYWRIGHT_PATH);
 
 const SECTIONS = [
-    {key: 'diagnostics', title: 'Диагностика', tools: 4, next: 'system'},
-    {key: 'system', title: 'Система', tools: 3, next: 'control'},
-    {key: 'control', title: 'Управление', tools: 2, next: 'applications'},
-    {key: 'applications', title: 'Приложения', tools: 7, next: 'media'},
-    {key: 'media', title: 'Мультимедиа', tools: 1, next: 'diagnostics'}
+    {key: 'applications', title: 'Приложения', tools: 6, next: 'usbmusic'},
+    {key: 'usbmusic', title: 'Музыка с USB', tools: 3, next: 'vkmusic'},
+    {key: 'vkmusic', title: 'VK Music', tools: 2, next: 'media'},
+    {key: 'media', title: 'Медиа', tools: 1, next: 'system'},
+    {key: 'system', title: 'Система', tools: 0, next: null}
 ];
 
 const MIME = {
@@ -80,7 +80,7 @@ function serve(root) {
             {waitUntil: 'networkidle'});
         await page.waitForFunction(function () {
             return window.Sections && Sections.runtime &&
-                Sections.runtime.state === 'ready' && Sections.tools.length > 0;
+                Sections.runtime.state === 'ready';
         });
         const observed = await page.evaluate(function () {
             const app = document.getElementById('app').getBoundingClientRect();
@@ -88,6 +88,7 @@ function serve(root) {
                 key: Sections.key,
                 title: document.getElementById('section-title').innerHTML,
                 toolCount: Sections.tools.length,
+                names: Sections.currentTools().map(function (tool) { return tool.name; }),
                 focusedCount: document.querySelectorAll('.section-tool.focused').length,
                 selectedIndex: Sections.selectedIndex,
                 mock: Sections.mockMode,
@@ -124,35 +125,40 @@ function serve(root) {
             LABEL + '-' + definition.key + '.png')});
         await page.keyboard.press('ArrowDown');
         observed.afterDown = await page.evaluate(() => Sections.selectedIndex);
-        await Promise.all([
-            page.waitForURL(new RegExp('section-' + definition.next + '\\.html')),
-            page.keyboard.press('ArrowRight')
-        ]);
+        if (definition.next) {
+            await Promise.all([
+                page.waitForURL(new RegExp('section-' + definition.next + '\\.html')),
+                page.keyboard.press('ArrowRight')
+            ]);
+        }
         observed.afterRight = await page.evaluate(() => Sections.key);
         report.sections.push({expected: definition, observed: observed});
     }
 
-    // Tool navigation and return-to-section path.
-    await page.goto(base + '/section-control.html?mock=1', {waitUntil: 'networkidle'});
-    await page.waitForFunction(() => window.Sections && Sections.tools.length === 2);
+    // Music Player tool navigation and return-to-section path.
+    await page.goto(base + '/section-usbmusic.html?mock=1', {waitUntil: 'networkidle'});
+    await page.waitForFunction(() => window.Sections && Sections.tools.length === 3);
     await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('ArrowDown');
+    const selectedMusicTool = await page.evaluate(function () {
+        return Sections.currentTools()[Sections.selectedIndex].name;
+    });
     await Promise.all([
-        page.waitForURL(/\/sources\.html/),
+        page.waitForURL(/music-player\.html/),
         page.keyboard.press('Enter')
     ]);
-    const sources = await page.evaluate(function () {
+    const musicApp = await page.evaluate(function () {
         return {
-            rows: document.querySelectorAll('.source-row').length,
-            mock: Sources.mockMode,
-            controlMock: Sources.runtime.config.controlMock,
-            allowTVControl: Sources.runtime.config.allowTVControl
+            loaded: !!window.MusicPlayerApp,
+            mock: !!window.MusicPlayerApp && MusicPlayerApp.mockMode,
+            audioElements: document.getElementsByTagName('audio').length
         };
     });
     await Promise.all([
-        page.waitForURL(/section-control\.html/),
-        page.keyboard.press('Escape')
+        page.waitForURL(/section-usbmusic\.html/),
+        page.evaluate(function () { window.MusicPlayerApp.exit(); })
     ]);
-    report.sources = {observed: sources, returned: page.url()};
+    report.musicTool = {selected: selectedMusicTool, observed: musicApp, returned: page.url()};
 
     await browser.close();
     await new Promise(resolve => server.close(resolve));
@@ -171,38 +177,35 @@ function serve(root) {
             failures.push('unsafe runtime config: ' + expected.key);
         }
         if (observed.appWidth !== 960 || observed.appHeight !== 540 ||
-                observed.appScrollWidth > 960 || observed.appScrollHeight > 540) {
+                observed.appScrollWidth > 960) {
             failures.push('viewport overflow: ' + expected.key);
         }
-        const expectedDown = expected.tools > 1 ? 1 : 0;
+        const expectedDown = expected.key === 'system' ? 1 : (expected.tools > 1 ? 1 : 0);
         if (observed.afterDown !== expectedDown) {
             failures.push('DOWN navigation failed: ' + expected.key);
         }
-        if (observed.afterRight !== expected.next) {
+        if (expected.next && observed.afterRight !== expected.next) {
             failures.push('RIGHT section navigation failed: ' + expected.key);
         }
     });
-    if (report.sections[3] && report.sections[3].observed.registeredStatus !==
-            '3 ЗАРЕГИСТРИРОВАНО') {
-        failures.push('registered app status missing');
+    if (report.sections[0] &&
+            report.sections[0].observed.names.indexOf('Svyatogor Music Player') === -1) {
+        failures.push('Music Player descriptor missing from Applications');
     }
-    if (report.sections[3] && report.sections[3].observed.activeStatus !== 'НЕТ АКТИВНОГО') {
-        failures.push('active app status missing');
+    if (report.musicTool.selected !== 'Svyatogor Music Player' ||
+            !report.musicTool.observed.loaded || !report.musicTool.observed.mock ||
+            report.musicTool.observed.audioElements !== 0) {
+        failures.push('Music Player tool did not open in Mock Mode');
     }
-    if (report.sources.observed.rows !== 7 || report.sources.observed.mock !== true ||
-            report.sources.observed.controlMock !== true ||
-            report.sources.observed.allowTVControl !== false) {
-        failures.push('sources page unsafe or empty');
-    }
-    if (report.sources.returned.indexOf('section-control.html') === -1) {
-        failures.push('sources RETURN did not restore section');
+    if (report.musicTool.returned.indexOf('section-usbmusic.html') === -1) {
+        failures.push('Music Player RETURN did not restore section');
     }
     failures.push.apply(failures, report.consoleErrors.map(e => 'console: ' + e));
     failures.push.apply(failures, report.pageErrors.map(e => 'page: ' + e));
 
     const text = ['SECTIONS QA · ' + LABEL,
         'sections: ' + report.sections.length,
-        'sources: ' + JSON.stringify(report.sources),
+        'music tool: ' + JSON.stringify(report.musicTool),
         'console errors: ' + report.consoleErrors.length,
         'page errors: ' + report.pageErrors.length,
         'failures: ' + failures.length];

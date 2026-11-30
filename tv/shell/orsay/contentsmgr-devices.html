@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+
+    <title>Svyatogor TV OS - ContentsMgr Device Enumeration</title>
+
+    <!-- Samsung Orsay Common API (missing scripts are ignored gracefully) -->
+    <script type="text/javascript" src="$MANAGER_WIDGET/Common/API/Widget.js"></script>
+    <script type="text/javascript" src="$MANAGER_WIDGET/Common/API/TVKeyValue.js"></script>
+    <script type="text/javascript" src="$MANAGER_WIDGET/Common/API/Plugin.js"></script>
+
+    <!-- Svyatogor Runtime -->
+    <script type="text/javascript" src="js/runtime/api-registry.js"></script>
+    <script type="text/javascript" src="js/runtime/input-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/tv-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/system-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/media-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/control-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/apps-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/application-registry.js"></script>
+    <script type="text/javascript" src="js/runtime/application-runtime.js"></script>
+    <script type="text/javascript" src="js/navigation.js"></script>
+    <script type="text/javascript" src="js/runtime/runtime.js"></script>
+    <script type="text/javascript" src="js/runtime/contentsmgr-probe.js"></script>
+    <script type="text/javascript" src="js/runtime/contentsmgr-device-enum.js"></script>
+    <script type="text/javascript" src="js/runtime/contentsmgr-devices.js"></script>
+
+    <link rel="stylesheet" type="text/css" href="css/main.css">
+    <link rel="stylesheet" type="text/css" href="css/diagnostics.css">
+    <link rel="stylesheet" type="text/css" href="css/contentsmgr-devices.css">
+</head>
+
+<body onload="ContentsMgrDevices.onLoad();">
+
+    <div id="app">
+
+        <header id="header">
+            <div id="logo">SVYATOGOR · CONTENTSMGR DEVICES</div>
+            <div id="version">READ-ONLY ENUMERATION</div>
+        </header>
+
+        <!-- Same fixed viewport/layout as diagnostics.html: only this element scrolls. -->
+        <div id="diag-scroll">
+            <div id="diag-content">
+
+                <div id="mock-banner" class="mock-banner" style="display:none;">
+                    MOCK MODE · TEST DATA ONLY · NO SAMSUNG API / SEF / TV OPERATIONS
+                </div>
+
+                <section id="cmde-status-section" class="diag-section">
+                    <h2>ENUMERATION STATUS</h2>
+                    <div id="diagnostics-summary">
+                        <div class="diag-card">
+                            <div class="diag-label">RUNTIME STATE</div>
+                            <div class="diag-value" id="cmde-runtime-state">INITIALIZING</div>
+                        </div>
+                        <div class="diag-card">
+                            <div class="diag-label">DEVICE COUNT</div>
+                            <div class="diag-value" id="cmde-device-count">-</div>
+                        </div>
+                        <div class="diag-card">
+                            <div class="diag-label">LAST REMOTE KEY</div>
+                            <div class="diag-value" id="cmde-last-key">NONE</div>
+                        </div>
+                        <div class="diag-card">
+                            <div class="diag-label">HALTED</div>
+                            <div class="diag-value" id="cmde-halted">NO</div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="cmde-stages-section" class="diag-section">
+                    <h2>READ-ONLY SEF STAGES</h2>
+                    <div class="diag-panel-warning">
+                        НИ ОДНА КОМАНДА НЕ ВЫПОЛНЯЕТСЯ ПРИ ОТКРЫТИИ СТРАНИЦЫ.
+                        LEFT/RIGHT — выбор стадии, ENTER — запуск только выбранной стадии.
+                        Mock Mode не вызывает TV API и не сообщает о реальных устройствах.
+                    </div>
+                    <div class="diag-note">
+                        Device indices come only from GetDeviceListNum. Partition indices come
+                        only from GetPartitionNum. GetMountPath is called only after confirmed
+                        device keys and partition keys exist. No write, playback, delete, copy,
+                        move or unknown command is used.
+                    </div>
+                    <div id="cmde-stages"></div>
+                </section>
+
+                <section id="cmde-devices-section" class="diag-section">
+                    <h2>DEVICES</h2>
+                    <div id="cmde-devices"></div>
+                </section>
+
+                <section id="cmde-partitions-section" class="diag-section">
+                    <h2>PARTITIONS</h2>
+                    <div id="cmde-partitions"></div>
+                </section>
+
+                <section id="cmde-log-section" class="diag-section">
+                    <h2>DIAGNOSTIC LOG</h2>
+                    <div id="cmde-log"></div>
+                </section>
+
+            </div>
+        </div>
+
+        <footer id="footer">
+            <span>SVYATOGOR PROJECT</span>
+            <span id="status">CONTENTSMGR ENUMERATION READY</span>
+            <span id="cmde-keyhint">LEFT/RIGHT · SELECT STAGE &nbsp; ENTER · RUN &nbsp; UP/DOWN · 1 LINE &nbsp; PAGE UP/DOWN · MULTI-LINE &nbsp; RETURN · BACK</span>
+        </footer>
+
+        <a href="javascript:void(0);" id="remote-focus"></a>
+
+    </div>
+
+    <!--
+      Stage 0 owns the SEF creation/Open path. This screen only includes the
+      same hidden container id so ContentsMgrProbe can reuse that mechanism.
+      No SEF object or plugin container is created here at page load.
+    -->
+    <div id="diag-contentsmgr-sef-container"
+         style="width:0px;height:0px;overflow:hidden;"></div>
+
+</body>
+</html>

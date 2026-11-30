@@ -84,7 +84,7 @@ function stub(withMethod) {
         await page.goto(base + '/section-applications.html' + query, {waitUntil: 'networkidle'});
         await page.waitForFunction(function () {
             return window.Sections && Sections.runtime &&
-                Sections.runtime.state === 'ready' && Sections.tools.length === 7;
+                Sections.runtime.state === 'ready' && Sections.tools.length === 3;
         });
         return {context, page};
     }
@@ -98,10 +98,20 @@ function stub(withMethod) {
             mock: Sections.mockMode,
             tools: Sections.tools.length,
             first: {
+                id: Sections.tools[0].id,
                 name: Sections.tools[0].name,
                 description: Sections.tools[0].description,
-                externalId: Sections.tools[0].externalId
+                externalId: Sections.tools[0].externalId,
+                appId: Sections.tools[0].appId,
+                launchable: Sections.tools[0].launchable,
+                confirmedOnDevice: Sections.tools[0].confirmedOnDevice,
+                launchMethod: Sections.tools[0].launchMethod,
+                status: Sections.tools[0].status,
+                source: Sections.tools[0].source
             },
+            firstCardClass: document.querySelector('.app-card').className,
+            focusCount: document.querySelectorAll('.app-card.focused').length,
+            launchHint: document.querySelector('.app-card-launch').innerHTML,
             firstStatus: document.querySelectorAll('.section-tool-status')[0].innerHTML,
             runCount: window.__runCount,
             appScrollWidth: app.scrollWidth,
@@ -109,6 +119,21 @@ function stub(withMethod) {
         };
     });
     await session.page.screenshot({path: path.join(ARTIFACTS, LABEL + '-launch.png')});
+    await session.page.keyboard.press('ArrowDown');
+    report.arrowDown = await session.page.evaluate(function () {
+        return {
+            selectedIndex: Sections.selectedIndex,
+            focusedCount: document.querySelectorAll('.app-card.focused').length,
+            launchHint: document.querySelectorAll('.app-card-launch')[1].innerHTML
+        };
+    });
+    await session.page.keyboard.press('ArrowUp');
+    report.arrowUp = await session.page.evaluate(function () {
+        return {
+            selectedIndex: Sections.selectedIndex,
+            focusedCount: document.querySelectorAll('.app-card.focused').length
+        };
+    });
     await session.page.evaluate(function () { Sections.runtime.input.handleKey(13, null); });
     report.launch = await session.page.evaluate(function () {
         return {
@@ -126,9 +151,9 @@ function stub(withMethod) {
     report.return = await session.page.evaluate(function () {
         return {
             url: window.location.href,
-            section: Main.selectedSection,
-            item: Main.selectedIndex[0],
-            label: Main.sections[0].items[Main.selectedIndex[0]].label
+            section: SvyatogorNavigation.getQuery('section'),
+            selectedIndex: Main.selectedIndex,
+            label: Main.cards[Main.selectedIndex] ? Main.cards[Main.selectedIndex].label : ''
         };
     });
     await session.context.close();
@@ -170,15 +195,30 @@ function stub(withMethod) {
     await new Promise(resolve => server.close(resolve));
 
     const failures = [];
-    if (report.before.mock || report.before.tools !== 7 ||
+    const requiredFields = ['id', 'name', 'description', 'appId', 'launchable',
+        'confirmedOnDevice', 'launchMethod', 'status', 'source'];
+    if (report.before.mock || report.before.tools !== 3 ||
             report.before.first.externalId !== 'browser-example' ||
             report.before.first.name !== 'Samsung Full Browser' ||
-            report.before.firstStatus !== 'READY' || report.before.runCount !== 0 ||
+            report.before.first.appId !== '29_fullbrowser' ||
+            report.before.first.launchable !== true ||
+            report.before.first.confirmedOnDevice !== true ||
+            !requiredFields.every(field =>
+                Object.prototype.hasOwnProperty.call(report.before.first, field)) ||
+            report.before.firstStatus !== 'ДОСТУПНО · ENTER' ||
+            report.before.launchHint !== 'ENTER · ЗАПУСК' ||
+            report.before.focusCount !== 1 ||
+            report.before.firstCardClass.indexOf('app-launchable') === -1 ||
+            report.before.runCount !== 0 ||
             report.before.appScrollWidth > 960 || report.before.appScrollHeight > 540) {
         failures.push('Applications card was not prepared correctly');
     }
+    if (report.arrowDown.selectedIndex !== 1 || report.arrowDown.focusedCount !== 1 ||
+            report.arrowUp.selectedIndex !== 0 || report.arrowUp.focusedCount !== 1) {
+        failures.push('arrow focus did not move between application cards');
+    }
     if (report.launch.url.indexOf('section-applications.html') === -1 ||
-            report.launch.status.indexOf('LAUNCH REQUESTED') === -1 ||
+            report.launch.status.indexOf('ЗАПУСК ЗАПРОШЕН') === -1 ||
             report.launch.runCount !== 1 ||
             report.launch.launchArgs.length !== 1 ||
             report.launch.launchArgs[0][0] !== '29_fullbrowser' ||
@@ -187,17 +227,18 @@ function stub(withMethod) {
         failures.push('single ENTER did not launch the stub browser correctly');
     }
     if (report.return.url.indexOf('index.html') === -1 ||
-            report.return.section !== 0 || report.return.item !== 3 ||
+            report.return.section !== 'applications' ||
+            report.return.selectedIndex !== 1 ||
             report.return.label !== 'Приложения') {
         failures.push('RETURN did not restore Home focus');
     }
-    if (!report.mock.mock || report.mock.firstStatus !== 'MOCK · NO CALL' ||
-            report.mock.status.indexOf('BLOCKED') === -1 ||
+    if (!report.mock.mock || report.mock.firstStatus !== 'ПРОВЕРКА · ЗАПУСК ЗАБЛОКИРОВАН' ||
+            report.mock.status.indexOf('В РЕЖИМЕ ПРОВЕРКИ') === -1 ||
             (report.mock.callCount !== null && report.mock.callCount !== 0)) {
         failures.push('Mock Mode launch was not blocked');
     }
-    if (report.missingMethod.firstStatus !== 'METHOD UNAVAILABLE' ||
-            report.missingMethod.afterEnter.status.indexOf('METHOD_ABSENT') === -1 ||
+    if (report.missingMethod.firstStatus !== 'НЕДОСТУПНО · МЕТОДА НЕТ' ||
+            report.missingMethod.afterEnter.status.indexOf('МЕТОД ЗАПУСКА НЕДОСТУПЕН') === -1 ||
             report.missingMethod.afterEnter.runCount !== 0) {
         failures.push('missing method was not handled honestly');
     }
@@ -206,6 +247,8 @@ function stub(withMethod) {
 
     const text = ['EXTERNAL LAUNCH QA · ' + LABEL,
         'before: ' + JSON.stringify(report.before),
+        'arrowDown: ' + JSON.stringify(report.arrowDown),
+        'arrowUp: ' + JSON.stringify(report.arrowUp),
         'launch: ' + JSON.stringify(report.launch),
         'return: ' + JSON.stringify(report.return),
         'mock: ' + JSON.stringify(report.mock),

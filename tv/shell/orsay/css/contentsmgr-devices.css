@@ -1,0 +1,62 @@
+/*
+ * Svyatogor TV OS - ContentsMgr Device Enumeration screen styles.
+ * Base diagnostic styling comes from css/main.css and css/diagnostics.css.
+ * This file only sizes the new screen tables; existing screens are untouched.
+ */
+#cmde-stages .diag-table th:first-child,
+#cmde-stages .diag-table td:first-child {
+    width: 30%;
+}
+
+#cmde-stages .diag-table th:nth-child(2),
+#cmde-stages .diag-table td:nth-child(2) {
+    width: 24%;
+}
+
+#cmde-stages .diag-table th:nth-child(3),
+#cmde-stages .diag-table td:nth-child(3) {
+    width: 46%;
+}
+
+#cmde-devices .diag-table th:first-child,
+#cmde-devices .diag-table td:first-child {
+    width: 12%;
+}
+
+#cmde-devices .diag-table th:nth-child(2),
+#cmde-devices .diag-table td:nth-child(2) {
+    width: 18%;
+}
+
+#cmde-devices .diag-table th:nth-child(3),
+#cmde-devices .diag-table td:nth-child(3) {
+    width: 52%;
+}
+
+#cmde-devices .diag-table th:nth-child(4),
+#cmde-devices .diag-table td:nth-child(4) {
+    width: 18%;
+}
+
+#cmde-partitions .diag-table th,
+#cmde-partitions .diag-table td {
+    font-size: 8px;
+    line-height: 10px;
+}
+
+/*
+ * The old Orsay WebKit cannot be trusted to implement CSS overflow scrolling
+ * consistently. The screen scrolls #diag-content by changing its relative
+ * top offset in JavaScript, so no inner element may clip long values.
+ */
+#cmde-stages .diag-test-details,
+#cmde-log .diag-test-details {
+    max-height: none;
+    overflow: visible;
+    white-space: normal;
+}
+
+#cmde-log .diag-test-details {
+    font-size: 9px;
+    line-height: 12px;
+}

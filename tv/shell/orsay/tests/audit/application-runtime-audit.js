@@ -160,9 +160,9 @@ function main() {
         !!env.runtime.applicationRegistry._apps &&
         Object.getPrototypeOf(env.runtime.applicationRegistry._apps) === null);
 
-    check('Three built-in applications are registered from existing screens',
-        env.runtime.applicationRegistry.count() === 3 &&
-        ['home', 'system', 'diagnostics'].every(function (id) {
+    check('Built-in applications are registered from existing screens',
+        env.runtime.applicationRegistry.count() === 6 &&
+        ['home', 'system', 'diagnostics', 'vk-music', 'usb-music', 'music-player'].every(function (id) {
             return env.runtime.applicationRegistry.has(id);
         }), env.runtime.applicationRegistry.getDiagnostics().ids);
 
@@ -287,7 +287,7 @@ function main() {
         mock.runtime.config.controlMock === true &&
         mock.runtime.config.allowTVRead === false &&
         mock.runtime.config.allowTVControl === false &&
-        mock.runtime.application.getCapabilities().registered === 3 &&
+        mock.runtime.application.getCapabilities().registered === 6 &&
         mock.runtime.nativeRead === null &&
         mock.sandbox.__networkCalls === 0,
         {registered: mock.runtime.application.getCapabilities().registered,

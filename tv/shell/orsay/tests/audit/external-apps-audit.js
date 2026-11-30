@@ -137,6 +137,17 @@ check('Only the device-confirmed app is exposed as a launchable card',
         launchables[0].name === 'Samsung Full Browser' &&
         launchables[0].appId === '29_fullbrowser',
     launchables);
+const requiredFields = ['id', 'name', 'description', 'appId', 'launchable',
+    'confirmedOnDevice', 'launchMethod', 'status', 'source'];
+check('Application records contain every required launcher field',
+    launchables.every(app => requiredFields.every(field =>
+        Object.prototype.hasOwnProperty.call(app, field))),
+    launchables[0]);
+check('getApplications() returns only device-confirmed records',
+    provider.getApplications().length === 1 &&
+        provider.getApplications()[0].confirmedOnDevice === true &&
+        provider.getApplications()[0].launchable === true,
+    provider.getApplications());
 const availabilityProvider = loadProvider({Common: {API: {Widget: FakeWidget}}});
 check('Availability check is read-only and Mock Mode stays unavailable',
     availabilityProvider.getAvailability('browser-example', false).status === 'READY' &&
@@ -149,6 +160,25 @@ check('Availability check is read-only and Mock Mode stays unavailable',
 
 // 7. Guarded launch: confirmation and Mock Mode gate the state-changing call.
 const launchProvider = loadProvider({Common: {API: {Widget: FakeWidget}}});
+const beforeUnconfirmed = runCallCount;
+launchProvider.SCENARIOS.push({
+    id: 'unconfirmed-test',
+    name: 'Unconfirmed test app',
+    description: 'Test-only unconfirmed record',
+    appId: 'never-launched',
+    launchable: false,
+    confirmedOnDevice: false,
+    launchMethod: '',
+    status: 'UNCONFIRMED',
+    source: 'test fixture'
+});
+const unconfirmed = launchProvider.launch('unconfirmed-test',
+    {confirmed: true, mockMode: false});
+launchProvider.SCENARIOS.pop();
+check('Unconfirmed application is blocked before any Widget call',
+    unconfirmed.status === 'BLOCKED' && unconfirmed.reason === 'UNCONFIRMED_APP' &&
+        unconfirmed.called === false && runCallCount === beforeUnconfirmed,
+    unconfirmed);
 let guarded = launchProvider.launch('browser-example', {confirmed: false, mockMode: false});
 check('Launch without confirmation is blocked',
     guarded.status === 'BLOCKED' && guarded.reason === 'CONFIRMATION_REQUIRED' &&

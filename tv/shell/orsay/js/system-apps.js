@@ -43,7 +43,7 @@ SystemApps.onLoad = function () {
     if (window.Svyatogor && Svyatogor.Runtime && Svyatogor.Runtime.init) {
         SystemApps.runtime = Svyatogor.Runtime.init({
             appName: "Svyatogor TV OS",
-            appVersion: "1.10.2-system-apps",
+            appVersion: "1.10.4-media-source",
             notifyWidgetReady: false,
             inputTarget: SystemApps.mockMode ? null : "remote-focus",
             probeSEF: false,

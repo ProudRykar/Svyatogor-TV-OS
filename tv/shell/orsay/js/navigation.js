@@ -7,15 +7,22 @@
  */
 var SvyatogorNavigation = {
 
+    /*
+     * Five user sections exist. The legacy diagnostics/control keys stay
+     * recognized so old bookmarked tool URLs can still return safely; they are
+     * not part of the visible left/right section order.
+     */
     SECTIONS: {
         diagnostics: true,
         system: true,
         control: true,
         applications: true,
+        usbmusic: true,
+        vkmusic: true,
         media: true
     },
 
-    SECTION_ORDER: ["diagnostics", "system", "control", "applications", "media"],
+    SECTION_ORDER: ["applications", "usbmusic", "vkmusic", "media", "system"],
 
     getQuery: function (name) {
         var search = String(window.location.search || "");
@@ -70,8 +77,22 @@ var SvyatogorNavigation = {
 
     returnUrl: function (defaultUrl, mockMode) {
         var from = SvyatogorNavigation.getQuery("from");
-        return SvyatogorNavigation.isSection(from) ?
-            SvyatogorNavigation.sectionUrl(from, mockMode) : defaultUrl;
+        var group = SvyatogorNavigation.getQuery("group");
+        var item = SvyatogorNavigation.getQuery("item");
+        var url;
+        var suffix = "";
+
+        if (!SvyatogorNavigation.isSection(from)) {
+            return defaultUrl;
+        }
+        url = SvyatogorNavigation.sectionUrl(from, mockMode);
+        if (group) {
+            suffix += "&group=" + encodeURIComponent(group);
+        }
+        if (item) {
+            suffix += "&item=" + encodeURIComponent(item);
+        }
+        return suffix ? url + suffix : url;
     },
 
     relativeSection: function (key, direction) {

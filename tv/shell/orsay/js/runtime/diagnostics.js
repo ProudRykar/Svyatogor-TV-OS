@@ -22,6 +22,7 @@ var Diagnostics = {
     lastScrollKey: "",
     lastScrollTime: 0,
     previousDocumentHandler: null,
+    probeGroup: "widget-manager",
     mockErrors: [],
     mockEvents: [],
 
@@ -35,6 +36,9 @@ var Diagnostics = {
         if (Diagnostics.mockMode) {
             Diagnostics.enableMockChrome();
         }
+        Diagnostics.resetWidgetManagerTests();
+        Diagnostics.resetContentsMgrTests();
+        Diagnostics.setKeyHint();
 
         if (!window.Svyatogor || !Svyatogor.Runtime || !Svyatogor.Runtime.init) {
             Diagnostics.setStatus("RUNTIME UNAVAILABLE");
@@ -133,6 +137,223 @@ var Diagnostics = {
         }
     },
 
+    setKeyHint: function () {
+        var hint = document.getElementById("diag-keyhint");
+        if (!hint) {
+            return;
+        }
+        hint.innerHTML = Diagnostics.mockMode ?
+            "MOCK: LEFT/RIGHT · SELECT &nbsp; YELLOW · GROUP &nbsp; ENTER · SYNTHETIC ONLY &nbsp; UP/DOWN · SCROLL" :
+            "LEFT/RIGHT · SELECT PROBE &nbsp; YELLOW · GROUP &nbsp; ENTER · RUN &nbsp; UP/DOWN · SCROLL &nbsp; RETURN · BACK";
+    },
+
+    resetWidgetManagerTests: function () {
+        var module = Svyatogor.Runtime.WidgetManagerDiagnostics;
+        if (module && typeof module.reset === "function") {
+            module.reset(Diagnostics.mockMode);
+        }
+    },
+
+    resetContentsMgrTests: function () {
+        var module = Svyatogor.Runtime.ContentsMgrProbe;
+        if (module && typeof module.reset === "function") {
+            module.reset(Diagnostics.mockMode);
+        }
+    },
+
+    statusClass: function (text) {
+        var value = String(text || "");
+        if (value.indexOf("FAILED") !== -1 || value.indexOf("UNAVAILABLE") !== -1 ||
+            value.indexOf("BLOCKED") !== -1 || value.indexOf("HTTP ") === 0) {
+            return "diag-no";
+        }
+        if (value.indexOf("RECEIVED") !== -1 || value.indexOf("REPORTED") !== -1 ||
+            value.indexOf("READ") !== -1 || value.indexOf("RETURNED") !== -1) {
+            return "diag-yes";
+        }
+        return "";
+    },
+
+    multiline: function (text) {
+        return Diagnostics.escape(text).replace(/\n/g, "<br>");
+    },
+
+    renderWidgetManagerTests: function () {
+        var target = document.getElementById("diag-widget-manager-tests");
+        var module = Svyatogor.Runtime.WidgetManagerDiagnostics;
+        var rows;
+        var html;
+        var i;
+        var row;
+        var selectedClass;
+
+        if (!target || !Diagnostics.runtime) {
+            return;
+        }
+        if (!module || typeof module.getTests !== "function") {
+            Diagnostics.runtime.putHTML(target,
+                "<div class=\"diag-empty\">Widget Manager diagnostic module unavailable.</div>");
+            return;
+        }
+
+        rows = module.getTests();
+        html = "<table class=\"diag-table\"><tr><th>Probe</th><th>Status</th>" +
+               "<th>Result / limitation</th></tr>";
+        for (i = 0; i < rows.length; i += 1) {
+            row = rows[i];
+            selectedClass = row.selected ? " selected" : "";
+            html += "<tr id=\"diag-wm-row-" + i + "\" class=\"diag-test-row" +
+                selectedClass + "\">" +
+                "<td>" + Diagnostics.escape(row.title) +
+                "<br><span class=\"diag-note\">" + Diagnostics.escape(row.note) + "</span></td>" +
+                "<td class=\"" + Diagnostics.statusClass(row.status) + "\">" +
+                Diagnostics.escape(row.status) + "</td>" +
+                "<td class=\"diag-test-details\">" + Diagnostics.multiline(row.details) +
+                "</td></tr>";
+        }
+        html += "</table>";
+        Diagnostics.runtime.putHTML(target, html);
+    },
+
+    refreshAfterWidgetManagerTest: function () {
+        var module = Svyatogor.Runtime.WidgetManagerDiagnostics;
+        var index = module && typeof module.getSelected === "function" ? module.getSelected() : -1;
+        var status = index >= 0 && module ?
+            (module.getTests()[index] ? module.getTests()[index].status : "PROBE FINISHED") :
+            "PROBE FINISHED";
+
+        Diagnostics.renderWidgetManagerTests();
+        Diagnostics.setStatus(Diagnostics.mockMode ?
+            "MOCK PROBE · NO TV CALL · " + status : "PROBE " + (index + 1) + " · " + status);
+    },
+
+    runWidgetManagerTest: function () {
+        var module = Svyatogor.Runtime.WidgetManagerDiagnostics;
+
+        if (!module || typeof module.run !== "function") {
+            Diagnostics.setStatus("PROBE MODULE UNAVAILABLE");
+            return;
+        }
+        module.run(module.getSelected(), Diagnostics.mockMode,
+            Diagnostics.refreshAfterWidgetManagerTest);
+        Diagnostics.refreshAfterWidgetManagerTest();
+    },
+
+    scrollToWidgetManagerTest: function (index) {
+        var row = document.getElementById("diag-wm-row-" + index);
+        var scroll = document.getElementById("diag-scroll");
+        if (row && scroll && typeof row.offsetTop === "number") {
+            scroll.scrollTop = Math.max(0, row.offsetTop - 90);
+        }
+        Diagnostics.renderScrollStatus();
+    },
+
+    renderContentsMgrFocus: function () {
+        var badge = document.getElementById("diag-contentsmgr-focus");
+        if (!badge) {
+            return;
+        }
+        badge.innerHTML = Diagnostics.probeGroup === "contentsmgr" ?
+            "<span class=\"diag-yes\">GROUP FOCUSED · LEFT/RIGHT · ENTER</span>" :
+            "GROUP NOT FOCUSED · PRESS YELLOW";
+    },
+
+    renderContentsMgrTests: function () {
+        var target = document.getElementById("diag-contentsmgr-tests");
+        var module = Svyatogor.Runtime.ContentsMgrProbe;
+        var rows;
+        var html;
+        var i;
+        var row;
+        var selectedClass;
+
+        if (!target || !Diagnostics.runtime) {
+            return;
+        }
+        if (!module || typeof module.getTests !== "function") {
+            Diagnostics.runtime.putHTML(target,
+                "<div class=\"diag-empty\">ContentsMgr probe module unavailable.</div>");
+            return;
+        }
+
+        rows = module.getTests();
+        html = "<table class=\"diag-table\"><tr><th>Probe</th><th>Status</th>" +
+               "<th>Result / limitation</th></tr>";
+        for (i = 0; i < rows.length; i += 1) {
+            row = rows[i];
+            selectedClass = row.selected ? " selected" : "";
+            html += "<tr id=\"diag-cm-row-" + i + "\" class=\"diag-test-row" +
+                selectedClass + "\">" +
+                "<td>" + Diagnostics.escape(row.title) +
+                "<br><span class=\"diag-note\">" + Diagnostics.escape(row.note) + "</span></td>" +
+                "<td class=\"" + Diagnostics.statusClass(row.status) + "\">" +
+                Diagnostics.escape(row.status) + "</td>" +
+                "<td class=\"diag-test-details\">" + Diagnostics.multiline(row.details) +
+                "</td></tr>";
+        }
+        html += "</table>";
+        Diagnostics.runtime.putHTML(target, html);
+    },
+
+    refreshAfterContentsMgrTest: function () {
+        var module = Svyatogor.Runtime.ContentsMgrProbe;
+        var index = module && typeof module.getSelected === "function" ? module.getSelected() : -1;
+        var status = index >= 0 && module ?
+            (module.getTests()[index] ? module.getTests()[index].status : "PROBE FINISHED") :
+            "PROBE FINISHED";
+
+        Diagnostics.renderContentsMgrTests();
+        Diagnostics.setStatus(Diagnostics.mockMode ?
+            "MOCK CONTENTSMGR PROBE · NO TV CALL · " + status :
+            "CONTENTSMGR PROBE " + (index + 1) + " · " + status);
+    },
+
+    runContentsMgrTest: function () {
+        var module = Svyatogor.Runtime.ContentsMgrProbe;
+
+        if (!module || typeof module.run !== "function") {
+            Diagnostics.setStatus("PROBE MODULE UNAVAILABLE");
+            return;
+        }
+        module.run(module.getSelected(), Diagnostics.mockMode,
+            Diagnostics.refreshAfterContentsMgrTest, Diagnostics.runtime);
+        Diagnostics.refreshAfterContentsMgrTest();
+    },
+
+    scrollToContentsMgrTest: function (index) {
+        var row = document.getElementById("diag-cm-row-" + index);
+        var scroll = document.getElementById("diag-scroll");
+        if (row && scroll && typeof row.offsetTop === "number") {
+            scroll.scrollTop = Math.max(0, row.offsetTop - 90);
+        }
+        Diagnostics.renderScrollStatus();
+    },
+
+    activeProbeModule: function () {
+        return Diagnostics.probeGroup === "contentsmgr" ?
+            Svyatogor.Runtime.ContentsMgrProbe : Svyatogor.Runtime.WidgetManagerDiagnostics;
+    },
+
+    switchProbeGroup: function () {
+        var module;
+        var index;
+
+        Diagnostics.probeGroup = Diagnostics.probeGroup === "contentsmgr" ?
+            "widget-manager" : "contentsmgr";
+        Diagnostics.renderContentsMgrFocus();
+        Diagnostics.render();
+        module = Diagnostics.activeProbeModule();
+        index = module && typeof module.getSelected === "function" ? module.getSelected() : -1;
+        if (Diagnostics.probeGroup === "contentsmgr") {
+            Diagnostics.scrollToContentsMgrTest(index);
+        } else {
+            Diagnostics.scrollToWidgetManagerTest(index);
+        }
+        Diagnostics.setStatus((Diagnostics.probeGroup === "contentsmgr" ?
+            "CONTENTSMGR PROBE FOCUSED" : "WIDGET MANAGER PROBES FOCUSED") +
+            " · ENTER RUNS SELECTED ROW");
+    },
+
     /*
      * TVKeyValue emits names such as KEY_DOWN / KEY_UP. InputManager's generic
      * fallback emits GENERIC_DOWN / GENERIC_UP when Samsung scripts are absent.
@@ -164,6 +385,8 @@ var Diagnostics = {
             "27": 46,  /* Escape     -> KEY_RETURN (generic DELETE) */
             "8": 8,    /* Backspace  -> KEY_EXIT   (generic BACKSPACE) */
             "13": 13,  /* Enter      -> KEY_ENTER */
+            "37": 37,  /* ArrowLeft  -> KEY_LEFT  */
+            "39": 39,  /* ArrowRight -> KEY_RIGHT */
             "33": 38,  /* PageUp     -> KEY_UP */
             "34": 40   /* PageDown   -> KEY_DOWN */
         };
@@ -243,9 +466,30 @@ var Diagnostics = {
         return name;
     },
 
+    selectActiveProbe: function (delta) {
+        var module = Diagnostics.activeProbeModule();
+        var index;
+
+        if (!module || typeof module.select !== "function") {
+            Diagnostics.setStatus("PROBE MODULE UNAVAILABLE");
+            return -1;
+        }
+        index = module.select(delta);
+        if (Diagnostics.probeGroup === "contentsmgr") {
+            Diagnostics.renderContentsMgrTests();
+            Diagnostics.scrollToContentsMgrTest(index);
+        } else {
+            Diagnostics.renderWidgetManagerTests();
+            Diagnostics.scrollToWidgetManagerTest(index);
+        }
+        return index;
+    },
+
     onKey: function (record) {
         var key = Diagnostics.normalizeKeyName(record ? record.name : "");
+        var code = record && typeof record.code === "number" ? record.code : 0;
         var exitResult;
+        var probeIndex;
         var now;
 
         Diagnostics.lastKeyText = key + " (" + (record ? record.code : "?") + ") · " +
@@ -257,6 +501,11 @@ var Diagnostics = {
             Diagnostics.render();
             Diagnostics.resetScroll();
             Diagnostics.setStatus("DIAGNOSTICS REFRESHED");
+        } else if (key === "KEY_YELLOW" || code === 21 || code === 406) {
+            /* T-MST10PDEUC TVKeyValue.js: KEY_YELLOW=21. Some SDK stubs use
+               406. Accept both the name and the raw code so a missing or
+               incomplete TVKeyValue map cannot silently swallow the key. */
+            Diagnostics.switchProbeGroup();
         } else if (key === "KEY_DOWN") {
             now = new Date().getTime();
             if (key !== Diagnostics.lastScrollKey || now - Diagnostics.lastScrollTime > 70) {
@@ -270,6 +519,17 @@ var Diagnostics = {
                 Diagnostics.lastScrollKey = key;
                 Diagnostics.lastScrollTime = now;
                 Diagnostics.scrollBy(-Diagnostics.scrollStep);
+            }
+        } else if (key === "KEY_LEFT" || key === "KEY_RIGHT") {
+            probeIndex = Diagnostics.selectActiveProbe(key === "KEY_LEFT" ? -1 : 1);
+            if (probeIndex >= 0) {
+                Diagnostics.setStatus("PROBE " + (probeIndex + 1) + " SELECTED · ENTER TO RUN");
+            }
+        } else if (key === "KEY_ENTER") {
+            if (Diagnostics.probeGroup === "contentsmgr") {
+                Diagnostics.runContentsMgrTest();
+            } else {
+                Diagnostics.runWidgetManagerTest();
             }
         } else if (key === "KEY_RETURN") {
             var returnTarget = SvyatogorNavigation.returnUrl(
@@ -584,6 +844,9 @@ var Diagnostics = {
         Diagnostics.renderDisplay();
         Diagnostics.renderApis();
         Diagnostics.renderCapabilities();
+        Diagnostics.renderWidgetManagerTests();
+        Diagnostics.renderContentsMgrTests();
+        Diagnostics.renderContentsMgrFocus();
         Diagnostics.renderEvents();
         Diagnostics.renderErrors();
         Diagnostics.renderScrollStatus();

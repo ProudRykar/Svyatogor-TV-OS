@@ -33,11 +33,44 @@ Svyatogor.Runtime = Svyatogor.Runtime || {};
             description: "Системный браузер Samsung: открыть http://www.google.com",
             appId: "29_fullbrowser",
             extraInfo: "http://www.google.com",
+            launchable: true,
+            confirmedOnDevice: true,
+            launchMethod: "new Common.API.Widget()[\"runSearchWidget\"](appId, extraInfo)",
+            status: "CONFIRMED_ON_DEVICE",
             source: "Community example; physical test on UE32ES6307 / 2007.0",
-            confidence: "CONFIRMED_ON_DEVICE",
-            confirmedOnDevice: true
+            confidence: "CONFIRMED_ON_DEVICE"
         }
     ];
+
+    /*
+     * Copies the viewer-facing application record without exposing mutable
+     * internal scenario state. Every record carries the fields required by the
+     * Applications launcher: id, name, description, appId, launchable,
+     * confirmedOnDevice, launchMethod, status and source.
+     */
+    function copyApplication(scenario) {
+        return {
+            id: scenario.id,
+            name: scenario.name || scenario.title || scenario.id,
+            description: scenario.description || "",
+            appId: scenario.appId || "",
+            launchable: scenario.launchable === true,
+            confirmedOnDevice: scenario.confirmedOnDevice === true,
+            launchMethod: scenario.launchMethod || "",
+            status: scenario.status || "UNCONFIRMED",
+            source: scenario.source || "",
+            extraInfo: scenario.extraInfo || ""
+        };
+    }
+
+    function copyApplications(list) {
+        var result = [];
+        var i;
+        for (i = 0; i < list.length; i += 1) {
+            result.push(copyApplication(list[i]));
+        }
+        return result;
+    }
 
     function safeText(value, maxLength) {
         var text;
@@ -89,7 +122,7 @@ Svyatogor.Runtime = Svyatogor.Runtime || {};
             widgetObjectAvailable: false,
             methods: {},
             paths: {},
-            scenarios: SCENARIOS.slice(0),
+            scenarios: copyApplications(SCENARIOS),
             evidence: [],
             launchCallCount: 0,
             note: "MOCK MODE · NO SAMSUNG API CALLS · METHODS NOT PROBED"
@@ -117,7 +150,7 @@ Svyatogor.Runtime = Svyatogor.Runtime || {};
             widgetObjectAvailable: false,
             methods: {},
             paths: {},
-            scenarios: SCENARIOS.slice(0),
+            scenarios: copyApplications(SCENARIOS),
             evidence: [
                 "Official Widget Object reference (SDK 2.5-5.1, 2011-2014) documents " +
                     "sendReadyEvent, sendExitEvent, sendReturnEvent, blockNavigation " +
@@ -355,6 +388,24 @@ Svyatogor.Runtime = Svyatogor.Runtime || {};
             };
         },
 
+        /**
+         * Returns all records that passed a physical device test. This is not
+         * an installed-app inventory; it is the proven, explicitly approved
+         * subset of external launch scenarios.
+         */
+        getApplications: function () {
+            var list = [];
+            var i;
+
+            for (i = 0; i < SCENARIOS.length; i += 1) {
+                if (SCENARIOS[i].confirmedOnDevice !== true) {
+                    continue;
+                }
+                list.push(copyApplication(SCENARIOS[i]));
+            }
+            return list;
+        },
+
         getLaunchables: function () {
             var list = [];
             var i;
@@ -362,18 +413,10 @@ Svyatogor.Runtime = Svyatogor.Runtime || {};
 
             for (i = 0; i < SCENARIOS.length; i += 1) {
                 item = SCENARIOS[i];
-                if (item.confirmedOnDevice !== true) {
+                if (item.launchable !== true || item.confirmedOnDevice !== true) {
                     continue;
                 }
-                list.push({
-                    id: item.id,
-                    name: item.name || item.title,
-                    description: item.description,
-                    appId: item.appId,
-                    extraInfo: item.extraInfo,
-                    confidence: item.confidence,
-                    source: item.source
-                });
+                list.push(copyApplication(item));
             }
             return list;
         },
@@ -384,7 +427,12 @@ Svyatogor.Runtime = Svyatogor.Runtime || {};
             var widget;
 
             if (mockMode === true) {
-                return {status: "MOCK · NO CALL", available: false};
+                return {
+                    status: "MOCK · NO CALL",
+                    available: false,
+                    confirmedOnDevice: false,
+                    note: "Mock Mode never touches Samsung APIs"
+                };
             }
             for (i = 0; i < SCENARIOS.length; i += 1) {
                 if (SCENARIOS[i].id === scenarioId) {
@@ -395,19 +443,43 @@ Svyatogor.Runtime = Svyatogor.Runtime || {};
             if (!scenario) {
                 return {status: "UNKNOWN_APPLICATION", available: false};
             }
+            if (scenario.launchable !== true || scenario.confirmedOnDevice !== true) {
+                return {
+                    status: "UNCONFIRMED_APPLICATION",
+                    available: false,
+                    confirmedOnDevice: false,
+                    note: "Only device-confirmed scenarios can be launched"
+                };
+            }
             if (typeof Common === "undefined" || !Common.API || !Common.API.Widget) {
-                return {status: "API UNAVAILABLE", available: false};
+                return {
+                    status: "API UNAVAILABLE",
+                    available: false,
+                    confirmedOnDevice: true,
+                    note: "Common.API.Widget is absent on this platform"
+                };
             }
             try {
                 widget = new Common.API.Widget();
                 if (typeof widget["runSearchWidget"] !== "function") {
-                    return {status: "METHOD UNAVAILABLE", available: false};
+                    return {
+                        status: "METHOD UNAVAILABLE",
+                        available: false,
+                        confirmedOnDevice: true,
+                        note: "runSearchWidget is not present on this Widget object"
+                    };
                 }
-                return {status: "READY", available: true};
+                return {
+                    status: "READY",
+                    available: true,
+                    confirmedOnDevice: true,
+                    note: "Launch method detected; no application was launched"
+                };
             } catch (error) {
                 return {
                     status: "ERROR",
                     available: false,
+                    confirmedOnDevice: true,
                     note: error && error.message ? String(error.message) : String(error)
                 };
             }
@@ -448,6 +520,14 @@ Svyatogor.Runtime = Svyatogor.Runtime || {};
                     reason: "UNKNOWN_SCENARIO",
                     called: false,
                     note: "No scenario was prepared"
+                };
+            }
+            if (scenario.launchable !== true || scenario.confirmedOnDevice !== true) {
+                return {
+                    status: "BLOCKED",
+                    reason: "UNCONFIRMED_APP",
+                    called: false,
+                    note: "Only device-confirmed applications can be launched"
                 };
             }
             if (typeof Common === "undefined" || !Common.API || !Common.API.Widget) {

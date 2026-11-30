@@ -1,0 +1,11 @@
+.diag-card-grid { position: relative; width: 840px; overflow: hidden; }
+.frd-table th:nth-child(1), .frd-table td:nth-child(1) { width: 13%; }
+.frd-table th:nth-child(2), .frd-table td:nth-child(2) { width: 14%; }
+.frd-table th:nth-child(3), .frd-table td:nth-child(3) { width: 24%; }
+.frd-table th:nth-child(4), .frd-table td:nth-child(4) { width: 49%; }
+.frd-table tr.focus td { background-color: #21344f; color: #ffffff; }
+.frd-table .diag-test-details { margin-top: 2px; color: #7185a6; font-size: 9px; line-height: 11px; word-wrap: break-word; }
+.frd-table .frd-yes { color: #6ee7a8; }
+.frd-table .frd-no { color: #ff7a7a; }
+.frd-table .frd-gate { color: #ffc27a; }
+.diag-panel-warning { margin-bottom: 8px; padding: 6px 8px; border: 1px solid #3d4a61; background-color: #121a28; color: #9db7d6; font-size: 9px; line-height: 12px; }

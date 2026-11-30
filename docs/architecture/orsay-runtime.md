@@ -953,3 +953,101 @@ Physical test из раздела 29 подтвердил `runSearchWidget("29_f
 
 Версия Runtime — `1.10.2-system-apps`; `<ver>` в `config.xml` — `1.1020`. `widgetlist.xml` не изменяется без отдельного разрешения.
 
+---
+
+## 32. CImageViewer Functional Test (1.10.3)
+
+### 32.1. Назначение
+
+`system-imageviewer.html` — отдельная диагностическая страница для пошагового ручного теста `CImageViewer`. Она не продолжает исследование и не добавляет абстрактный Provider: вызывается документированный API `new CImageViewer('SvyatogorTest')` и его методы.
+
+### 32.2. Управление и безопасность
+
+- При загрузке страницы конструктор и методы только проверяются на наличие; экземпляр не создаётся, ни один метод не вызывается.
+- Каждое действие выполняется отдельным ENTER: `Initialize`, `Set Frame`, `Play Image`, `Show`, `Stop`, `Clear Screen`, `Hide`, `Destroy`.
+- `Set Frame` использует `(0, 0, 960, 540)`.
+- `Play Image` использует `$WIDGET/assets/imageviewer-test.jpg` с размером `(960, 540)`.
+- `Show` добавлен отдельным действием, потому что документированный сценарий включает `show()` после `play()`.
+- Источник телевизора не переключается. `webapis.tv.window`, SEF `Open()/Execute()`, Legacy KEY_*, DIAL POST и SOAP Set* не используются.
+- На странице явно указано: пользователь сам выбирает Media пультом, запоминает текущий источник, после теста возвращается кнопкой SOURCE. Автовозврат отсутствует.
+
+### 32.3. Диагностика
+
+Для каждого действия показывается `NOT_TESTED`, `SUCCESS`, `ERROR`, `UNSUPPORTED` или `NOT_INITIALIZED`. Отсутствие конструктора даёт `UNSUPPORTED · CONSTRUCTOR_ABSENT`, отсутствие метода — `UNSUPPORTED · METHOD_ABSENT`. Исключения перехватываются отдельно и выводятся в строке статуса и панели деталей.
+
+`SUCCESS` для `play()` и `show()` означает только отсутствие JavaScript-исключения. Визуальное подтверждение изображения пользователь выполняет на телевизоре самостоятельно.
+
+### 32.4. Версия
+
+Версия Runtime — `1.10.3-imageviewer-test`; `<ver>` в `config.xml` — `1.1030`. `widgetlist.xml` не изменяется.
+
+---
+
+## 33. Media Source Control & ImageViewer Integration (1.10.4)
+
+### 33.1. Источники исследования
+
+Использован официальный архив Samsung `Legacy-API_References.zip` (ссылка в `orsay-api-matrix.md`), в частности:
+
+- `common-modules/CImageViewer Module.pdf`;
+- `application/tv-control/TV.WINDOW.pdf`;
+- `application/tv-control/WINDOW.pdf`;
+- `application/tv-control/TV.pdf`, `TV.CHANNEL.pdf`;
+- `application/web-apis/WebAPIs.pdf`;
+- `common-modules/Plugin Objects.pdf`.
+
+Дополнительно проверены исходники проекта и предыдущие device-confirmed QA-артефакты. Tizen API, H-series и более новые Samsung Product API не переносились.
+
+### 33.2. Найденные API
+
+| Кандидат | Документ Orsay | MST10 / UE32ES6307 | Чтение | Переключение на Media | Восстановление | Характер | Решение |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `Common.API.TV` | отсутствует в списке Common Modules; `TV` — SEF-плагин | не подтверждено как Common API | DST/timezone/product info | нет документированного метода | нет | SEF `Open()`/`Execute()` | **не используется** |
+| `Common.API.Source` | в официальном архиве отсутствует | нет данных | — | — | — | — | **UNSUPPORTED** |
+| `webapis.tv.window` | `TV.WINDOW.pdf`, подключение через `$MANAGER_WIDGET/Common/webapi/1.0/webapis.js`, `SDK Constraint: None` | `webapis.js` и `webapis.tv.channel.getCurrentChannel` уже подтверждены на устройстве; наличие `tv.window` проверяется страницей без вызова переключения | `getSource(windowID)` → `SourceInfo`, синхронно; `getAvailableWindow(success, error)` → список окон, асинхронно | `setSource(windowID, source)` → Boolean, синхронно | повторный `setSource(0, сохранённый source)` | sync | **реализовано с guard-проверками** |
+| SEF `Window` plugin | `WINDOW.pdf`: `GetSource`, `SetSource(PL_WINDOW_SOURCE_MEDIA=43)`, `SetPreviousSource`, константы 0–45 | документировано для legacy SDK; на этом ТВ не проверялось | `GetSource()` | `SetSource(43)` | `SetPreviousSource()` или `SetSource(saved)` | sync | `Open()`/`Execute()` запрещены заданием; **не используется**. Число 43 взято как документированная константа `PL_WINDOW_SOURCE_MEDIA`. |
+| `sf.service.TV` / `sf.service.Source` | в официальном архиве не найдены | нет данных | — | — | — | — | **UNSUPPORTED** |
+| `sf.service.PIG` | `PIG.pdf` | документировано для legacy | overlay | не меняет source | нет | — | не используется для Media |
+| `<srcctl>y</srcctl>` | `CImageViewer Module.pdf` | confluence-флаг конфигурации | — | меняет источник при запуске виджета | нет | автоматический | **не используется**: запрещено автоматическое переключение |
+| TVMW `SetMediaSource()` | упомянуто в `CImageViewer Module.pdf`, но определение API в архиве отсутствует | нет данных | — | — | — | — | **UNVERIFIED**, не вызывается |
+| SOAP `MainTVAgent2.GetSourceList` / `SetMainTVSource` | SCPD / read-only snapshot проекта | `GetSourceList` device-confirmed; `SetMainTVSource` только объявлен | `GetSourceList` | `SetMainTVSource` | depends on saved ID | async SOAP | write запрещён заданием; read остаётся отдельной диагностикой |
+| Legacy `KEY_SOURCE` / `KEY_PANEL_SOURCE` | `TVKeyValue Object.pdf` | константы подтверждены | нет | через injection | через injection | — | команды KEY_* запрещены |
+
+### 33.3. Фактическое состояние на UE32ES6307
+
+- **CONFIRMED:** `webapis.js` загружается, `webapis.tv.channel.getCurrentChannel()` вернул реальный канал в предыдущих QA-артефактах.
+- **DOCUMENTED, device probe pending:** `webapis.tv.window.getSource()` / `setSource()` описаны в официальном legacy API, но отдельный физический вызов в этом этапе не выполнялся.
+- **UNVERIFIED:** TVMW `SetMediaSource()`, `Common.API.Source`, `sf.service.TV/Source`, Tizen-подобные source API.
+- **FORBIDDEN:** SEF `Open()`/`Execute()`, Legacy KEY-инъекции, DIAL POST, SOAP `Set*`, изменение системных файлов и прошивки.
+
+Текущий источник можно прочитать только после отдельного действия `Read Current Source`. При загрузке страницы не вызываются ни `getSource()`, ни `setSource()`. Список доступных источников через `webapis.tv.window` не предоставляется; в диагностике показывается `UNSUPPORTED · NO_ENUMERATION_API`.
+
+### 33.4. Реализация
+
+На странице `system-imageviewer.html` добавлен раздел `MEDIA SOURCE`: наличие `webapis.tv.window`, методы `getSource` / `setSource`, текущий источник, отсутствие enumeration API и признак возможности возврата. Если API или метод отсутствует, до начала теста показывается `RESTORE IMPOSSIBLE`.
+
+Добавлены отдельные действия:
+
+1. `Read Current Source` — `webapis.tv.window.getSource(0)`.
+2. `Save Current Source` — сохраняет прочитанное значение один раз; повторный вызов не перезаписывает его.
+3. `Switch to Media` — только после известного текущего и сохранённого источника; вызов `webapis.tv.window.setSource(0, 43)`.
+4. `Restore Previous Source` — отдельный вызов `setSource(0, сохранённый источник)`.
+
+`43` — документированная Legacy-константа `PL_WINDOW_SOURCE_MEDIA` из `WINDOW.pdf`. Возврат не выполняется автоматически при выходе со страницы или закрытии виджета. Если пользователь ушёл раньше, в предупреждении прямо указано, что ТВ может остаться на Media.
+
+ImageViewer-сценарий теперь рекомендует порядок:
+`Save Source → Switch to Media → Initialize → Set Frame → Play Image → Show`; после просмотра:
+`Stop → Clear Screen → Hide → Destroy → Restore Previous Source`.
+Каждое действие по отдельному ENTER. `SUCCESS` для `setSource` означает только принятый вызов; фактическую смену источника и изображение пользователь проверяет на телевизоре.
+
+Если после `Switch to Media` пользователь пытается уйти с RETURN/EXIT, не выполнив `Restore Previous Source`, первый выход перехватывается и показывает предупреждение, что ТВ может остаться на Media. Повторный RETURN/EXIT выполняет переход; после успешного restore предупреждение сбрасывается.
+
+### 33.5. Ограничения
+
+- Возврат возможен только к источнику, который был реально прочитан и сохранён в этой сессии.
+- Если `getSource()` вернул отрицательное значение/`null`, переключение блокируется.
+- Если `setSource()` отсутствует, вернул `false` или выбросил исключение, страница показывает `UNSUPPORTED`/`ERROR` и продолжает работать.
+- Mock Mode не вызывает `webapis` и не подменяет реальное состояние ТВ.
+- Версия Runtime — `1.10.4-media-source`; `<ver>` в `config.xml` — `1.1040`. `widgetlist.xml` не изменяется.
+
+Целевые проверки: `node --check`, ES5-скан, `system-imageviewer-qa.js`, новый `media-source-qa.js`, `provider-qa.js`, `sections-qa.js`, `external-launch-qa.js`, `system-apps-qa.js`, `external-apps-audit.js`. Физические вызовы на телевизоре не выполнялись.

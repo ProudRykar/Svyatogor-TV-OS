@@ -1,6 +1,7 @@
 #!/bin/sh
 # Build a new Svyatogor Orsay widget ZIP without touching the deployed 1.0 ZIP
 # or widgetlist.xml. Usage: sh build-zip.sh [version-label]
+# Stage 10.5: sh build-zip.sh 1_10_5_smart_tv_shell
 set -e
 
 SCRIPT_DIR=$(cd "$(dirname "$0")" && pwd)
@@ -19,7 +20,7 @@ rm -f "$STAGE/build-zip.sh"
 
 (
     cd "$STAGE"
-    zip -q -r "$ZIP_NAME" config.xml widget.info index.html control.html diagnostics.html soap-read.html native-read.html system.html apps.html runtime-apps.html external-apps.html system-apps.html section-diagnostics.html section-system.html section-control.html section-applications.html section-media.html sources.html assets css js
+    zip -q -r "$ZIP_NAME" config.xml widget.info index.html control.html diagnostics.html contentsmgr-devices.html contentsmgr-media.html player-api-discovery.html soap-read.html native-read.html system.html apps.html runtime-apps.html external-apps.html system-apps.html system-imageviewer.html section-diagnostics.html section-system.html section-control.html section-applications.html section-usbmusic.html section-vkmusic.html section-media.html vk-music.html usb-music.html usb-native-player.html music-player.html file-read-diagnostics.html audio-test.html sources.html assets fixtures css js
 )
 
 mkdir -p "$SCRIPT_DIR/Widget"

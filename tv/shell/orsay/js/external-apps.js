@@ -39,7 +39,7 @@ ExternalApps.onLoad = function () {
     if (window.Svyatogor && Svyatogor.Runtime && Svyatogor.Runtime.init) {
         ExternalApps.runtime = Svyatogor.Runtime.init({
             appName: "Svyatogor TV OS",
-            appVersion: "1.10.2-system-apps",
+            appVersion: "1.10.4-media-source",
             notifyWidgetReady: false,
             inputTarget: ExternalApps.mockMode ? null : "remote-focus",
             probeSEF: false,

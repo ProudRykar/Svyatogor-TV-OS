@@ -1,0 +1,149 @@
+/* Svyatogor TV OS - VK Music Stage 0 skin (960x540, ES5-era CSS only). */
+
+html,
+body {
+    background-color: #070a10;
+}
+
+#app {
+    background-image: linear-gradient(180deg, #0b1424 0%, #070a10 60%);
+}
+
+#version {
+    color: #7fd8ff;
+}
+
+.vk-eyebrow {
+    color: #7fd8ff;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+#vk-hero h1 {
+    margin-top: 5px;
+    color: #ffffff;
+    font-size: 30px;
+    font-weight: normal;
+    line-height: 36px;
+}
+
+#vk-summary {
+    margin-top: 8px;
+    width: 860px;
+    color: #9fb4cf;
+    font-size: 13px;
+    line-height: 18px;
+}
+
+#vk-actions {
+    position: absolute;
+    left: 0;
+    top: 128px;
+    width: 860px;
+}
+
+#vk-music-rows,
+#audio-rows {
+    width: 860px;
+}
+
+.vk-row {
+    position: relative;
+    width: 860px;
+    height: 72px;
+    margin-bottom: 8px;
+    padding: 10px 18px;
+    border: 2px solid #22334b;
+    background-color: #101a29;
+    box-sizing: border-box;
+}
+
+.vk-row.focused {
+    border-color: #7fd8ff;
+    background-color: #17283f;
+    box-shadow: 0 0 14px rgba(127, 216, 255, 0.28);
+}
+
+.vk-row.unavailable {
+    opacity: 0.55;
+}
+
+.vk-row-name {
+    color: #ffffff;
+    font-size: 18px;
+    line-height: 22px;
+}
+
+.vk-row-detail {
+    margin-top: 4px;
+    color: #9fb4cf;
+    font-size: 12px;
+    line-height: 16px;
+}
+
+.vk-row-status {
+    position: absolute;
+    right: 18px;
+    top: 12px;
+    color: #7fd8ff;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.vk-row.unavailable .vk-row-status {
+    color: #ff9d8a;
+}
+
+#vk-note {
+    position: absolute;
+    left: 0;
+    top: 350px;
+    width: 860px;
+    color: #60728d;
+    font-size: 10px;
+    letter-spacing: 1px;
+    line-height: 16px;
+}
+
+#audio-status-panel {
+    position: absolute;
+    left: 0;
+    top: 394px;
+    width: 860px;
+    height: 96px;
+    padding: 10px 18px;
+    border: 1px solid #22334b;
+    background-color: #0e1725;
+    box-sizing: border-box;
+}
+
+#audio-progress {
+    margin-top: 5px;
+    color: #7fd8ff;
+    font-size: 22px;
+    letter-spacing: 2px;
+}
+
+#audio-codecs {
+    margin-top: 4px;
+    color: #9fb4cf;
+    font-size: 11px;
+}
+
+#audio-support-note {
+    margin-top: 4px;
+    color: #60728d;
+    font-size: 10px;
+    line-height: 14px;
+}
+
+#audio-player {
+    display: none;
+}
+
+#applications-note {
+    margin-top: 12px;
+    color: #ffb45c;
+    font-size: 11px;
+    line-height: 16px;
+}

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>Svyatogor TV OS - Music Player</title>
+
+<!-- Samsung Orsay Common API: mandatory for real non-mock mode. -->
+<script type="text/javascript" src="$MANAGER_WIDGET/Common/API/Widget.js"></script>
+<script type="text/javascript" src="$MANAGER_WIDGET/Common/API/TVKeyValue.js"></script>
+<script type="text/javascript" src="$MANAGER_WIDGET/Common/API/Plugin.js"></script>
+
+<link rel="stylesheet" type="text/css" href="css/music-player.css">
+</head>
+<body onload="MusicPlayerApp.onLoad();">
+<div id="app" class="mp-root">
+    <a href="javascript:void(0);" id="remote-focus" class="remote-focus"></a>
+
+    <header id="header" class="mp-header">
+        <div class="mp-brand">SVYATOGOR MUSIC</div>
+        <div id="mp-usb-indicator" class="mp-usb-indicator">USB ·</div>
+    </header>
+
+    <div id="mock-banner" class="mp-mock-banner">MOCK MODE</div>
+
+    <div id="mp-main" class="mp-main">
+        <section id="mp-library-section" class="mp-library" aria-label="Музыкальная библиотека">
+            <div class="mp-library-title">МУЗЫКАЛЬНАЯ БИБЛИОТЕКА</div>
+            <div id="mp-library-location" class="mp-library-location">USB</div>
+            <div id="mp-library-viewport" class="mp-library-viewport">
+                <div id="mp-library-rows" class="mp-library-rows"></div>
+            </div>
+            <div id="mp-empty" class="mp-empty" style="display:none;">Музыка не найдена</div>
+            <div id="mp-scroll-note" class="mp-scroll-note">1 / 1</div>
+        </section>
+
+        <section id="mp-now-section" class="mp-now" aria-label="Сейчас играет">
+            <div id="mp-cover" class="mp-cover">
+                <div id="mp-vinyl" class="mp-vinyl">
+                    <div class="mp-vinyl-ring mp-vinyl-ring-outer"></div>
+                    <div class="mp-vinyl-ring mp-vinyl-ring-mid"></div>
+                    <div class="mp-vinyl-label"><span>SV</span></div>
+                    <div class="mp-vinyl-hole"></div>
+                </div>
+                <img id="mp-cover-image" class="mp-cover-image" src="" alt="" style="display:none;">
+            </div>
+
+            <div class="mp-track-block">
+                <div class="mp-track-line">
+                    <div id="mp-track-title" class="mp-track-title">Неизвестно</div>
+                    <div id="mp-title-source" class="mp-title-source">НЕИЗВЕСТНО</div>
+                </div>
+                <div id="mp-track-artist" class="mp-track-artist">Неизвестный исполнитель</div>
+                <div id="mp-track-album" class="mp-track-album">Неизвестный альбом</div>
+            </div>
+
+            <div class="mp-facts">
+                <div class="mp-fact mp-fact-genre">
+                    <div class="mp-fact-label">ЖАНР · ГОД · №</div>
+                    <div id="mp-genre" class="mp-fact-value">—</div>
+                </div>
+                <div class="mp-fact mp-fact-extra">
+                    <div class="mp-fact-label">АЛЬБОМ-АРТИСТ · КОМПОЗИТОР</div>
+                    <div id="mp-extra" class="mp-fact-value">—</div>
+                </div>
+                <div class="mp-fact mp-fact-tags">
+                    <div class="mp-fact-label">ДРУГИЕ ТЕГИ</div>
+                    <div id="mp-tags" class="mp-fact-value">—</div>
+                </div>
+            </div>
+
+            <div id="mp-progress" class="mp-progress">
+                <div id="mp-elapsed" class="mp-time mp-time-elapsed">--:--</div>
+                <div class="mp-progress-track">
+                    <div id="mp-progress-fill" class="mp-progress-fill" style="width:0%;"></div>
+                    <div id="mp-progress-knob" class="mp-progress-knob" style="left:0%;"></div>
+                </div>
+                <div id="mp-duration" class="mp-time mp-time-duration">--:--</div>
+                <div id="mp-duration-source" class="mp-duration-source">ДЛИТЕЛЬНОСТЬ · НЕИЗВЕСТНО</div>
+            </div>
+
+            <div id="mp-controls" class="mp-controls">
+                <div id="mp-control-previous" class="mp-control mp-control-prev" data-action="previous">
+                    <span class="mp-control-icon">◀◀</span>
+                </div>
+                <div id="mp-control-toggle" class="mp-control mp-control-play mp-control-main" data-action="toggle">
+                    <span id="mp-play-icon" class="mp-control-icon">▶</span>
+                </div>
+                <div id="mp-control-next" class="mp-control mp-control-next" data-action="next">
+                    <span class="mp-control-icon">▶▶</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="mp-message-bar" class="mp-message-bar">Подключите USB-устройство</div>
+
+    <footer id="footer" class="mp-footer">
+        <span>↑ ↓ НАВИГАЦИЯ</span>
+        <span>ENTER ВЫБРАТЬ</span>
+        <span>◀ ▶ ПУЛЬТ</span>
+        <span>RETURN НАЗАД</span>
+    </footer>
+
+    <div id="mp-diagnostics" class="mp-diagnostics" aria-hidden="true">
+        <span id="status">IDLE</span>
+        <span id="mp-state">IDLE</span>
+        <span id="mp-generation">0</span>
+        <span id="mp-callback">—</span>
+        <span id="mp-mode">library</span>
+        <span id="mp-mode-queue">QUEUE</span>
+        <span id="mp-fs">UNKNOWN</span>
+        <span id="mp-roots"></span>
+        <span id="mp-path"></span>
+        <span id="mp-file"></span>
+        <span id="mp-runtime">UNKNOWN</span>
+        <span id="mp-last-key">—</span>
+        <span id="mp-selection">—</span>
+        <span id="mp-queue-count">0</span>
+        <span id="mp-scroll-queue">1 / 1</span>
+        <span id="mp-track">—</span>
+        <span id="mp-message">Подключите USB-устройство</span>
+        <span id="mp-keyhint">↑ ↓ НАВИГАЦИЯ · ENTER ВЫБРАТЬ · ◀ ▶ ПУЛЬТ · RETURN НАЗАД</span>
+        <span id="mp-sidebar-track-title">Неизвестно</span>
+        <span id="mp-sidebar-track-subtitle">Неизвестный исполнитель</span>
+        <span id="mp-meta-source">—</span>
+        <span id="mp-meta-track">—</span>
+        <span id="mp-meta-title">Неизвестно</span>
+        <span id="mp-meta-artist">Неизвестный исполнитель</span>
+        <span id="mp-meta-album">Неизвестный альбом</span>
+        <span id="mp-meta-genre">—</span>
+        <span id="mp-meta-albumartist">—</span>
+        <span id="mp-meta-composer">—</span>
+        <span id="mp-meta-tags">—</span>
+        <span id="mp-meta-duration">--:--</span>
+        <span id="mp-duration-kind">UNKNOWN_DURATION</span>
+        <span id="mp-meta-format">ФОРМАТ: —</span>
+    </div>
+
+    <div id="music-player-object-container" class="mp-native-object" style="width:0px;height:0px;overflow:hidden;">
+        <OBJECT id="music-player-native" classid="clsid:SAMSUNG-INFOLINK-PLAYER"
+            style="width:0px;height:0px;display:block;"></OBJECT>
+    </div>
+</div>
+
+<script type="text/javascript" src="js/runtime/api-registry.js"></script>
+<script type="text/javascript" src="js/runtime/input-manager.js"></script>
+<script type="text/javascript" src="js/runtime/tv-manager.js"></script>
+<script type="text/javascript" src="js/runtime/system-manager.js"></script>
+<script type="text/javascript" src="js/runtime/media-manager.js"></script>
+<script type="text/javascript" src="js/runtime/control-manager.js"></script>
+<script type="text/javascript" src="js/runtime/apps-manager.js"></script>
+<script type="text/javascript" src="js/runtime/application-registry.js"></script>
+<script type="text/javascript" src="js/runtime/application-runtime.js"></script>
+<script type="text/javascript" src="js/runtime/svyatogor-apps.js"></script>
+<script type="text/javascript" src="js/runtime/runtime.js"></script>
+<script type="text/javascript" src="js/runtime/sections-registry.js"></script>
+<script type="text/javascript" src="js/navigation.js"></script>
+<script type="text/javascript" src="js/input.js"></script>
+<script type="text/javascript" src="js/sections.js"></script>
+<script type="text/javascript" src="js/runtime/music-library.js"></script>
+<script type="text/javascript" src="js/runtime/music-queue.js"></script>
+<script type="text/javascript" src="js/runtime/music-player-state.js"></script>
+<script type="text/javascript" src="js/runtime/music-player-controller.js"></script>
+<script type="text/javascript" src="js/id3.js"></script>
+<script type="text/javascript" src="js/runtime/usb-metadata-provider.js"></script>
+<script type="text/javascript" src="js/runtime/music-metadata.js"></script>
+<script type="text/javascript" src="js/music-player.js"></script>
+</body>
+</html>

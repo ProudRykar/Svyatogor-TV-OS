@@ -122,7 +122,7 @@ async function run() {
     await page.goto(base + '/runtime-apps.html', {waitUntil: 'networkidle'});
     await page.waitForFunction(function () {
         return window.RuntimeApps && RuntimeApps.runtime &&
-            RuntimeApps.getApps().length === 3;
+            RuntimeApps.getApps().length === 6;
     });
 
     report.steps.initial = await page.evaluate(function () {
@@ -206,7 +206,7 @@ async function run() {
     attachDiagnostics(mockPage, base, report);
     await mockPage.goto(base + '/runtime-apps.html?mock=1', {waitUntil: 'networkidle'});
     await mockPage.waitForFunction(function () {
-        return window.RuntimeApps && RuntimeApps.getApps().length === 3;
+        return window.RuntimeApps && RuntimeApps.getApps().length === 6;
     });
     report.steps.mock = await mockPage.evaluate(function () {
         const snapshot = RuntimeApps.runtime.application.getSnapshot();
@@ -224,11 +224,11 @@ async function run() {
     const s = report.steps;
     report.pass =
         s.initial.mockMode === false &&
-        s.initial.appCount === 3 &&
-        s.initial.ids.join(',') === 'home,system,diagnostics' &&
+        s.initial.appCount === 6 &&
+        s.initial.ids.join(',') === 'home,system,diagnostics,vk-music,usb-music,music-player' &&
         s.initial.activeId === null &&
         s.initial.eventCount === 0 &&
-        s.initial.rows === 3 &&
+        s.initial.rows === 6 &&
         s.initial.allowTVRead === false &&
         s.initial.allowTVControl === false &&
         s.initial.controlMock === true &&
@@ -247,13 +247,14 @@ async function run() {
         s.exit.url === '/runtime-apps.html' &&
         s.exit.status.indexOf('EXIT') !== -1 &&
         s.return.url === '/index.html' &&
-        s.home.apps.indexOf('Home') !== -1 &&
-        s.home.apps.indexOf('System') !== -1 &&
-        s.home.apps.indexOf('Diagnostics') !== -1 &&
+        // The viewer Home Screen no longer exposes internal runtime apps.
+        s.home.apps.length === 0 &&
         s.home.sections.indexOf('Приложения') !== -1 &&
+        s.home.sections.indexOf('Браузер') !== -1 &&
+        s.home.sections.indexOf('Система') !== -1 &&
         s.mock.mockMode === true &&
         s.mock.activeId === null &&
-        s.mock.appCount === 3 &&
+        s.mock.appCount === 6 &&
         s.mock.allowTVRead === false &&
         s.mock.allowTVControl === false &&
         s.mock.status.indexOf('NO SAMSUNG API') !== -1 &&

@@ -1,0 +1,44 @@
+/*
+ * Svyatogor TV OS - Player API Discovery screen styles.
+ * Base layout comes from css/main.css and css/diagnostics.css.
+ * The old Orsay WebKit does not scroll this canvas reliably with CSS overflow,
+ * so the controller moves #diag-content; nothing below may clip long values.
+ */
+#pad-rows .diag-table th:nth-child(1),
+#pad-rows .diag-table td:nth-child(1),
+#pad-native-rows .diag-table th:nth-child(1),
+#pad-native-rows .diag-table td:nth-child(1) {
+    width: 26%;
+}
+
+#pad-rows .diag-table th:nth-child(2),
+#pad-rows .diag-table td:nth-child(2),
+#pad-native-rows .diag-table th:nth-child(2),
+#pad-native-rows .diag-table td:nth-child(2) {
+    width: 22%;
+}
+
+#pad-rows .diag-table th:nth-child(3),
+#pad-rows .diag-table td:nth-child(3),
+#pad-native-rows .diag-table th:nth-child(3),
+#pad-native-rows .diag-table td:nth-child(3) {
+    width: 52%;
+}
+
+#pad-rows .diag-test-details,
+#pad-native-rows .diag-test-details,
+#pad-log .diag-test-details,
+#pad-native-log .diag-test-details {
+    max-height: none;
+    overflow: visible;
+    white-space: normal;
+}
+
+#pad-session {
+    word-wrap: break-word;
+    word-break: break-all;
+}
+
+.diag-card-grid {
+    width: 840px;
+}

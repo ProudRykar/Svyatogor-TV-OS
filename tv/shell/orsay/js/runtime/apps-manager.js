@@ -148,6 +148,37 @@ Svyatogor.Runtime = Svyatogor.Runtime || {};
     };
 
     /**
+     * Returns only applications whose launch was confirmed on the target
+     * device. The provider owns the guarded launch path; AppsManager only
+     * reads its records so the Applications screen has a single honest source.
+     */
+    AppsManager.prototype.getConfirmedApplications = function () {
+        var provider = namespace.ExternalAppsProvider;
+        if (!provider || typeof provider.getApplications !== "function") {
+            return [];
+        }
+        return provider.getApplications();
+    };
+
+    /**
+     * Explains why no full installed-app catalog is shown. This is discovery
+     * status, not a simulated inventory: no API is called and no app ID is
+     * inferred from widgetlist.xml or community lists.
+     */
+    AppsManager.prototype.getDiscoveryStatus = function () {
+        var confirmed = this.getConfirmedApplications();
+        return {
+            status: CATALOG_STATUS,
+            ok: false,
+            inventoryAvailable: false,
+            confirmedCount: confirmed.length,
+            reason: "No documented read-only Orsay 2012 widget inventory API",
+            note: "Only device-confirmed launch scenarios are shown; " +
+                "widgetlist.xml is a deployment manifest, not an installed-app list"
+        };
+    };
+
+    /**
      * No state-changing call is possible here. The counter is only a QA trace
      * proving that an attempt happened after ENTER, not a successful launch.
      */

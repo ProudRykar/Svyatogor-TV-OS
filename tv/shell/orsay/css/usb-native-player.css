@@ -1,0 +1,256 @@
+/* Svyatogor TV OS - native Player API diagnostic skin (960x540, ES5-era CSS). */
+
+html,
+body {
+    background-color: #070a10;
+}
+
+#app {
+    background-image: linear-gradient(180deg, #0b1424 0%, #070a10 60%);
+}
+
+#version {
+    color: #7fd8ff;
+}
+
+.native-eyebrow {
+    color: #7fd8ff;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+#native-hero {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 860px;
+}
+
+#native-hero h1 {
+    margin-top: 5px;
+    color: #ffffff;
+    font-size: 28px;
+    font-weight: normal;
+    line-height: 34px;
+}
+
+#native-summary {
+    margin-top: 5px;
+    width: 860px;
+    color: #9fb4cf;
+    font-size: 12px;
+    line-height: 16px;
+}
+
+#native-path {
+    position: absolute;
+    left: 0;
+    top: 68px;
+    width: 860px;
+    height: 60px;
+    padding: 7px 10px;
+    border: 1px solid #22334b;
+    background-color: #0e1725;
+    box-sizing: border-box;
+}
+
+#native-path-label {
+    color: #60728d;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+#native-path-value {
+    margin-top: 3px;
+    color: #ffffff;
+    font-size: 15px;
+    line-height: 19px;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+#native-path-meta {
+    margin-top: 3px;
+    color: #7fd8ff;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+#native-actions {
+    position: absolute;
+    left: 0;
+    top: 140px;
+    width: 360px;
+}
+
+#native-actions-title,
+.native-panel-title {
+    margin-bottom: 6px;
+    color: #60728d;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.native-action {
+    position: relative;
+    width: 360px;
+    height: 31px;
+    margin-bottom: 5px;
+    padding: 4px 9px;
+    border: 2px solid #22334b;
+    background-color: #101a29;
+    box-sizing: border-box;
+}
+
+.native-action.focused {
+    border-color: #7fd8ff;
+    background-color: #17283f;
+    box-shadow: 0 0 14px rgba(127, 216, 255, 0.28);
+}
+
+.native-action-label {
+    display: block;
+    color: #ffffff;
+    font-size: 12px;
+    line-height: 15px;
+    letter-spacing: 1px;
+}
+
+.native-action-hint {
+    display: block;
+    color: #8fa7c6;
+    font-size: 9px;
+    line-height: 11px;
+}
+
+#native-browser {
+    position: absolute;
+    left: 0;
+    top: 140px;
+    width: 360px;
+}
+
+#native-browser-title {
+    margin-bottom: 6px;
+    color: #60728d;
+    font-size: 9px;
+    letter-spacing: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.native-entry {
+    position: relative;
+    width: 360px;
+    height: 31px;
+    margin-bottom: 5px;
+    padding: 4px 9px;
+    border: 2px solid #22334b;
+    background-color: #101a29;
+    box-sizing: border-box;
+}
+
+.native-entry.focused {
+    border-color: #7fd8ff;
+    background-color: #17283f;
+    box-shadow: 0 0 14px rgba(127, 216, 255, 0.28);
+}
+
+.native-entry-label {
+    display: block;
+    color: #ffffff;
+    font-size: 12px;
+    line-height: 15px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.native-entry-hint {
+    display: block;
+    color: #8fa7c6;
+    font-size: 9px;
+    line-height: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.native-entry-empty {
+    color: #60728d;
+    font-size: 10px;
+    line-height: 14px;
+}
+
+#native-info {
+    position: absolute;
+    left: 375px;
+    top: 140px;
+    width: 485px;
+    height: 258px;
+    padding: 9px 10px;
+    border: 1px solid #22334b;
+    background-color: #0e1725;
+    box-sizing: border-box;
+}
+
+#native-plugin-state,
+#native-duration {
+    color: #c8d8ef;
+    font-size: 10px;
+    line-height: 15px;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+#native-metadata {
+    margin-bottom: 8px;
+    color: #9fb4cf;
+    font-size: 9px;
+    line-height: 13px;
+}
+
+#native-log {
+    width: 463px;
+    height: 148px;
+    overflow: hidden;
+    background-color: #09111c;
+    border: 1px solid #1b2a3f;
+    box-sizing: border-box;
+}
+
+.native-log-row {
+    color: #a9bdd7;
+    font-size: 9px;
+    line-height: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    padding: 0 5px;
+}
+
+.native-call {
+    color: #7fd8ff;
+}
+
+.native-event {
+    color: #a4e6b5;
+}
+
+.native-error {
+    color: #ff8f8f;
+}
+
+.native-log-empty {
+    color: #60728d;
+    font-size: 9px;
+    line-height: 13px;
+    padding: 0 5px;
+}
+
+#native-keyhint {
+    color: #60728d;
+    font-size: 9px;
+}
+
+#footer .mock-mode {
+    color: #7fd8ff;
+}

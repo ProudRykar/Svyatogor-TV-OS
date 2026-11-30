@@ -107,7 +107,7 @@ check('single ENTER-only XHR trigger',
 
 // No forbidden transports/commands in executable app JS.
 const forbidden = ['SetMainTVSource', 'SendKeyCode', 'pluginSef',
-    'WebSocket', 'fetch(', '/run', '.Open()', '.Execute()'];
+    'WebSocket', 'fetch(', '"/run"', "'/run'", '.Open()', '.Execute()'];
 let forbiddenHit = [];
 appJs().forEach(function (entry) {
     /* control-manager.js only documents forbidden names; it has no transport. */

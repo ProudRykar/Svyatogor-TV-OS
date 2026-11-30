@@ -72,3 +72,93 @@ tv/shell/orsay/tests/visual-qa/*.traineddata
 .env
 .env.*
 !.env.example
+
+# ============================================================
+# Generated test fixtures
+# ============================================================
+
+# Generated MP3 fixtures (keep generate.py)
+tv/shell/orsay/tests/fixtures/usb-music/*.mp3
+
+# ============================================================
+# Visual QA artifacts
+# ============================================================
+
+# Screenshots and generated QA reports
+tv/shell/orsay/tests/visual-qa/artifacts/
+
+# OCR models
+tv/shell/orsay/tests/visual-qa/*.traineddata
+
+# ============================================================
+# Build and distribution
+# ============================================================
+
+# Generated Samsung Widget packages
+tv/shell/orsay/Widget/*.zip
+
+# Temporary build output
+dist/
+build/
+release/
+
+# ============================================================
+# Local research and reverse engineering
+# ============================================================
+
+# Extracted firmware images and unpacked firmware
+**/extracted/
+**/firmware-extracted/
+
+# Ghidra projects and databases
+**/*.gpr
+**/*.rep/
+**/*.prp
+
+# Native binary analysis artifacts
+**/*.elf
+**/*.so
+**/*.o
+**/*.a
+
+# ============================================================
+# Browser / automation artifacts
+# ============================================================
+
+playwright-report/
+test-results/
+coverage/
+.nyc_output/
+
+# ============================================================
+# Temporary diagnostic output
+# ============================================================
+
+*.trace
+*.dump
+*.core
+core.*
+
+# ============================================================
+# Editor / tooling
+# ============================================================
+
+.cache/
+.tmp/
+.temp/
+
+# ============================================================
+# Diagnostic sessions and research artifacts
+# ============================================================
+
+# Debug bridge collector output (events, metadata, reports)
+debug/sessions/
+
+# Local firmware/REA workspace and extracted images
+mst10_research/
+
+# One-off local scratch script
+/f.sh
+
+# Written diagnostic/research documentation stays tracked
+!docs/**/*.md

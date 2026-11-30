@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+
+    <title>Svyatogor TV OS - CImageViewer Functional Test</title>
+
+    <script type="text/javascript" src="$MANAGER_WIDGET/Common/API/Widget.js"></script>
+    <script type="text/javascript" src="$MANAGER_WIDGET/Common/API/TVKeyValue.js"></script>
+    <script type="text/javascript" src="$MANAGER_WIDGET/Common/API/CImageViewer.js"></script>
+    <script type="text/javascript" src="$MANAGER_WIDGET/Common/webapi/1.0/webapis.js"></script>
+
+    <script type="text/javascript" src="js/runtime/api-registry.js"></script>
+    <script type="text/javascript" src="js/runtime/input-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/tv-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/system-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/media-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/control-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/apps-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/application-registry.js"></script>
+    <script type="text/javascript" src="js/runtime/application-runtime.js"></script>
+    <script type="text/javascript" src="js/runtime/svyatogor-apps.js"></script>
+    <script type="text/javascript" src="js/runtime/runtime.js"></script>
+    <script type="text/javascript" src="js/navigation.js"></script>
+    <script type="text/javascript" src="js/system-imageviewer.js"></script>
+
+    <link rel="stylesheet" type="text/css" href="css/main.css">
+    <link rel="stylesheet" type="text/css" href="css/system-imageviewer.css">
+</head>
+
+<body onload="SystemImageViewer.onLoad();">
+
+    <div id="app">
+        <header id="header">
+            <div id="logo">SVYATOGOR · CIMAGEVIEWER</div>
+            <div id="version">MANUAL FUNCTIONAL TEST</div>
+        </header>
+
+        <div id="mock-banner" class="mock-banner" style="display:none;">
+            MOCK MODE · NO CIMAGEVIEWER CALLS
+        </div>
+
+        <main id="main">
+            <section id="iv-hero">
+                <div id="iv-eyebrow">ORSAY 2012 · UE32ES6307 · 960×540</div>
+                <h1>Media Source + CImageViewer test</h1>
+                <div id="iv-policy">КАЖДОЕ ДЕЙСТВИЕ ВЫПОЛНЯЕТСЯ ОТДЕЛЬНО · ENTER ТОЛЬКО ПО ВЫБОРУ</div>
+            </section>
+
+            <div id="iv-warning">
+                ПЕРЕД ТЕСТОМ САМОСТОЯТЕЛЬНО ВЫБЕРИТЕ ИСТОЧНИК MEDIA ЧЕРЕЗ ПУЛЬТ. СТРАНИЦА НЕ ПЕРЕКЛЮЧАЕТ ИСТОЧНИК.
+                ЗАПОМНИТЕ ТЕКУЩИЙ ИСТОЧНИК И ПОСЛЕ ТЕСТА ВЕРНИТЕСЬ КНОПКОЙ SOURCE. АВТОВОЗВРАТА НЕТ.
+            </div>
+
+            <section id="iv-source-section">
+                <h2>MEDIA SOURCE <small>READ-ONLY DIAGNOSTICS · NO CALL ON LOAD</small></h2>
+                <div class="iv-diag-row"><span>webapis.tv.window</span><b id="iv-source-api">NOT_PROBED</b></div>
+                <div class="iv-diag-row"><span>methods</span><b id="iv-source-methods">NOT_PROBED</b></div>
+                <div class="iv-diag-row"><span>current source</span><b id="iv-source-current">NOT_READ</b></div>
+                <div class="iv-diag-row"><span>available sources</span><b id="iv-source-list">NOT_PROBED</b></div>
+                <div class="iv-diag-row"><span>restore</span><b id="iv-source-restore">NOT_PROBED</b></div>
+            </section>
+
+            <section id="iv-list-section">
+                <h2>ДЕЙСТВИЯ <small>↑/↓ ВЫБОР · ENTER ВЫПОЛНИТЬ · ESC НАЗАД</small></h2>
+                <div id="iv-actions"></div>
+            </section>
+
+            <aside id="iv-focus">
+                <div id="iv-focus-title">READY</div>
+                <div id="iv-focus-detail">Выберите действие. Ни одно действие не выполняется при загрузке.</div>
+            </aside>
+        </main>
+
+        <footer id="footer">
+            <span>SVYATOGOR PROJECT</span>
+            <span id="status">MANUAL ACTIONS ONLY</span>
+            <span id="iv-keyhint">↑/↓ · ENTER · ESC · BACKSPACE</span>
+        </footer>
+
+        <a href="javascript:void(0);" id="remote-focus"></a>
+    </div>
+
+</body>
+</html>

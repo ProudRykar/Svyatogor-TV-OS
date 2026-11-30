@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>Svyatogor TV OS - USB Music</title>
+
+    <script type="text/javascript" src="$MANAGER_WIDGET/Common/API/Widget.js"></script>
+    <script type="text/javascript" src="$MANAGER_WIDGET/Common/API/TVKeyValue.js"></script>
+    <script type="text/javascript" src="$MANAGER_WIDGET/Common/af/2.0.0/loader.js"></script>
+
+    <script type="text/javascript" src="js/runtime/api-registry.js"></script>
+    <script type="text/javascript" src="js/runtime/input-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/tv-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/system-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/media-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/control-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/apps-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/application-registry.js"></script>
+    <script type="text/javascript" src="js/runtime/application-runtime.js"></script>
+    <script type="text/javascript" src="js/runtime/svyatogor-apps.js"></script>
+    <script type="text/javascript" src="js/runtime/runtime.js"></script>
+    <script type="text/javascript" src="js/navigation.js"></script>
+    <script type="text/javascript" src="js/id3.js"></script>
+    <script type="text/javascript" src="js/usb-music.js"></script>
+
+    <link rel="stylesheet" type="text/css" href="css/main.css">
+    <link rel="stylesheet" type="text/css" href="css/usb-music.css">
+</head>
+
+<body onload="UsbMusic.onLoad();">
+
+    <div id="app">
+        <header id="header">
+            <div id="logo">Svyatogor<span>TV OS</span></div>
+            <div id="version">USB MUSIC</div>
+        </header>
+
+        <div id="mock-banner" class="mock-banner" style="display:none;">
+            ПРОВЕРКА ИНТЕРФЕЙСА · САМСУНГОВСКИЕ USB API НЕ ВЫЗЫВАЮТСЯ
+        </div>
+
+        <main id="main">
+            <section id="usb-hero">
+                <div class="usb-eyebrow">МУЗЫКА · USB</div>
+                <h1>Моя музыка</h1>
+                <div id="usb-summary">
+                    Выбор MP3 делается штатным окном USB.
+                </div>
+            </section>
+
+            <section id="usb-browser">
+                <div id="usb-list"></div>
+            </section>
+
+            <section id="usb-now">
+                <div id="usb-now-cover"><span>♪</span></div>
+                <div id="usb-now-text">
+                    <div id="usb-now-title">НЕТ ВЫБРАННОГО ТРЕКА</div>
+                    <div id="usb-now-detail"></div>
+                    <div id="usb-now-progress">00:00 / 00:00</div>
+                    <div id="usb-now-state">ОЖИДАНИЕ</div>
+                </div>
+                <div id="usb-note">
+                    ID3 И ОБЛОЖКИ: ТОЛЬКО ПРИ НАЛИЧИИ БАЙТОВОГО ДОСТУПА К ФАЙЛУ
+                </div>
+            </section>
+
+            <audio id="usb-audio" preload="none"></audio>
+        </main>
+
+        <footer id="footer">
+            <span>SVYATOGOR TV OS</span>
+            <span id="status">USB MUSIC</span>
+            <span id="usb-keyhint">▲ ▼ ВЫБОР · ENTER ДЕЙСТВИЕ</span>
+        </footer>
+
+        <a href="javascript:void(0);" id="remote-focus"></a>
+    </div>
+
+</body>
+</html>

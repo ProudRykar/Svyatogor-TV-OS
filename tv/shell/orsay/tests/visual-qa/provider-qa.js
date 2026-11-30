@@ -190,7 +190,7 @@ async function run() {
     });
 
     report.pass =
-        report.browser.appVersion === '1.10.2-system-apps' &&
+        report.browser.appVersion === '1.10.4-media-source' &&
         report.browser.providerNames.length === 1 &&
         report.browser.providerNames[0] === 'mock' &&
         report.browser.apiClass === 'function' &&

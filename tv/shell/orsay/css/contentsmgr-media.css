@@ -1,0 +1,39 @@
+/*
+ * Svyatogor TV OS - USB Media Browser screen styles.
+ * Base layout comes from css/main.css and css/diagnostics.css.
+ * The old Orsay WebKit does not scroll this canvas reliably with CSS overflow,
+ * so the controller moves #diag-content; nothing below may clip long values.
+ */
+#cmm-rows .diag-table th:nth-child(1),
+#cmm-rows .diag-table td:nth-child(1) {
+    width: 24%;
+}
+
+#cmm-rows .diag-table th:nth-child(2),
+#cmm-rows .diag-table td:nth-child(2) {
+    width: 14%;
+}
+
+#cmm-rows .diag-table th:nth-child(3),
+#cmm-rows .diag-table td:nth-child(3) {
+    width: 62%;
+}
+
+#cmm-rows .diag-test-details,
+#cmm-metadata .diag-test-details,
+#cmm-player .diag-test-details,
+#cmm-log .diag-test-details {
+    max-height: none;
+    overflow: visible;
+    white-space: normal;
+}
+
+#cmm-current-path,
+#cmm-selected-path {
+    word-wrap: break-word;
+    word-break: break-all;
+}
+
+.diag-card-grid {
+    width: 840px;
+}

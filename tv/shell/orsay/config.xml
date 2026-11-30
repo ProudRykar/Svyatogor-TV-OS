@@ -2,7 +2,7 @@
 <widget>
     <type>user</type>
     <cpname>Svyatogor</cpname>
-    <ver>1.1020</ver>
+    <ver>1.1050</ver>
     <mgrver>1.000</mgrver>
 
     <fullwidget>y</fullwidget>
@@ -18,7 +18,7 @@
     <hubsite>n</hubsite>
 
     <widgetname>Svyatogor TV OS</widgetname>
-    <description>Svyatogor Smart TV Shell</description>
+    <description>Svyatogor Smart TV Shell - user interface 1.1050</description>
 
     <!--
       Native Orsay Widget resolution confirmed on UE32ES6307: 960x540.

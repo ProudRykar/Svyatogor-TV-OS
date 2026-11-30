@@ -42,74 +42,57 @@
     <script type="text/javascript" src="js/runtime/application-registry.js"></script>
     <script type="text/javascript" src="js/runtime/application-runtime.js"></script>
     <script type="text/javascript" src="js/runtime/svyatogor-apps.js"></script>
-    <script type="text/javascript" src="js/runtime/real-renderingcontrol-provider.js"></script>
-    <script type="text/javascript" src="js/runtime/native-read-provider.js"></script>
     <script type="text/javascript" src="js/runtime/runtime.js"></script>
-    <script type="text/javascript" src="js/runtime/display-diagnostics.js"></script>
-    <script type="text/javascript" src="js/runtime/device-data.js"></script>
+    <script type="text/javascript" src="js/runtime/external-apps-provider.js"></script>
     <script type="text/javascript" src="js/navigation.js"></script>
+    <script type="text/javascript" src="js/main.js"></script>
 
-    <!-- Application -->
     <link rel="stylesheet" type="text/css" href="css/main.css">
     <link rel="stylesheet" type="text/css" href="css/home.css">
-
-    <script type="text/javascript" src="js/main.js"></script>
 </head>
 
 <body onload="Main.onLoad();">
 
     <div id="app">
-
         <header id="header">
-            <div id="logo">SVYATOGOR <span>TV OS</span></div>
-            <div id="source-indicator">SOURCE · <span id="source-indicator-value">—</span></div>
-            <div id="system-status">SYSTEM · READY</div>
-            <div id="clock">--.--.---- --:--</div>
-            <div id="version">SVYATOGOR RUNTIME</div>
+            <div id="logo">Svyatogor<span>TV OS</span></div>
+            <div id="clock"></div>
+            <div id="status-indicator">
+                <span class="status-dot"></span>
+                <span id="system-status">НЕТ ДАННЫХ</span>
+            </div>
+            <div id="version">SVYATOGOR TV OS</div>
         </header>
 
         <div id="mock-banner" class="mock-banner" style="display:none;">
-            MOCK MODE · DEMO DATA ONLY · NO SAMSUNG API / SEF / TV OPERATIONS
+            ПРОВЕРКА ИНТЕРФЕЙСА · САМСУНГОВСКИЕ API НЕ ВЫЗЫВАЮТСЯ
         </div>
 
         <main id="main">
-
             <section id="hero">
-                <div class="eyebrow">WELCOME HOME</div>
-                <h1>Svyatogor</h1>
-                <p>Unified home entertainment system</p>
-                <div id="hero-source">
-                    <div id="hero-source-label">CURRENT SOURCE</div>
-                    <div id="hero-source-value">—</div>
-                </div>
+                <div class="eyebrow">СМАРТ ТВ</div>
+                <h1>Что хотите посмотреть?</h1>
+                <p>Выберите раздел стрелками и нажмите ENTER</p>
             </section>
 
-            <section id="section-navigation" class="home-section">
-                <h2>РАЗДЕЛЫ <small>КРУПНЫЕ КАРТОЧКИ · ENTER ОТКРЫТЬ</small></h2>
-                <div id="sections-list" class="item-row"></div>
+            <section id="section-navigation">
+                <h2>ОСНОВНОЕ</h2>
+                <div id="sections-list"></div>
             </section>
 
-            <section id="section-apps" class="home-section">
-                <h2>ПРИЛОЖЕНИЯ <small>ВНУТРЕННИЕ ПРИЛОЖЕНИЯ SVYATOGOR</small></h2>
-                <div id="apps-list" class="item-row"></div>
+            <section id="focus-panel">
+                <div id="focus-title">ТВ</div>
+                <div id="focus-detail">Выберите раздел</div>
             </section>
-
-            <div id="focus-panel">
-                <div id="focus-title">HOME READY</div>
-                <div id="focus-detail">Выберите раздел стрелками пульта</div>
-            </div>
-
         </main>
 
         <footer id="footer">
-            <span>SVYATOGOR PROJECT</span>
-            <span id="status">SYSTEM INITIALIZED</span>
-            <span id="keyhint">↑/↓ РАЗДЕЛ · ←/→ ЭЛЕМЕНТ · ENTER ОТКРЫТЬ</span>
+            <span>SVYATOGOR TV OS</span>
+            <span id="status">ГЛАВНЫЙ ЭКРАН</span>
+            <span id="keyhint">◀ ▶ ВЫБОР · ENTER ОТКРЫТЬ · RETURN НАЗАД · EXIT ВЫХОД</span>
         </footer>
 
-        <!-- Remote control focus target. InputManager is the only key handler. -->
         <a href="javascript:void(0);" id="remote-focus"></a>
-
     </div>
 
 </body>

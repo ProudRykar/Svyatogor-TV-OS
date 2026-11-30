@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+
+    <title>Svyatogor TV OS - ContentsMgr USB Media Browser</title>
+
+    <!-- Samsung Orsay Common API (missing scripts are ignored gracefully) -->
+    <script type="text/javascript" src="$MANAGER_WIDGET/Common/API/Widget.js"></script>
+    <script type="text/javascript" src="$MANAGER_WIDGET/Common/API/TVKeyValue.js"></script>
+    <script type="text/javascript" src="$MANAGER_WIDGET/Common/API/Plugin.js"></script>
+
+    <!-- Svyatogor Runtime -->
+    <script type="text/javascript" src="js/runtime/api-registry.js"></script>
+    <script type="text/javascript" src="js/runtime/input-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/tv-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/system-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/media-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/control-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/apps-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/application-registry.js"></script>
+    <script type="text/javascript" src="js/runtime/application-runtime.js"></script>
+    <script type="text/javascript" src="js/navigation.js"></script>
+    <script type="text/javascript" src="js/runtime/runtime.js"></script>
+    <script type="text/javascript" src="js/runtime/contentsmgr-probe.js"></script>
+    <script type="text/javascript" src="js/runtime/contentsmgr-media.js"></script>
+    <script type="text/javascript" src="js/runtime/contentsmgr-media-screen.js"></script>
+
+    <link rel="stylesheet" type="text/css" href="css/main.css">
+    <link rel="stylesheet" type="text/css" href="css/diagnostics.css">
+    <link rel="stylesheet" type="text/css" href="css/contentsmgr-media.css">
+</head>
+
+<body onload="ContentsMgrMediaScreen.onLoad();">
+
+    <div id="app">
+
+        <header id="header">
+            <div id="logo">SVYATOGOR · USB MEDIA BROWSER</div>
+            <div id="version">READ-ONLY · NATIVE PLAYER PROBE</div>
+        </header>
+
+        <div id="diag-scroll">
+            <div id="diag-content">
+
+                <div id="mock-banner" class="mock-banner" style="display:none;">
+                    MOCK MODE · TEST DATA ONLY · NO SAMSUNG API / SEF / PLAYBACK
+                </div>
+
+                <section id="cmm-status-section" class="diag-section">
+                    <h2>BROWSER STATUS</h2>
+                    <div class="diag-card-grid">
+                        <div class="diag-card">
+                            <div class="diag-label">RUNTIME</div>
+                            <div class="diag-value" id="cmm-runtime">INITIALIZING</div>
+                        </div>
+                        <div class="diag-card">
+                            <div class="diag-label">CURRENT DIRECTORY</div>
+                            <div class="diag-value" id="cmm-current-path">-</div>
+                        </div>
+                        <div class="diag-card">
+                            <div class="diag-label">SELECTED FILE (FULL PATH)</div>
+                            <div class="diag-value" id="cmm-selected-path">НЕТ ВЫБРАННОГО MP3</div>
+                        </div>
+                        <div class="diag-card">
+                            <div class="diag-label">LAST KEY</div>
+                            <div class="diag-value" id="cmm-last-key">NONE</div>
+                        </div>
+                    </div>
+                    <div class="diag-note">
+                        Initial directory is the user-confirmed USB mount path <b>/dtv/usb/sda</b>.
+                        Device enumeration is not repeated here.
+                    </div>
+                </section>
+
+                <section id="cmm-list-section" class="diag-section">
+                    <h2>FILES AND DIAGNOSTIC ACTIONS</h2>
+                    <div class="diag-panel-warning">
+                        UP/DOWN — выбор строки с автопрокруткой до выбранной строки.
+                        YELLOW — прокрутка вверх, BLUE — вниз на 10 строк.
+                        LEFT — родительская директория. RIGHT — вход в папку.
+                        ENTER — выбрать MP3 или выполнить действие. BACK — возврат.
+                        Прокрутка идёт через сдвиг контейнера, а не через CSS overflow.
+                    </div>
+                    <div id="cmm-rows"></div>
+                </section>
+
+                <section id="cmm-metadata-section" class="diag-section">
+                    <h2>METADATA PROBE</h2>
+                    <div id="cmm-metadata"></div>
+                </section>
+
+                <section id="cmm-player-section" class="diag-section">
+                    <h2>NATIVE PLAYER STATE</h2>
+                    <div id="cmm-player"></div>
+                </section>
+
+                <section id="cmm-log-section" class="diag-section">
+                    <h2>DIAGNOSTIC LOG</h2>
+                    <div id="cmm-log"></div>
+                </section>
+
+            </div>
+        </div>
+
+        <footer id="footer">
+            <span>SVYATOGOR PROJECT</span>
+            <span id="status">USB MEDIA BROWSER READY</span>
+            <span id="cmm-keyhint">UP/DOWN · SELECT + AUTO SCROLL · YELLOW/BLUE · PAGE SCROLL · LEFT · PARENT · RIGHT · ENTER DIR · ENTER · RUN · BACK · RETURN</span>
+        </footer>
+
+        <a href="javascript:void(0);" id="remote-focus"></a>
+
+    </div>
+
+    <!--
+      Stage 0 owns the ContentsMgr create/Open path and provides the hidden
+      container. Directory listing uses the WidgetEngine global FileSystem and
+      needs no SEF OBJECT. Only the Player SEF OBJECT is inserted when its
+      ENTER action is run.
+    -->
+    <div id="diag-contentsmgr-sef-container"
+         style="width:0px;height:0px;overflow:hidden;"></div>
+    <div id="cmm-player-sef-container"
+         style="width:0px;height:0px;overflow:hidden;"></div>
+
+</body>
+</html>

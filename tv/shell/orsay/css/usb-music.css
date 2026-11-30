@@ -1,0 +1,207 @@
+/* Svyatogor TV OS - USB Music skin (960x540, ES5-era CSS only). */
+
+html,
+body {
+    background-color: #070a10;
+}
+
+#app {
+    background-image: linear-gradient(180deg, #0b1424 0%, #070a10 60%);
+}
+
+#version {
+    color: #7fd8ff;
+}
+
+.usb-eyebrow {
+    color: #7fd8ff;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+#usb-hero h1 {
+    margin-top: 5px;
+    color: #ffffff;
+    font-size: 30px;
+    font-weight: normal;
+    line-height: 36px;
+}
+
+#usb-summary {
+    margin-top: 8px;
+    width: 860px;
+    color: #9fb4cf;
+    font-size: 12px;
+    line-height: 17px;
+}
+
+#usb-browser {
+    position: absolute;
+    left: 0;
+    top: 128px;
+    width: 860px;
+}
+
+#usb-list {
+    width: 860px;
+}
+
+.usb-row {
+    position: relative;
+    width: 860px;
+    height: 50px;
+    margin-bottom: 6px;
+    padding: 6px 12px;
+    border: 2px solid #22334b;
+    background-color: #101a29;
+    box-sizing: border-box;
+}
+
+.usb-row.focused {
+    border-color: #7fd8ff;
+    background-color: #17283f;
+    box-shadow: 0 0 14px rgba(127, 216, 255, 0.28);
+}
+
+.usb-cover {
+    position: absolute;
+    left: 8px;
+    top: 6px;
+    width: 36px;
+    height: 36px;
+    border: 1px solid #2c405b;
+    background-color: #0b1424;
+    color: #6d86a6;
+    text-align: center;
+    line-height: 36px;
+    font-size: 19px;
+    overflow: hidden;
+}
+
+.usb-cover img {
+    width: 36px;
+    height: 36px;
+    vertical-align: top;
+}
+
+.usb-row-name {
+    position: absolute;
+    left: 54px;
+    top: 7px;
+    width: 620px;
+    color: #ffffff;
+    font-size: 16px;
+    line-height: 20px;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.usb-row-detail {
+    position: absolute;
+    left: 54px;
+    top: 28px;
+    width: 620px;
+    color: #9fb4cf;
+    font-size: 11px;
+    line-height: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.usb-row-status {
+    position: absolute;
+    right: 12px;
+    top: 17px;
+    color: #7fd8ff;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+#usb-now {
+    position: absolute;
+    left: 0;
+    top: 382px;
+    width: 860px;
+    height: 92px;
+    padding: 8px;
+    border: 1px solid #22334b;
+    background-color: #0e1725;
+    box-sizing: border-box;
+}
+
+#usb-now-cover {
+    position: absolute;
+    left: 8px;
+    top: 8px;
+    width: 74px;
+    height: 74px;
+    border: 1px solid #2c405b;
+    background-color: #0b1424;
+    color: #6d86a6;
+    text-align: center;
+    line-height: 74px;
+    font-size: 32px;
+    overflow: hidden;
+}
+
+#usb-now-cover img {
+    width: 74px;
+    height: 74px;
+    vertical-align: top;
+}
+
+#usb-now-text {
+    position: absolute;
+    left: 92px;
+    top: 8px;
+    width: 550px;
+    height: 74px;
+}
+
+#usb-now-title {
+    color: #ffffff;
+    font-size: 17px;
+    line-height: 21px;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+#usb-now-detail {
+    margin-top: 2px;
+    color: #9fb4cf;
+    font-size: 11px;
+    line-height: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+#usb-now-progress {
+    margin-top: 6px;
+    color: #7fd8ff;
+    font-size: 13px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+#usb-now-state {
+    margin-top: 4px;
+    color: #91a9ce;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+#usb-note {
+    position: absolute;
+    right: 8px;
+    top: 8px;
+    width: 190px;
+    color: #60728d;
+    font-size: 9px;
+    line-height: 13px;
+    letter-spacing: 1px;
+}
+
+#usb-audio {
+    display: none;
+}

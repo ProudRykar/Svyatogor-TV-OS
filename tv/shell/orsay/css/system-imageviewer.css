@@ -1,0 +1,295 @@
+/* Svyatogor TV OS - CImageViewer functional test skin (native 960x540). */
+
+html,
+body {
+    background-color: #060910;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+#app {
+    height: 740px;
+    background-color: #060910;
+}
+
+#header {
+    left: 50px;
+    top: 24px;
+    width: 860px;
+    height: 50px;
+    border-bottom: 1px solid #1e2735;
+}
+
+#logo {
+    left: 0;
+    top: 2px;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: #ffffff;
+}
+
+#version {
+    right: 0;
+    top: 29px;
+    color: #69758a;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.mock-banner {
+    position: absolute;
+    left: 50px;
+    top: 78px;
+    width: 860px;
+    height: 18px;
+    border: 1px solid #a8692d;
+    background-color: #2a1c0d;
+    color: #ffc27a;
+    font-size: 9px;
+    line-height: 16px;
+    letter-spacing: 1px;
+}
+
+#main {
+    position: absolute;
+    left: 50px;
+    top: 100px;
+    width: 860px;
+}
+
+#iv-hero {
+    position: relative;
+    width: 860px;
+    height: 50px;
+}
+
+#iv-eyebrow {
+    color: #6ee7a8;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+#iv-hero h1 {
+    margin-top: 2px;
+    font-size: 24px;
+    font-weight: normal;
+    color: #ffffff;
+}
+
+#iv-policy {
+    margin-top: 2px;
+    color: #8490a4;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+#iv-warning {
+    position: absolute;
+    left: 0;
+    top: 54px;
+    width: 860px;
+    height: 38px;
+    padding: 5px 8px;
+    border: 1px solid #a8692d;
+    background-color: #2a1c0d;
+    color: #ffc27a;
+    font-size: 9px;
+    line-height: 12px;
+}
+
+#iv-source-section {
+    position: absolute;
+    left: 0;
+    top: 100px;
+    width: 860px;
+}
+
+#iv-source-section h2 {
+    color: #8daedc;
+    font-size: 10px;
+    font-weight: normal;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+}
+
+#iv-source-section h2 small {
+    margin-left: 8px;
+    color: #7185a6;
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.iv-diag-row {
+    position: relative;
+    height: 14px;
+    margin-bottom: 2px;
+    padding: 2px 8px;
+    border: 1px solid #1e2735;
+    background-color: #0d121c;
+}
+
+.iv-diag-row span {
+    position: absolute;
+    left: 8px;
+    top: 2px;
+    width: 180px;
+    color: #ffffff;
+    font-size: 10px;
+    line-height: 12px;
+}
+
+.iv-diag-row b {
+    position: absolute;
+    left: 195px;
+    right: 8px;
+    top: 2px;
+    color: #6ee7a8;
+    font-size: 9px;
+    line-height: 12px;
+    font-weight: normal;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#iv-list-section {
+    position: absolute;
+    left: 0;
+    top: 205px;
+    width: 860px;
+}
+
+#iv-list-section h2 {
+    color: #8daedc;
+    font-size: 10px;
+    font-weight: normal;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+}
+
+#iv-list-section h2 small {
+    margin-left: 8px;
+    color: #7185a6;
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.iv-group {
+    height: 14px;
+    margin-bottom: 3px;
+    padding-left: 8px;
+    color: #ffc27a;
+    font-size: 9px;
+    line-height: 14px;
+    letter-spacing: 2px;
+    background-color: #141821;
+    border-left: 2px solid #a8692d;
+}
+
+.iv-row {
+    position: relative;
+    height: 14px;
+    margin-bottom: 2px;
+    padding: 2px 8px;
+    border: 1px solid #1e2735;
+    background-color: #0d121c;
+}
+
+.iv-row.focused {
+    background-color: #1b293c;
+    border-color: #8daedc;
+    outline: 1px solid #8daedc;
+    outline-offset: -1px;
+}
+
+.iv-label {
+    position: absolute;
+    left: 8px;
+    top: 2px;
+    width: 165px;
+    color: #ffffff;
+    font-size: 10px;
+    line-height: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.iv-call {
+    position: absolute;
+    left: 180px;
+    top: 2px;
+    width: 330px;
+    color: #91a9ce;
+    font-size: 9px;
+    line-height: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.iv-status {
+    position: absolute;
+    right: 8px;
+    top: 2px;
+    width: 330px;
+    color: #6ee7a8;
+    font-size: 9px;
+    line-height: 12px;
+    text-align: right;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#iv-focus {
+    position: absolute;
+    left: 0;
+    top: 520px;
+    width: 860px;
+    height: 92px;
+    padding: 7px 10px;
+    border: 1px solid #1e2735;
+    background-color: #0b0f17;
+}
+
+#iv-focus-title {
+    color: #ffffff;
+    font-size: 11px;
+    line-height: 13px;
+}
+
+#iv-focus-detail {
+    margin-top: 5px;
+    color: #8490a4;
+    font-size: 9px;
+    line-height: 12px;
+}
+
+#footer {
+    left: 50px;
+    bottom: 20px;
+    width: 860px;
+}
+
+#footer #status {
+    left: 118px;
+    max-width: 420px;
+    color: #91a9ce;
+    white-space: nowrap;
+}
+
+#footer #iv-keyhint {
+    right: 0;
+    max-width: 340px;
+    white-space: nowrap;
+}
+
+#remote-focus {
+    position: absolute;
+    left: -50px;
+    top: -50px;
+    width: 1px;
+    height: 1px;
+}

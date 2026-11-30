@@ -22,6 +22,8 @@
     <script type="text/javascript" src="js/runtime/svyatogor-apps.js"></script>
     <script type="text/javascript" src="js/runtime/runtime.js"></script>
     <script type="text/javascript" src="js/runtime/display-diagnostics.js"></script>
+    <script type="text/javascript" src="js/runtime/widget-manager-diagnostics.js"></script>
+    <script type="text/javascript" src="js/runtime/contentsmgr-probe.js"></script>
     <script type="text/javascript" src="js/runtime/diagnostics.js"></script>
     <script type="text/javascript" src="js/navigation.js"></script>
 
@@ -84,6 +86,43 @@
                     <div id="diag-capabilities-info"></div>
                 </section>
 
+                <section id="diag-widget-manager" class="diag-section">
+                    <h2>WIDGET MANAGER · READ-ONLY PROBES</h2>
+                    <div class="diag-panel-warning">
+                        НИ ОДНА ПРОБА НЕ ВЫПОЛНЯЕТСЯ ПРИ ОТКРЫТИИ СТРАНИЦЫ.
+                        LEFT/RIGHT — выбор строки, ENTER — запуск выбранной пробы.
+                        Mock Mode никогда не вызывает TV API.
+                    </div>
+                    <div class="diag-note">
+                        Only documented read-only calls are used: typeof checks, path getters, bounded GET previews
+                        and one own-widget config read. No app is launched, no ID is probed, no file is written,
+                        no DIAL POST or SOAP Set* is sent.
+                    </div>
+                    <div id="diag-widget-manager-tests"></div>
+                </section>
+
+                <section id="diag-contentsmgr" class="diag-section">
+                    <h2>CONTENTSMGR PROBE · STAGE 0 · READ-ONLY</h2>
+                    <div class="diag-panel-warning">
+                        НИ ОДНА ПРОБА НЕ ВЫПОЛНЯЕТСЯ ПРИ ОТКРЫТИИ СТРАНИЦЫ.
+                        YELLOW — переключение группы, LEFT/RIGHT — выбор строки,
+                        ENTER — запуск выбранной пробы. Mock Mode не вызывает TV API.
+                    </div>
+                    <div class="diag-note">
+                        Only a dedicated SAMSUNG-INFOLINK-SEF object is created, then
+                        Open("ContentsMgr","1.000","ContentsMgr") and one zero-argument
+                        Execute("GetDeviceListNum") may be called. GetMountPath is
+                        shown but NOT called: no valid device/partition IDs are collected.
+                        No file, playback, write, delete, copy or move command is used.
+                    </div>
+                    <div id="diag-contentsmgr-focus" class="diag-note">
+                        GROUP NOT FOCUSED · PRESS YELLOW
+                    </div>
+                    <div id="diag-contentsmgr-tests"></div>
+                    <div id="diag-contentsmgr-sef-container"
+                         style="width:0px;height:0px;overflow:hidden;"></div>
+                </section>
+
                 <section id="diag-events" class="diag-section">
                     <h2>RECENT RUNTIME EVENTS</h2>
                     <div id="diag-event-list"></div>
@@ -100,7 +139,7 @@
         <footer id="footer">
             <span>SVYATOGOR PROJECT</span>
             <span id="status">DIAGNOSTICS READY</span>
-            <span id="diag-keyhint">UP/DOWN · SCROLL &nbsp; RETURN · BACK</span>
+            <span id="diag-keyhint">UP/DOWN · SCROLL &nbsp; LEFT/RIGHT · SELECT PROBE &nbsp; YELLOW · GROUP &nbsp; ENTER · RUN &nbsp; RETURN · BACK</span>
         </footer>
 
         <a href="javascript:void(0);" id="remote-focus"></a>
