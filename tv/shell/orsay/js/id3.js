@@ -310,7 +310,9 @@ var SvyatogorID3 = (function () {
             offset + length - descriptionStart, encoding);
         descriptionLength += (encoding === 1 || encoding === 2) ? 2 : 1;
         dataStart = descriptionStart + descriptionLength;
-        if (dataStart >= offset + length) { return null; }
+        if (dataStart >= offset + length || offset + length - dataStart > 524288) {
+            return null;
+        }
         return {
             mime: mime || "image/jpeg",
             pictureType: pictureType,

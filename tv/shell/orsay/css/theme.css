@@ -1,0 +1,107 @@
+
+/*
+ * Svyatogor TV OS - Shared Visual Theme.
+ * Based on ZmeyGorynich IDE dark Slavic theme.
+ *
+ * Target: Samsung Orsay / legacy WebKit / 960x540.
+ * Keep this stylesheet compatible with legacy WebKit.
+ *
+ * This file defines shared visual foundations.
+ * Application-specific geometry belongs to application stylesheets.
+ */
+
+/* ---------- цветовая система ---------- */
+
+html, body {
+    background: #1B1B1F;
+    color: #E6E6E6;
+    font-family: "Samsung One", "Arial", sans-serif;
+}
+
+/* ---------- общие поверхности ---------- */
+
+.sv-titlebar {
+    background: #16161A;
+    border-bottom: 1px solid #5A4126;
+}
+
+.sv-panel {
+    background: #232329;
+    border: 1px solid #5A4126;
+}
+
+.sv-panel-elevated {
+    background: #2A2A31;
+    border: 1px solid rgba(90, 65, 38, 0.5);
+}
+
+/* ---------- текст ---------- */
+
+.sv-accent {
+    color: #E6B450;
+}
+
+.sv-text {
+    color: #E6E6E6;
+}
+
+.sv-text-dim {
+    color: #9AA0A6;
+}
+
+.sv-text-muted {
+    color: #777D85;
+}
+
+.sv-text-success {
+    color: #C3E88D;
+}
+
+.sv-text-error {
+    color: #F07178;
+}
+
+/* ---------- границы ---------- */
+
+.sv-border {
+    border-color: #5A4126;
+}
+
+.sv-border-soft {
+    border-color: rgba(90, 65, 38, 0.5);
+}
+
+/* ---------- кнопки ---------- */
+
+.sv-button {
+    background: #232329;
+    border: 1px solid #5A4126;
+    color: #E6B450;
+}
+
+.sv-button-focus {
+    background: #473B2C;
+    border-color: #E6B450;
+    color: #F2C56A;
+}
+
+/* ---------- выделение ---------- */
+
+.sv-selected {
+    background: #473B2C;
+    color: #E6B450;
+}
+
+/* ---------- состояния ---------- */
+
+.sv-state-ok {
+    color: #C3E88D;
+}
+
+.sv-state-warning {
+    color: #E6B450;
+}
+
+.sv-state-error {
+    color: #F07178;
+}

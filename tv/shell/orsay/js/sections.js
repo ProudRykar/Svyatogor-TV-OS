@@ -27,6 +27,7 @@ var Sections = {
     tools: [],
     groupIndex: 0,
     selectedIndex: 0,
+    scrollOffset: 0,
     previousDocumentHandler: null
 };
 
@@ -51,9 +52,6 @@ Sections.CONFIG = {
             {id: "music-player", name: "Svyatogor Music Player",
              description: "Библиотека USB, очередь и воспроизведение через Native Player",
              entry: "music-player.html", status: "ОТКРЫТЬ"},
-            {id: "file-read-diagnostics", name: "Диагностика чтения файлов",
-             description: "Изолированные проверки WebKit, XHR и FileSystem",
-             entry: "file-read-diagnostics.html", status: "ДИАГНОСТИКА"}
         ]
     },
     vkmusic: {
@@ -113,6 +111,12 @@ Sections.CONFIG = {
                     {id: "contentsmgr-media", name: "USB Media Browser",
                      description: "ContentsMgr: каталог /dtv/usb/sda, метаданные и Native Player",
                      entry: "contentsmgr-media.html", status: "ОТКРЫТЬ"},
+                    {id: "file-read-diagnostics", name: "Диагностика чтения файлов",
+                     description: "Изолированные проверки WebKit, XHR и FileSystem",
+                     entry: "file-read-diagnostics.html", status: "ДИАГНОСТИКА"},
+                    {id: "filesystem-reachability", name: "FileSystem Widget Probe",
+                     description: "Read-only доступ обычного Widget к FileSystem и USB",
+                     entry: "filesystem-reachability.html", status: "READ-ONLY"},
                     {id: "player-api-discovery", name: "Player API Discovery",
                      description: "Безопасная инспекция регистрации Player API без воспроизведения",
                      entry: "player-api-discovery.html", status: "ОТКРЫТЬ"},
@@ -228,6 +232,7 @@ Sections.onLoad = function (key) {
         Sections.addRuntimeApps();
     }
     Sections.render();
+    Sections.ensureSelectedVisible();
     Sections.focusInput();
 
     if (Sections.mockMode) {
@@ -464,6 +469,7 @@ Sections.select = function (direction) {
     while (Sections.selectedIndex < 0) { Sections.selectedIndex += count; }
     while (Sections.selectedIndex >= count) { Sections.selectedIndex -= count; }
     Sections.render();
+    Sections.ensureSelectedVisible();
 };
 
 Sections.switchGroup = function (direction) {
@@ -475,7 +481,9 @@ Sections.switchGroup = function (direction) {
     while (Sections.groupIndex < 0) { Sections.groupIndex += count; }
     while (Sections.groupIndex >= count) { Sections.groupIndex -= count; }
     Sections.selectedIndex = 0;
+    Sections.scrollOffset = 0;
     Sections.render();
+    Sections.ensureSelectedVisible();
 };
 
 Sections.currentTools = function () {
@@ -740,6 +748,26 @@ Sections.renderApplicationCards = function (list, tools) {
             '</div>';
     }
     list.innerHTML = html;
+};
+
+Sections.ensureSelectedVisible = function () {
+    var viewport = document.getElementById("section-tools");
+    var item = viewport && viewport.getElementsByClassName("section-tool")[Sections.selectedIndex];
+    var maxOffset;
+    var itemTop;
+    var itemBottom;
+
+    if (!viewport || !item || Sections.key !== "system") { return; }
+    itemTop = item.offsetTop;
+    itemBottom = itemTop + item.offsetHeight;
+    maxOffset = Math.max(0, viewport.scrollHeight - viewport.clientHeight);
+    if (itemTop < Sections.scrollOffset) { Sections.scrollOffset = itemTop; }
+    else if (itemBottom > Sections.scrollOffset + viewport.clientHeight) {
+        Sections.scrollOffset = itemBottom - viewport.clientHeight;
+    }
+    if (Sections.scrollOffset < 0) { Sections.scrollOffset = 0; }
+    if (Sections.scrollOffset > maxOffset) { Sections.scrollOffset = maxOffset; }
+    viewport.style.top = (-Sections.scrollOffset) + "px";
 };
 
 Sections.renderSystem = function () {

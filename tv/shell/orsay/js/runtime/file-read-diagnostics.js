@@ -260,6 +260,69 @@ var FileReadDiagnostics = (function () {
         return names.sort().join(", ");
     }
 
+    /*
+     * Host objects on legacy WebKit often hide methods from for-in. Inspect
+     * names only when the platform explicitly exposes the standard capability;
+     * never invoke an unknown property and never walk an unbounded prototype
+     * chain. String(fn) is used only as a bounded signature preview.
+     */
+    function methodSurface(object) {
+        var rows = [];
+        var current = object;
+        var level = 0;
+        var names;
+        var index;
+        var name;
+        var value;
+        var descriptor;
+        var signature;
+
+        if (!object) {
+            return "нет объекта";
+        }
+        if (typeof Object.getOwnPropertyNames !== "function") {
+            return "Object.getOwnPropertyNames недоступен; for-in=" + methodNames(object);
+        }
+        while (current && level < 4) {
+            try {
+                names = Object.getOwnPropertyNames(current);
+            } catch (error) {
+                rows.push("prototype[" + level + "] names=ОШИБКА " + describe(error));
+                break;
+            }
+            for (index = 0; index < names.length && rows.length < 80; index += 1) {
+                name = names[index];
+                if (name === "constructor") { continue; }
+                try {
+                    if (typeof Object.getOwnPropertyDescriptor === "function") {
+                        descriptor = Object.getOwnPropertyDescriptor(current, name);
+                        if (descriptor && (descriptor.get || descriptor.set)) {
+                            rows.push("p" + level + "." + name + "=accessor (не вызывается)");
+                            continue;
+                        }
+                        value = descriptor ? descriptor.value : undefined;
+                    } else {
+                        rows.push("p" + level + "." + name + "=тип неизвестен (descriptor API недоступен)");
+                        continue;
+                    }
+                    signature = typeof value === "function" ? preview(String(value), 100) : "";
+                    rows.push("p" + level + "." + name + "=" + typeof value +
+                        (signature ? " · " + signature : ""));
+                } catch (propertyError) {
+                    rows.push("p" + level + "." + name + "=ОШИБКА " + describe(propertyError));
+                }
+            }
+            try {
+                current = Object.getPrototypeOf(current);
+            } catch (prototypeError) {
+                rows.push("prototype next=ОШИБКА " + describe(prototypeError));
+                break;
+            }
+            level += 1;
+        }
+        return rows.length ? rows.join("\n") : "свойства не обнаружены";
+    }
+
     function addCandidate(list, name, value) {
         var fn;
         var result;
@@ -304,7 +367,7 @@ var FileReadDiagnostics = (function () {
         }
         state.fs = candidates[0].object;
         state.fsMode = candidates[0].mode;
-        state.methods = methodNames(candidates[0].object);
+        state.methods = methodSurface(candidates[0].object);
         return {ok: true, mode: candidates[0].mode, attempts: candidates};
     }
 
@@ -614,7 +677,8 @@ var FileReadDiagnostics = (function () {
 
         fsResult = findFileSystem();
         rows.push(row("FS-01", "FileSystem object", fsResult.ok ? KINDS.OK : KINDS.NO,
-            fsResult.mode, state.methods));
+            fsResult.mode, state.methods +
+            "\nПрототипы: только имена/типы/короткий String(fn), до 4 уровней; неизвестные методы не вызываются. Отсутствие имён не доказывает отсутствия скрытого binding."));
 
         if (fsResult.ok) {
             dirPaths = [

@@ -21,7 +21,8 @@ var Main = {
     deviceData: null,
     mockMode: false,
     previousDocumentHandler: null,
-    clockTimer: null
+    clockTimer: null,
+    scrollOffset: 0
 };
 
 /**
@@ -353,6 +354,12 @@ Main.updateSelection = function () {
     var selected = Main.getSelectedCard();
     var title = document.getElementById("focus-title");
     var detail = document.getElementById("focus-detail");
+    var viewport = document.getElementById("sections-list");
+    var cardElement = selected ? selected.element : null;
+    var cardLeft;
+    var cardRight;
+    var maxOffset;
+    var content = document.getElementById("sections-content");
     var i;
 
     for (i = 0; i < Main.cards.length; i += 1) {
@@ -365,6 +372,18 @@ Main.updateSelection = function () {
     }
 
     if (selected) {
+        if (viewport && cardElement && content) {
+            cardLeft = cardElement.offsetLeft + Main.scrollOffset;
+            cardRight = cardLeft + cardElement.offsetWidth;
+            maxOffset = Math.max(0, content.offsetWidth - viewport.clientWidth);
+            if (cardLeft < Main.scrollOffset) { Main.scrollOffset = cardLeft; }
+            else if (cardRight > Main.scrollOffset + viewport.clientWidth) {
+                Main.scrollOffset = cardRight - viewport.clientWidth;
+            }
+            if (Main.scrollOffset < 0) { Main.scrollOffset = 0; }
+            if (Main.scrollOffset > maxOffset) { Main.scrollOffset = maxOffset; }
+            content.style.left = (-Main.scrollOffset) + "px";
+        }
         if (title) {
             title.innerHTML = Main.escape(selected.label);
         }
@@ -522,6 +541,8 @@ Main.renderAll = function () {
  */
 Main.renderSection = function (targetId, cards) {
     var target = document.getElementById(targetId);
+    var content = targetId === "sections-list" ?
+        document.getElementById("sections-content") : target;
     var html = "";
     var i;
     var card;
@@ -538,14 +559,19 @@ Main.renderSection = function (targetId, cards) {
             "</div>";
     }
     if (Main.runtime && typeof Main.runtime.putHTML === "function") {
-        Main.runtime.putHTML(target, html);
+        Main.runtime.putHTML(content, html);
     } else {
-        target.innerHTML = html;
+        content.innerHTML = html;
+    }
+    if (targetId === "sections-list") {
+        content.style.position = "relative";
+        content.style.width = (cards.length * 175) + "px";
+        content.style.left = (-Main.scrollOffset) + "px";
     }
 
     // Re-read elements after putHTML() so focus styling can be applied.
     for (i = 0; i < cards.length; i += 1) {
-        cards[i].element = target.getElementsByClassName("home-card")[i] || null;
+        cards[i].element = content.getElementsByClassName("home-card")[i] || null;
     }
 };
 

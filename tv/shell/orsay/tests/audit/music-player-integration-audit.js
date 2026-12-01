@@ -187,12 +187,12 @@ check('Metadata/progress/library research report exists',
         'docs/research/METADATA_PROGRESS_LIBRARY_RESEARCH.md')));
 
 const widgetlist = fs.readFileSync(path.join(PROJECT, 'widgetlist.xml'), 'utf8');
-const zipMatch = widgetlist.match(/<download>([^<]+Svyatogor_1_11_3_file_read_diagnostics_Europe_\d+\.zip)<\/download>/);
+const zipMatch = widgetlist.match(/<download>[^<]+\/([^\/]+\.zip)<\/download>/);
 const sizeMatch = widgetlist.match(/<compression size="(\d+)" type="zip"\/>/);
 const zipDir = path.join(PROJECT, 'Widget');
-const zips = fs.existsSync(zipDir) ?
-    fs.readdirSync(zipDir).filter((name) =>
-        /^Svyatogor_1_11_3_file_read_diagnostics_Europe_\d+\.zip$/.test(name)) : [];
+const requestedZip = zipMatch ? zipMatch[1] : '';
+const zips = requestedZip && fs.existsSync(zipDir) &&
+    fs.existsSync(path.join(zipDir, requestedZip)) ? [requestedZip] : [];
 let zipInfo = null;
 
 if (zips.length === 1) {

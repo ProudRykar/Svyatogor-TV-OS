@@ -346,6 +346,13 @@ async function main() {
         const callbacks = [];
         delete mp3.tags;
         delete aac.tags;
+        window.MusicMetadata.tagCache = {};
+        window.MusicMetadata.tagCacheOrder = [];
+        window.MusicMetadata.inFlight = {};
+        delete app.metaByPath[mp3.path];
+        delete app.metaByPath[aac.path];
+        delete app.coverByPath[mp3.path];
+        delete app.coverByPath[aac.path];
         window.__mp.metadataCallbacks = callbacks;
         window.MusicMetadataProvider.read = function (path, done) {
             callbacks.push({path: path, done: done});

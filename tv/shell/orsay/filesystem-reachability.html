@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>Svyatogor TV OS - FileSystem Reachability</title>
+    <script type="text/javascript" src="$MANAGER_WIDGET/Common/API/Widget.js"></script>
+    <script type="text/javascript" src="$MANAGER_WIDGET/Common/API/TVKeyValue.js"></script>
+    <script type="text/javascript" src="js/runtime/api-registry.js"></script>
+    <script type="text/javascript" src="js/runtime/input-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/tv-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/system-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/media-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/control-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/apps-manager.js"></script>
+    <script type="text/javascript" src="js/runtime/application-registry.js"></script>
+    <script type="text/javascript" src="js/runtime/application-runtime.js"></script>
+    <script type="text/javascript" src="js/runtime/runtime.js"></script>
+    <script type="text/javascript" src="js/debug-bridge-config.js"></script>
+    <script type="text/javascript" src="js/runtime/debug-bridge.js"></script>
+    <script type="text/javascript" src="js/runtime/filesystem-reachability.js"></script>
+    <script type="text/javascript" src="js/runtime/filesystem-reachability-screen.js"></script>
+    <link rel="stylesheet" type="text/css" href="css/main.css">
+    <link rel="stylesheet" type="text/css" href="css/diagnostics.css">
+    <link rel="stylesheet" type="text/css" href="css/filesystem-reachability.css">
+</head>
+<body onload="FileSystemReachabilityScreen.onLoad();">
+<div id="app">
+    <header id="header">
+        <div id="logo">SVYATOGOR · FILESYSTEM REACHABILITY</div>
+        <div id="version">READ-ONLY · OPENFILE COMPARISON · NO WRITE</div>
+    </header>
+    <div id="mock-banner" class="mock-banner" style="display:none;">MOCK MODE · LOCAL BROWSER ONLY · NO TV RESULT</div>
+    <main id="frs-scroll">
+        <div id="frs-content">
+            <section class="diag-section">
+                <h2>FILE SYSTEM SURFACE</h2>
+                <div class="diag-card-grid frs-summary">
+                    <div class="diag-card"><div class="diag-label">RUNTIME</div><div class="diag-value" id="frs-runtime">INITIALIZING</div></div>
+                    <div class="diag-card"><div class="diag-label">FILE SYSTEM</div><div class="diag-value" id="frs-constructor">—</div></div>
+                    <div class="diag-card"><div class="diag-label">INSTANCE</div><div class="diag-value" id="frs-instance">—</div></div>
+                    <div class="diag-card"><div class="diag-label">DEBUG BRIDGE</div><div class="diag-value" id="frs-bridge">—</div></div>
+                    <div class="diag-card"><div class="diag-label">USB MOUNT</div><div class="diag-value" id="frs-usb">NOT CHECKED</div></div>
+                    <div class="diag-card"><div class="diag-label">STATUS</div><div class="diag-value" id="status">READY</div></div>
+                </div>
+                <div class="diag-note">Только read-only проверки: openFile в режиме r для собственного config.xml и подтверждённого USB-файла, closeFile. Запись, создание каталогов, delete, move, copy, unzip, SEF и writeAll не вызываются.</div>
+            </section>
+            <section class="diag-section">
+                <h2>RESULTS</h2>
+                <div id="frs-rows"></div>
+            </section>
+        </div>
+    </main>
+    <footer id="footer"><span>↑ ↓ ВЫБОР</span><span>ENTER ПОВТОРИТЬ · GREEN ОБНОВИТЬ</span><span>RETURN НАЗАД · BLUE/YELLOW ПРОКРУТКА</span></footer>
+    <a href="javascript:void(0);" id="remote-focus"></a>
+</div>
+</body>
+</html>

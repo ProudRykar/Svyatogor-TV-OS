@@ -59,14 +59,16 @@ var MusicPlayerController = (function () {
     var DURATION_KINDS = {
         METADATA: "METADATA_DURATION",
         PLAYER: "PLAYER_DURATION",
+        MPEG: "MPEG_ESTIMATED_DURATION",
         OBSERVED: "OBSERVED_DURATION",
         UNKNOWN: "UNKNOWN_DURATION"
     };
     var DURATION_RANK = {
         METADATA_DURATION: 0,
         PLAYER_DURATION: 1,
-        OBSERVED_DURATION: 2,
-        UNKNOWN_DURATION: 3
+        MPEG_ESTIMATED_DURATION: 2,
+        OBSERVED_DURATION: 3,
+        UNKNOWN_DURATION: 4
     };
 
     function pickDuration(candidates) {
@@ -104,6 +106,9 @@ var MusicPlayerController = (function () {
         if (text.indexOf("PLAYER") !== -1) {
             return DURATION_KINDS.PLAYER;
         }
+        if (text.indexOf("MPEG") !== -1 || text.indexOf("ОЦЕНКА MP3") !== -1) {
+            return DURATION_KINDS.MPEG;
+        }
         if (text.indexOf("OBSERVED") !== -1 || text.indexOf("НАБЛЮДЁНО") !== -1) {
             return DURATION_KINDS.OBSERVED;
         }
@@ -123,7 +128,7 @@ var MusicPlayerController = (function () {
             if (tagValue > 0) {
                 kind = tags.durationKind;
                 if (kind !== DURATION_KINDS.METADATA && kind !== DURATION_KINDS.PLAYER &&
-                        kind !== DURATION_KINDS.OBSERVED) {
+                        kind !== DURATION_KINDS.MPEG && kind !== DURATION_KINDS.OBSERVED) {
                     kind = DURATION_KINDS.METADATA;
                 }
                 candidates.push({kind: kind, value: tagValue,
@@ -579,7 +584,8 @@ var MusicPlayerController = (function () {
         if (name === "OnRenderingComplete") {
             if (this.lastPlayTime > 0 && this.state.track && this.state.track.path &&
                     this.state.track.durationKind !== DURATION_KINDS.METADATA &&
-                    this.state.track.durationKind !== DURATION_KINDS.PLAYER) {
+                    this.state.track.durationKind !== DURATION_KINDS.PLAYER &&
+                    this.state.track.durationKind !== DURATION_KINDS.MPEG) {
                 this.observedDurations[this.state.track.path] = this.lastPlayTime;
                 this.state.track.durationMs = String(this.lastPlayTime);
                 this.state.track.durationKind = DURATION_KINDS.OBSERVED;

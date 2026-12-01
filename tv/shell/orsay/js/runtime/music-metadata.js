@@ -29,9 +29,16 @@ var MusicMetadata = {
     UNKNOWN_ALBUM: "Неизвестный альбом",
     EMPTY: "—",
 
+    MAX_CACHE_ENTRIES: 64,
+    MAX_COVER_BYTES: 524288,
+    tagCache: {},
+    tagCacheOrder: [],
+    inFlight: {},
+
     DURATION_KINDS: {
         METADATA: "METADATA_DURATION",
         PLAYER: "PLAYER_DURATION",
+        MPEG: "MPEG_ESTIMATED_DURATION",
         OBSERVED: "OBSERVED_DURATION",
         UNKNOWN: "UNKNOWN_DURATION"
     },
@@ -39,8 +46,9 @@ var MusicMetadata = {
     DURATION_RANK: {
         METADATA_DURATION: 0,
         PLAYER_DURATION: 1,
-        OBSERVED_DURATION: 2,
-        UNKNOWN_DURATION: 3
+        MPEG_ESTIMATED_DURATION: 2,
+        OBSERVED_DURATION: 3,
+        UNKNOWN_DURATION: 4
     },
 
     SUPPORTED_FIELDS: ["title", "artist", "album", "albumArtist", "composer",
@@ -181,8 +189,9 @@ var MusicMetadata = {
         if (source === this.DURATION_KINDS.UNKNOWN) {
             return this.DURATION_KINDS.UNKNOWN + " · ТОЛЬКО ВРЕМЯ";
         }
-        if (source === this.DURATION_KINDS.OBSERVED) {
-            return this.DURATION_KINDS.OBSERVED + " · ПРИБЛИЗИТЕЛЬНО";
+        if (source === this.DURATION_KINDS.OBSERVED ||
+                source === this.DURATION_KINDS.MPEG) {
+            return source + " · ПРИБЛИЗИТЕЛЬНО";
         }
         return source + (note ? " · " + note : "");
     },
@@ -200,11 +209,15 @@ var MusicMetadata = {
         kind = this.firstText(tags, "durationKind");
         if (kind !== this.DURATION_KINDS.PLAYER &&
                 kind !== this.DURATION_KINDS.METADATA &&
+                kind !== this.DURATION_KINDS.MPEG &&
                 kind !== this.DURATION_KINDS.OBSERVED) {
             kind = this.DURATION_KINDS.METADATA;
         }
         if (!source) {
             source = tags && tags.durationEstimated ? "ОЦЕНКА MP3" : "ID3 TLEN";
+        }
+        if (tags && tags.durationEstimated && kind === this.DURATION_KINDS.METADATA) {
+            kind = this.DURATION_KINDS.MPEG;
         }
         return {value: value, kind: kind, detail: source,
             estimated: !!(tags && tags.durationEstimated)};
@@ -257,13 +270,17 @@ var MusicMetadata = {
         }
         try {
             tags = SvyatogorID3.parse(bytes);
+            if (tags && tags.cover && tags.cover.data &&
+                    tags.cover.data.length > this.MAX_COVER_BYTES) {
+                tags.cover = null;
+            }
             if (tags && !tags.length &&
                     typeof SvyatogorID3.estimateDuration === "function") {
                 estimated = SvyatogorID3.estimateDuration(bytes);
                 if (estimated) {
                     tags.length = estimated;
                     tags.durationEstimated = true;
-                    tags.durationKind = this.DURATION_KINDS.METADATA;
+                    tags.durationKind = this.DURATION_KINDS.MPEG;
                     tags.durationSource = "ОЦЕНКА MP3";
                 }
             }
@@ -276,6 +293,7 @@ var MusicMetadata = {
     applyProviderResult: function (track, result) {
         var tags;
         var duration;
+        var cover;
 
         if (!track || !result || typeof result !== "object") {
             return null;
@@ -289,6 +307,10 @@ var MusicMetadata = {
         }
         if (!tags) {
             return null;
+        }
+        cover = tags.cover;
+        if (cover && cover.data && cover.data.length > this.MAX_COVER_BYTES) {
+            tags.cover = null;
         }
         duration = this.durationMs(result) || this.durationMs(tags);
         if (duration && !this.durationMs(tags)) {
@@ -306,7 +328,7 @@ var MusicMetadata = {
             tags.durationSource = String(result.durationSource);
             if (String(result.durationSource) === "ОЦЕНКА MP3") {
                 tags.durationEstimated = true;
-                tags.durationKind = this.DURATION_KINDS.METADATA;
+                tags.durationKind = this.DURATION_KINDS.MPEG;
             }
         }
         track.tags = this.mergeTags(track.tags, tags);
@@ -344,9 +366,52 @@ var MusicMetadata = {
         return merged;
     },
 
+    cacheKey: function (track) {
+        if (!track || !track.path) { return ""; }
+        return String(track.path) + "|" +
+            String(typeof track.size === "undefined" ? "" : track.size) + "|" +
+            String(typeof track.mtime === "undefined" ? "" : track.mtime);
+    },
+
+    cacheGet: function (key) {
+        var value;
+        var index;
+
+        if (!key || !this.tagCache[key]) { return null; }
+        value = this.tagCache[key];
+        for (index = this.tagCacheOrder.length - 1; index >= 0; index -= 1) {
+            if (this.tagCacheOrder[index] === key) {
+                this.tagCacheOrder.splice(index, 1);
+                break;
+            }
+        }
+        this.tagCacheOrder.push(key);
+        return this.copyTags(value);
+    },
+
+    cachePut: function (key, tags) {
+        var index;
+
+        if (!key || !tags || typeof tags !== "object") { return; }
+        this.tagCache[key] = this.copyTags(tags);
+        for (index = this.tagCacheOrder.length - 1; index >= 0; index -= 1) {
+            if (this.tagCacheOrder[index] === key) {
+                this.tagCacheOrder.splice(index, 1);
+                break;
+            }
+        }
+        this.tagCacheOrder.push(key);
+        while (this.tagCacheOrder.length > this.MAX_CACHE_ENTRIES) {
+            delete this.tagCache[this.tagCacheOrder.shift()];
+        }
+    },
+
     read: function (track, done, token) {
         var self = this;
         var provider;
+        var key;
+        var cached;
+        var trackTags;
 
         if (typeof done !== "function") {
             return null;
@@ -359,21 +424,62 @@ var MusicMetadata = {
             return null;
         }
         if (track.tags && self.hasUsefulTags(track.tags)) {
+            key = self.cacheKey(track);
+            self.cachePut(key, track.tags);
             finish();
             return track.tags;
+        }
+        key = self.cacheKey(track);
+        cached = self.cacheGet(key);
+        if (cached) {
+            trackTags = self.mergeTags(track.tags, cached);
+            track.tags = trackTags;
+            finish();
+            return cached;
         }
         provider = typeof window !== "undefined" ? window.MusicMetadataProvider : null;
         if (!provider || typeof provider.read !== "function") {
             finish();
             return null;
         }
+        if (self.inFlight[key]) {
+            self.inFlight[key].push({track: track, done: done, token: token});
+            return null;
+        }
+        self.inFlight[key] = [{track: track, done: done, token: token}];
 
         try {
             return provider.read(String(track.path), function (result) {
-                self.applyProviderResult(track, result);
-                finish();
+                var requests = self.inFlight[key] || [];
+                var index;
+                var request;
+                var tags;
+                var cover;
+                var resultBytes;
+
+                delete self.inFlight[key];
+                resultBytes = result && result.bytes ? result.bytes : null;
+                tags = result && result.tags ? result.tags :
+                    (resultBytes ? self.parseTags(resultBytes) : null);
+                if (tags) { self.cachePut(key, tags); }
+                if (result && result.bytes === resultBytes) {
+                    result.bytes = null;
+                }
+                resultBytes = null;
+                result = null;
+                for (index = 0; index < requests.length; index += 1) {
+                    request = requests[index];
+                    if (tags) {
+                        cover = tags.cover;
+                        request.track.tags = self.mergeTags(request.track.tags, tags);
+                        request.track.tags.cover = cover;
+                    }
+                    request.done(self.create(request.track), request.token);
+                }
+                tags = null;
             });
         } catch (error) {
+            delete self.inFlight[key];
             finish();
             return null;
         }

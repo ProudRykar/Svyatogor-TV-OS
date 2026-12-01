@@ -104,6 +104,15 @@ body {
     left: 0;
     top: 0;
     width: 860px;
+    height: 300px;
+}
+
+.system-section #section-list-section {
+    overflow: hidden;
+}
+
+.system-section #section-tools {
+    height: 300px;
 }
 
 .system-section #section-tools {

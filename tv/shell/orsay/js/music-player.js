@@ -32,6 +32,8 @@ var MusicPlayerApp = {
        strip stays inactive and only the numeric elapsed time moves. */
     metaByPath: {},
     coverByPath: {},
+    metadataPathOrder: [],
+    metadataCacheLimit: 16,
     metadataRequest: 0,
     librarySyncedPath: null,
     emptyText: "Подключите USB-устройство",
@@ -818,6 +820,7 @@ var MusicPlayerApp = {
         var key;
         var value;
         var index;
+        var cachePath;
         var observedActive;
 
         if (!track || !meta) {
@@ -884,6 +887,15 @@ var MusicPlayerApp = {
         this.metaByPath[path] = meta;
         this.coverByPath[path] = typeof MusicMetadata !== "undefined" ?
             MusicMetadata.coverDataUrl(meta.cover) : "";
+        this.metadataPathOrder.push(path);
+        while (this.metadataPathOrder.length > this.metadataCacheLimit) {
+            cachePath = this.metadataPathOrder.shift();
+            if (cachePath !== (this.controller && this.controller.state &&
+                    this.controller.state.track ? this.controller.state.track.path : "")) {
+                delete this.metaByPath[cachePath];
+                delete this.coverByPath[cachePath];
+            }
+        }
         active = this.controller && this.controller.state ?
             this.controller.state.track : null;
         if (active && active.path === path) {
@@ -911,14 +923,14 @@ var MusicPlayerApp = {
         if (!track) {
             return false;
         }
-        /* A repeat play of the same path must not inherit an older provider
-           result. The token below makes late callbacks from this request the
-           only ones allowed to write metadata. */
+        /* The request token prevents a late callback from updating another
+           active track. Metadata itself stays cached by the file fingerprint,
+           so replaying a track does not trigger another full USB XHR. */
         this.metadataRequest += 1;
         request = this.metadataRequest;
-        delete this.metaByPath[track.path];
-        delete this.coverByPath[track.path];
-        this.metaByPath[track.path] = MusicMetadata.create(track);
+        this.metaByPath[track.path] = this.metaByPath[track.path] ||
+            MusicMetadata.create(track);
+        this.coverByPath[track.path] = this.coverByPath[track.path] || "";
         result = this.controller.play(track);
         this.render();
         if (result && typeof MusicMetadata !== "undefined") {
@@ -1064,7 +1076,7 @@ var MusicPlayerApp = {
             source = String(track.durationSource || "");
             kind = track.durationKind;
             if (kind !== "METADATA_DURATION" && kind !== "PLAYER_DURATION" &&
-                    kind !== "OBSERVED_DURATION") {
+                    kind !== "MPEG_ESTIMATED_DURATION" && kind !== "OBSERVED_DURATION") {
                 kind = source.indexOf("OBSERVED") !== -1 ||
                     source.indexOf("НАБЛЮДЁНО") !== -1 ?
                     "OBSERVED_DURATION" : "METADATA_DURATION";

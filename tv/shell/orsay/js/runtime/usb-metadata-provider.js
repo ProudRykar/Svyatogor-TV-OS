@@ -3,9 +3,9 @@
  * usb-metadata-provider.js - read-only USB MP3 byte source for MusicMetadata.
  *
  * ES5 only. This provider uses XMLHttpRequest GET with responseType
- * "arraybuffer" and a Range header. CONFIRMED_ON_TV on UE32ES6307: the Range
- * header is accepted but ignored, so the TV returns the whole file; the first
- * bytes of the real MP3 are a valid ID3v2 tag (49 44 33 ... TIT2). No native
+ * "arraybuffer". CONFIRMED_ON_TV on UE32ES6307: the TV returns the whole
+ * file; the first bytes of the real MP3 are a valid ID3v2 tag (49 44 33 ...
+ * TIT2). No native
  * command, SEF Execute, Player method, USB write, network metadata service or
  * fabricated tag is used. The response is passed to SvyatogorID3 unchanged.
  *
@@ -14,8 +14,6 @@
  * a previous track is ignored by the UI.
  */
 (function (global) {
-
-    var RANGE = "bytes=0-262143";
 
     function describe(error) {
         try {
@@ -70,12 +68,6 @@
             deliver({error: "responseType: " + describe(error)});
             return null;
         }
-        try {
-            xhr.setRequestHeader("Range", RANGE);
-        } catch (error) {
-            /* The TV ignores the range anyway; the full response is usable. */
-        }
-
         xhr.onreadystatechange = function () {
             var bytes;
 

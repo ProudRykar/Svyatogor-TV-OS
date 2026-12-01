@@ -1,0 +1,11 @@
+#frs-scroll { position: absolute; top: 68px; left: 0; width: 960px; height: 408px; overflow: hidden; }
+#frs-content { position: relative; width: 960px; padding: 0 40px 24px 40px; }
+.frs-summary { width: 880px; }
+.frs-table th:nth-child(1), .frs-table td:nth-child(1) { width: 10%; }
+.frs-table th:nth-child(2), .frs-table td:nth-child(2) { width: 13%; }
+.frs-table th:nth-child(3), .frs-table td:nth-child(3) { width: 25%; }
+.frs-table th:nth-child(4), .frs-table td:nth-child(4) { width: 52%; }
+.frs-table tr.focus td { background-color: #21344f; color: #fff; }
+.frs-table .frs-yes { color: #6ee7a8; }
+.frs-table .frs-no { color: #ff7a7a; }
+.frs-detail { margin-top: 2px; color: #7185a6; font-size: 9px; line-height: 11px; word-wrap: break-word; }

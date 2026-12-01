@@ -38,7 +38,7 @@ var FileReadDiagnosticsScreen = {
                 FileReadDiagnosticsScreen.bridge.init({
                     mockMode: FileReadDiagnosticsScreen.mockMode,
                     scenario: "FILE_READ_DIAGNOSTICS",
-                    appVersion: "1.11.3.0-file-read-diagnostics"
+                    appVersion: "1.11.4.0-file-read-diagnostics"
                 });
             } catch (bridgeError) {
                 FileReadDiagnosticsScreen.bridge = null;
@@ -54,7 +54,7 @@ var FileReadDiagnosticsScreen = {
         }
         FileReadDiagnosticsScreen.runtime = Svyatogor.Runtime.init({
             appName: "Svyatogor TV OS",
-            appVersion: "1.11.3.0-file-read-diagnostics",
+            appVersion: "1.11.4.0-file-read-diagnostics",
             notifyWidgetReady: !FileReadDiagnosticsScreen.mockMode,
             inputTarget: FileReadDiagnosticsScreen.mockMode ? null : "remote-focus",
             probeSEF: false,

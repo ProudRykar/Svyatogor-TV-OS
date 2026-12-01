@@ -520,7 +520,7 @@ check('ES5 source: no let/const/arrow/class/Promise/async',
         !!result && !!result.bytes && result.bytes.byteLength === 16 &&
         h.xhrRequests.length === 1 &&
         h.xhrRequests[0].path === '/dtv/usb/sda/АнимациЯ/АнимациЯ - Ильич.mp3' &&
-        h.xhrRequests[0].range === 'bytes=0-262143', h.xhrRequests);
+        typeof h.xhrRequests[0].range === 'undefined', h.xhrRequests);
     result = null;
     provider.read('fixtures/file-read-probe.txt', function (value) { result = value; });
     check('Metadata provider rejects non-USB paths',
@@ -560,6 +560,18 @@ check('ES5 source: no let/const/arrow/class/Promise/async',
         function (result, token) { returnedToken = token; }, 77);
     check('Metadata callback receives the caller token for stale guards',
         returnedToken === 77, returnedToken);
+}
+
+{
+    const h = makeHarness();
+    const meta = h.sandbox.MusicMetadata;
+    const track = {path: '/dtv/usb/sda/cache.mp3', name: 'cache.mp3', size: '42'};
+    let callbacks = 0;
+    meta.read(track, function () { callbacks += 1; }, 1);
+    meta.read({path: track.path, name: track.name, size: track.size},
+        function () { callbacks += 1; }, 2);
+    check('Repeated metadata reads use bounded in-memory tags',
+        h.xhrRequests.length === 1 && callbacks === 2, h.xhrRequests.length);
 }
 
 /* Progress source and frozen-state checks. */

@@ -148,9 +148,15 @@ body {
 }
 
 #sections-list {
+    position: relative;
     width: 860px;
     height: 190px;
     overflow: hidden;
+}
+
+#sections-content {
+    position: relative;
+    height: 190px;
 }
 
 .home-card {
